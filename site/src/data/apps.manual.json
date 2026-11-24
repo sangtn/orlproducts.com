@@ -163,7 +163,11 @@
     {
       "slug": "globalsdr",
       "appStoreId": 6815033866,
-      "playPackage": null,
+      "playPackage": "com.orientpro.globalsdr",
+      "wearOs": true,
+      "playModel": "ads-rewarded",
+      "playPrivacy": "/globalsdr-android-privacy.html",
+      "playMinimumOs": "10",
       "web": {
         "landing": null,
         "privacy": "/globalsdr-privacy.html",

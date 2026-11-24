@@ -1,0 +1,1625 @@
+{
+ "app": {
+  "name": "GlobalSDR",
+  "search": "GlobalSDR",
+  "icon": "globalsdr.png"
+ },
+ "films": [
+  {
+   "file": "GS01_GlobalSDR_TheWorldIsTalking_9x16.mp4",
+   "orient": "v",
+   "style": "cine",
+   "music": 614,
+   "music_start": 47.5,
+   "accent": "#FFB547",
+   "tagline": "Hear the world's radio, live.",
+   "leak_color": "#FF8A2A",
+   "shots": [
+    {
+     "type": "black",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "Right now,",
+       "font": "serif",
+       "size": 104,
+       "fx": "type",
+       "cps": 14
+      }
+     ],
+     "waterfall": 0.22,
+     "sfx": [
+      {
+       "k": "morse",
+       "t": 0.3,
+       "g": 0.8
+      },
+      {
+       "k": "static",
+       "t": 0,
+       "d": 3.0,
+       "g": 0.35
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "21617",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "the world is *talking.*",
+       "font": "serif",
+       "size": 104
+      }
+     ],
+     "sfx": [
+      {
+       "k": "sweep",
+       "t": 0.1,
+       "d": 1.3,
+       "f0": 2600,
+       "f1": 500,
+       "g": 0.6
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "2049",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "A ship far out at sea.",
+       "font": "serif",
+       "size": 78,
+       "pos": "lower"
+      }
+     ],
+     "sfx": [
+      {
+       "k": "static",
+       "t": 0,
+       "d": 0.7,
+       "g": 0.3
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "4204",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "Weather for pilots over the ocean.",
+       "font": "serif",
+       "size": 78,
+       "pos": "lower"
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "28901",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "A time signal, counting every second.",
+       "font": "serif",
+       "size": 78,
+       "pos": "lower"
+      }
+     ],
+     "dark": 0.0,
+     "sfx": [
+      {
+       "k": "tick",
+       "t": 0,
+       "d": 2.4,
+       "g": 0.7
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "5295",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "Two radio amateurs, a continent apart.",
+       "font": "serif",
+       "size": 78,
+       "pos": "lower"
+      }
+     ],
+     "sfx": [
+      {
+       "k": "morse",
+       "t": 0.2,
+       "code": "-.. -..-",
+       "u": 0.06,
+       "g": 0.5
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "49878",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "A voice from the other side of the world.",
+       "font": "serif",
+       "size": 78,
+       "pos": "lower"
+      }
+     ]
+    },
+    {
+     "type": "black",
+     "dur": 2.6,
+     "text": [
+      {
+       "text": "You just couldn't *hear it.*",
+       "font": "serif",
+       "size": 96
+      }
+     ],
+     "waterfall": 0.45,
+     "sfx": [
+      {
+       "k": "static",
+       "t": 0,
+       "d": 2.6,
+       "g": 0.8
+      }
+     ]
+    },
+    {
+     "type": "slam",
+     "dur": 1.8,
+     "text": [
+      {
+       "text": "Until now.",
+       "size": 160,
+       "fx": "slam",
+       "glow": true
+      }
+     ],
+     "tin": "flash",
+     "sfx": [
+      {
+       "k": "hit",
+       "t": 0,
+       "d": 1.6,
+       "g": 1.0
+      }
+     ],
+     "waterfall": 0.3
+    },
+    {
+     "type": "phone",
+     "file": "sdr_rec.mp4",
+     "dur": 3.6,
+     "text": [
+      {
+       "text": "Hear the world's radio. *Live.*",
+       "pos": "top",
+       "size": 80
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.163,
+     "tin": "glitch",
+     "hud": true,
+     "freq": 14305.5,
+     "sfx": [
+      {
+       "k": "sweep",
+       "t": 0,
+       "d": 0.8,
+       "f0": 3000,
+       "f1": 900,
+       "g": 0.5
+      }
+     ],
+     "clip": "1610"
+    },
+    {
+     "type": "phone",
+     "file": "sdr_c2.mp4",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "*1,300+* real receivers. Every continent.",
+       "pos": "top",
+       "size": 76
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.22,
+     "tin": "punch",
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.5,
+       "g": 0.6
+      }
+     ],
+     "clip": "21618"
+    },
+    {
+     "type": "phone",
+     "file": "sdr_prev.mp4",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "Know what's *on air*, right now.",
+       "pos": "top",
+       "size": 76
+      }
+     ],
+     "fstart": 5.0,
+     "ratio": 2.01,
+     "tin": "punch",
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.5,
+       "g": 0.6
+      }
+     ],
+     "clip": "49846",
+     "crop": [
+      0.02,
+      0.06,
+      0.98,
+      0.95
+     ]
+    },
+    {
+     "type": "phone",
+     "file": "sdr_prev.mp4",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "Drag to tune. *See every signal.*",
+       "pos": "top",
+       "size": 76
+      }
+     ],
+     "fstart": 9.5,
+     "ratio": 2.01,
+     "tin": "punch",
+     "hud": true,
+     "freq": 9395.0,
+     "sfx": [
+      {
+       "k": "sweep",
+       "t": 0.2,
+       "d": 1.0,
+       "f0": 1800,
+       "f1": 700,
+       "g": 0.4
+      }
+     ],
+     "clip": "1610",
+     "crop": [
+      0.02,
+      0.06,
+      0.98,
+      0.95
+     ]
+    },
+    {
+     "type": "phone",
+     "file": "sdr_c3.mp4",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "Know which bands are *open tonight.*",
+       "pos": "top",
+       "size": 76
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.22,
+     "tin": "punch",
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.5,
+       "g": 0.6
+      }
+     ],
+     "clip": "39770"
+    },
+    {
+     "type": "slam",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "No radio.",
+       "size": 130,
+       "fx": "slam",
+       "until": 0.8,
+       "fadeout": 0.05
+      },
+      {
+       "text": "No antenna.",
+       "size": 130,
+       "fx": "slam",
+       "at": 0.8,
+       "until": 1.6,
+       "fadeout": 0.05
+      },
+      {
+       "text": "No *hardware.*",
+       "size": 130,
+       "fx": "slam",
+       "at": 1.6,
+       "glow": true
+      }
+     ],
+     "dark": 0.5,
+     "tin": "flash",
+     "sfx": [
+      {
+       "k": "hit",
+       "t": 0,
+       "d": 0.8,
+       "g": 0.6
+      },
+      {
+       "k": "hit",
+       "t": 0.8,
+       "d": 0.8,
+       "g": 0.6
+      },
+      {
+       "k": "hit",
+       "t": 1.6,
+       "d": 1.2,
+       "g": 0.8
+      }
+     ],
+     "clip": "2650"
+    },
+    {
+     "type": "end",
+     "dur": 4.4,
+     "waterfall": 0.16,
+     "leak": true,
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.7,
+       "g": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "GS01_GlobalSDR_TheWorldIsTalking_16x9.mp4",
+   "orient": "h",
+   "style": "cine",
+   "music": 614,
+   "music_start": 47.5,
+   "accent": "#FFB547",
+   "tagline": "Hear the world's radio, live.",
+   "leak_color": "#FF8A2A",
+   "shots": [
+    {
+     "type": "black",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "Right now,",
+       "font": "serif",
+       "size": 104,
+       "fx": "type",
+       "cps": 14
+      }
+     ],
+     "waterfall": 0.22,
+     "sfx": [
+      {
+       "k": "morse",
+       "t": 0.3,
+       "g": 0.8
+      },
+      {
+       "k": "static",
+       "t": 0,
+       "d": 3.0,
+       "g": 0.35
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "21617",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "the world is *talking.*",
+       "font": "serif",
+       "size": 104
+      }
+     ],
+     "sfx": [
+      {
+       "k": "sweep",
+       "t": 0.1,
+       "d": 1.3,
+       "f0": 2600,
+       "f1": 500,
+       "g": 0.6
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "2049",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "A ship far out at sea.",
+       "font": "serif",
+       "size": 70,
+       "pos": "lower"
+      }
+     ],
+     "sfx": [
+      {
+       "k": "static",
+       "t": 0,
+       "d": 0.7,
+       "g": 0.3
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "4204",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "Weather for pilots over the ocean.",
+       "font": "serif",
+       "size": 70,
+       "pos": "lower"
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "28901",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "A time signal, counting every second.",
+       "font": "serif",
+       "size": 70,
+       "pos": "lower"
+      }
+     ],
+     "dark": 0.0,
+     "sfx": [
+      {
+       "k": "tick",
+       "t": 0,
+       "d": 2.4,
+       "g": 0.7
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "5295",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "Two radio amateurs, a continent apart.",
+       "font": "serif",
+       "size": 70,
+       "pos": "lower"
+      }
+     ],
+     "sfx": [
+      {
+       "k": "morse",
+       "t": 0.2,
+       "code": "-.. -..-",
+       "u": 0.06,
+       "g": 0.5
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "49878",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "A voice from the other side of the world.",
+       "font": "serif",
+       "size": 70,
+       "pos": "lower"
+      }
+     ]
+    },
+    {
+     "type": "black",
+     "dur": 2.6,
+     "text": [
+      {
+       "text": "You just couldn't *hear it.*",
+       "font": "serif",
+       "size": 96
+      }
+     ],
+     "waterfall": 0.45,
+     "sfx": [
+      {
+       "k": "static",
+       "t": 0,
+       "d": 2.6,
+       "g": 0.8
+      }
+     ]
+    },
+    {
+     "type": "slam",
+     "dur": 1.8,
+     "text": [
+      {
+       "text": "Until now.",
+       "size": 140,
+       "fx": "slam",
+       "glow": true
+      }
+     ],
+     "tin": "flash",
+     "sfx": [
+      {
+       "k": "hit",
+       "t": 0,
+       "d": 1.6,
+       "g": 1.0
+      }
+     ],
+     "waterfall": 0.3
+    },
+    {
+     "type": "phone",
+     "file": "sdr_rec.mp4",
+     "dur": 3.6,
+     "text": [
+      {
+       "text": "Hear the world's radio. *Live.*",
+       "pos": "left",
+       "size": 74
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.163,
+     "tin": "glitch",
+     "hud": true,
+     "freq": 14305.5,
+     "sfx": [
+      {
+       "k": "sweep",
+       "t": 0,
+       "d": 0.8,
+       "f0": 3000,
+       "f1": 900,
+       "g": 0.5
+      }
+     ],
+     "clip": "1610"
+    },
+    {
+     "type": "phone",
+     "file": "sdr_c2.mp4",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "*1,300+* real receivers. Every continent.",
+       "pos": "left",
+       "size": 74
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.22,
+     "tin": "punch",
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.5,
+       "g": 0.6
+      }
+     ],
+     "clip": "21618"
+    },
+    {
+     "type": "phone",
+     "file": "sdr_prev.mp4",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "Know what's *on air*, right now.",
+       "pos": "left",
+       "size": 74
+      }
+     ],
+     "fstart": 5.0,
+     "ratio": 2.01,
+     "tin": "punch",
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.5,
+       "g": 0.6
+      }
+     ],
+     "clip": "49846",
+     "crop": [
+      0.02,
+      0.06,
+      0.98,
+      0.95
+     ]
+    },
+    {
+     "type": "phone",
+     "file": "sdr_prev.mp4",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "Drag to tune. *See every signal.*",
+       "pos": "left",
+       "size": 74
+      }
+     ],
+     "fstart": 9.5,
+     "ratio": 2.01,
+     "tin": "punch",
+     "hud": true,
+     "freq": 9395.0,
+     "sfx": [
+      {
+       "k": "sweep",
+       "t": 0.2,
+       "d": 1.0,
+       "f0": 1800,
+       "f1": 700,
+       "g": 0.4
+      }
+     ],
+     "clip": "1610",
+     "crop": [
+      0.02,
+      0.06,
+      0.98,
+      0.95
+     ]
+    },
+    {
+     "type": "phone",
+     "file": "sdr_c3.mp4",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "Know which bands are *open tonight.*",
+       "pos": "left",
+       "size": 74
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.22,
+     "tin": "punch",
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.5,
+       "g": 0.6
+      }
+     ],
+     "clip": "39770"
+    },
+    {
+     "type": "slam",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "No radio.",
+       "size": 130,
+       "fx": "slam",
+       "until": 0.8,
+       "fadeout": 0.05
+      },
+      {
+       "text": "No antenna.",
+       "size": 130,
+       "fx": "slam",
+       "at": 0.8,
+       "until": 1.6,
+       "fadeout": 0.05
+      },
+      {
+       "text": "No *hardware.*",
+       "size": 130,
+       "fx": "slam",
+       "at": 1.6,
+       "glow": true
+      }
+     ],
+     "dark": 0.5,
+     "tin": "flash",
+     "sfx": [
+      {
+       "k": "hit",
+       "t": 0,
+       "d": 0.8,
+       "g": 0.6
+      },
+      {
+       "k": "hit",
+       "t": 0.8,
+       "d": 0.8,
+       "g": 0.6
+      },
+      {
+       "k": "hit",
+       "t": 1.6,
+       "d": 1.2,
+       "g": 0.8
+      }
+     ],
+     "clip": "2650"
+    },
+    {
+     "type": "end",
+     "dur": 4.4,
+     "waterfall": 0.16,
+     "leak": true,
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.7,
+       "g": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "GS02_GlobalSDR_TuneThePlanet_15s.mp4",
+   "orient": "v",
+   "style": "tech",
+   "music": 130,
+   "music_start": 4,
+   "accent": "#FFB547",
+   "bars": false,
+   "hud": true,
+   "tagline": "Tune into the planet.",
+   "leak": false,
+   "tin": "punch",
+   "shots": [
+    {
+     "type": "black",
+     "dur": 1.2,
+     "text": [
+      {
+       "text": "6070.00 kHz",
+       "font": "mono",
+       "size": 120,
+       "fx": "slam",
+       "glow": true,
+       "color": "#FFB547"
+      }
+     ],
+     "waterfall": 0.6,
+     "sfx": [
+      {
+       "k": "sweep",
+       "t": 0,
+       "d": 1.1,
+       "f0": 3200,
+       "f1": 600,
+       "g": 0.6
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "21617",
+     "dur": 0.9,
+     "text": [
+      {
+       "text": "SHORTWAVE",
+       "font": "mono",
+       "size": 124,
+       "fx": "slam",
+       "glow": true
+      }
+     ],
+     "sfx": [
+      {
+       "k": "hit",
+       "t": 0,
+       "d": 0.6,
+       "g": 0.5
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "5295",
+     "dur": 0.9,
+     "text": [
+      {
+       "text": "HAM RADIO",
+       "font": "mono",
+       "size": 124,
+       "fx": "slam",
+       "glow": true
+      }
+     ],
+     "sfx": [
+      {
+       "k": "morse",
+       "t": 0.1,
+       "code": "-.-.",
+       "u": 0.05,
+       "g": 0.5
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "4204",
+     "dur": 0.9,
+     "text": [
+      {
+       "text": "AVIATION",
+       "font": "mono",
+       "size": 124,
+       "fx": "slam",
+       "glow": true
+      }
+     ],
+     "sfx": [
+      {
+       "k": "hit",
+       "t": 0,
+       "d": 0.6,
+       "g": 0.5
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "28901",
+     "dur": 0.9,
+     "text": [
+      {
+       "text": "TIME SIGNALS",
+       "font": "mono",
+       "size": 112,
+       "fx": "slam",
+       "glow": true
+      }
+     ],
+     "sfx": [
+      {
+       "k": "tick",
+       "t": 0,
+       "d": 0.9,
+       "g": 0.6
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "1164",
+     "dur": 0.9,
+     "text": [
+      {
+       "text": "MARINE",
+       "font": "mono",
+       "size": 124,
+       "fx": "slam",
+       "glow": true
+      }
+     ],
+     "sfx": [
+      {
+       "k": "hit",
+       "t": 0,
+       "d": 0.6,
+       "g": 0.5
+      }
+     ]
+    },
+    {
+     "type": "phone",
+     "file": "sdr_rec.mp4",
+     "dur": 2.6,
+     "text": [
+      {
+       "text": "Tune into the *planet.*",
+       "pos": "top",
+       "size": 84
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.163,
+     "tin": "glitch",
+     "freq": 14305.5,
+     "sfx": [
+      {
+       "k": "sweep",
+       "t": 0,
+       "d": 0.9,
+       "g": 0.5
+      }
+     ],
+     "clip": "1610"
+    },
+    {
+     "type": "phone",
+     "file": "sdr_c1.mp4",
+     "dur": 2.0,
+     "text": [
+      {
+       "text": "*1,300+* live receivers",
+       "pos": "top",
+       "size": 84
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.22,
+     "freq": 5910.0,
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.4,
+       "g": 0.6
+      }
+     ],
+     "clip": "21618"
+    },
+    {
+     "type": "phone",
+     "file": "sdr_c2.mp4",
+     "dur": 1.8,
+     "text": [
+      {
+       "text": "Every *continent.*",
+       "pos": "top",
+       "size": 84
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.22,
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.4,
+       "g": 0.6
+      }
+     ],
+     "clip": "21617"
+    },
+    {
+     "type": "end",
+     "dur": 3.0,
+     "waterfall": 0.16,
+     "leak": true,
+     "hud": false,
+     "sfx": [
+      {
+       "k": "hit",
+       "t": 0,
+       "d": 1.2,
+       "g": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "GS03_GlobalSDR_MidnightDial.mp4",
+   "orient": "v",
+   "style": "warm",
+   "music": 587,
+   "music_start": 14,
+   "accent": "#FFC56E",
+   "tagline": "Hear the world's radio, live.",
+   "leak": true,
+   "leak_color": "#FFB060",
+   "shots": [
+    {
+     "type": "broll",
+     "clip": "43374",
+     "dur": 3.4,
+     "text": [
+      {
+       "text": "Remember turning the dial *at midnight?*",
+       "font": "serifi",
+       "size": 88
+      }
+     ],
+     "sfx": [
+      {
+       "k": "sweep",
+       "t": 0.3,
+       "d": 2.4,
+       "f0": 1400,
+       "f1": 400,
+       "g": 0.35
+      },
+      {
+       "k": "static",
+       "t": 0,
+       "d": 3.4,
+       "g": 0.25
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "424",
+     "dur": 2.8,
+     "text": [
+      {
+       "text": "Static... then a voice *from far away.*",
+       "font": "serifi",
+       "size": 84
+      }
+     ],
+     "sfx": [
+      {
+       "k": "static",
+       "t": 0,
+       "d": 1.6,
+       "g": 0.35
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "4433",
+     "dur": 2.8,
+     "text": [
+      {
+       "text": "That feeling never really *left.*",
+       "font": "serifi",
+       "size": 84
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "39770",
+     "dur": 2.6,
+     "text": [
+      {
+       "text": "Now the dial is *in your pocket.*",
+       "font": "serifi",
+       "size": 84
+      }
+     ]
+    },
+    {
+     "type": "phone",
+     "file": "sdr_c1.mp4",
+     "dur": 3.4,
+     "text": [
+      {
+       "text": "Real receivers. *Live*, worldwide.",
+       "pos": "top",
+       "size": 78,
+       "font": "serifi"
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.22,
+     "tin": "xfade",
+     "clip": "43374"
+    },
+    {
+     "type": "phone",
+     "file": "sdr_prev.mp4",
+     "dur": 3.2,
+     "text": [
+      {
+       "text": "See the station, country and *language.*",
+       "pos": "top",
+       "size": 74,
+       "font": "serifi"
+      }
+     ],
+     "fstart": 5.0,
+     "ratio": 2.01,
+     "tin": "xfade",
+     "clip": "424",
+     "crop": [
+      0.02,
+      0.06,
+      0.98,
+      0.95
+     ]
+    },
+    {
+     "type": "phone",
+     "file": "sdr_prev.mp4",
+     "dur": 3.2,
+     "text": [
+      {
+       "text": "Drag to tune. *Pinch to zoom.*",
+       "pos": "top",
+       "size": 78,
+       "font": "serifi"
+      }
+     ],
+     "fstart": 9.5,
+     "ratio": 2.01,
+     "tin": "xfade",
+     "clip": "4433",
+     "crop": [
+      0.02,
+      0.06,
+      0.98,
+      0.95
+     ]
+    },
+    {
+     "type": "phone",
+     "file": "sdr_c5.mp4",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "Keep your favorite *channels.*",
+       "pos": "top",
+       "size": 78,
+       "font": "serifi"
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.22,
+     "tin": "xfade",
+     "clip": "39770"
+    },
+    {
+     "type": "broll",
+     "clip": "1610",
+     "dur": 2.6,
+     "text": [
+      {
+       "text": "Midnight, anywhere on *Earth.*",
+       "font": "serifi",
+       "size": 88
+      }
+     ]
+    },
+    {
+     "type": "end",
+     "dur": 4.2,
+     "waterfall": 0.16,
+     "leak": true
+    }
+   ]
+  },
+  {
+   "file": "GS04_GlobalSDR_TonightsBands.mp4",
+   "orient": "v",
+   "style": "night",
+   "music": 140,
+   "music_start": 2,
+   "accent": "#7CF0FF",
+   "tagline": "Know where to listen tonight.",
+   "leak": true,
+   "leak_color": "#2A9DFF",
+   "hud": true,
+   "tin": "glitch",
+   "shots": [
+    {
+     "type": "broll",
+     "clip": "30094",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "Space weather decides *what you hear.*",
+       "font": "mono",
+       "size": 78,
+       "fx": "type",
+       "cps": 26
+      }
+     ],
+     "sfx": [
+      {
+       "k": "static",
+       "t": 0,
+       "d": 1.2,
+       "g": 0.4
+      }
+     ]
+    },
+    {
+     "type": "broll",
+     "clip": "1610",
+     "dur": 2.6,
+     "text": [
+      {
+       "text": "K index. Solar flux. *Sunspots.*",
+       "font": "mono",
+       "size": 78,
+       "fx": "type",
+       "cps": 26
+      }
+     ]
+    },
+    {
+     "type": "phone",
+     "file": "sdr_c3.mp4",
+     "dur": 3.4,
+     "text": [
+      {
+       "text": "Live NOAA data, *band by band.*",
+       "pos": "top",
+       "size": 76,
+       "font": "mono"
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.22,
+     "clip": "30094"
+    },
+    {
+     "type": "phone",
+     "file": "sdr_c3.mp4",
+     "dur": 2.8,
+     "text": [
+      {
+       "text": "Know your next *greyline.*",
+       "pos": "top",
+       "size": 76,
+       "font": "mono"
+      }
+     ],
+     "fstart": 3.5,
+     "ratio": 2.22,
+     "clip": "1610"
+    },
+    {
+     "type": "phone",
+     "file": "sdr_c2.mp4",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "Pick a receiver *anywhere on Earth.*",
+       "pos": "top",
+       "size": 76,
+       "font": "mono"
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.22,
+     "clip": "21618"
+    },
+    {
+     "type": "phone",
+     "file": "sdr_c4.mp4",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "Log the catch. *One tap.*",
+       "pos": "top",
+       "size": 76,
+       "font": "mono"
+      }
+     ],
+     "fstart": 3.0,
+     "ratio": 2.22,
+     "sfx": [
+      {
+       "k": "morse",
+       "t": 0.4,
+       "code": "- ..-",
+       "u": 0.06,
+       "g": 0.4
+      }
+     ],
+     "clip": "5295"
+    },
+    {
+     "type": "broll",
+     "clip": "5295",
+     "dur": 2.6,
+     "text": [
+      {
+       "text": "Built for DXers. *Easy for beginners.*",
+       "font": "mono",
+       "size": 78
+      }
+     ]
+    },
+    {
+     "type": "end",
+     "dur": 4.0,
+     "waterfall": 0.16,
+     "leak": true,
+     "hud": false,
+     "sfx": [
+      {
+       "k": "hit",
+       "t": 0,
+       "d": 1.2,
+       "g": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "GS05_GlobalSDR_EveryScreen.mp4",
+   "orient": "v",
+   "style": "cine",
+   "music": 846,
+   "music_start": 10,
+   "accent": "#FFB547",
+   "bars": false,
+   "tagline": "One radio. Every screen.",
+   "leak": true,
+   "tin": "punch",
+   "shots": [
+    {
+     "type": "black",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "One radio.",
+       "size": 120,
+       "fx": "slam",
+       "until": 1.1,
+       "fadeout": 0.1
+      },
+      {
+       "text": "*Every screen.*",
+       "size": 120,
+       "fx": "slam",
+       "at": 1.1,
+       "glow": true
+      }
+     ],
+     "waterfall": 0.35,
+     "sfx": [
+      {
+       "k": "hit",
+       "t": 0,
+       "d": 0.8,
+       "g": 0.6
+      },
+      {
+       "k": "hit",
+       "t": 1.1,
+       "d": 1.0,
+       "g": 0.7
+      }
+     ]
+    },
+    {
+     "type": "phone",
+     "file": "sdr_rec.mp4",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "iPhone",
+       "pos": "top",
+       "size": 110,
+       "fx": "slam"
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.163,
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.5,
+       "g": 0.6
+      }
+     ],
+     "clip": "49846"
+    },
+    {
+     "type": "tablet",
+     "file": "sdr_ipad.mp4",
+     "crop": [
+      0,
+      0,
+      1,
+      0.9
+     ],
+     "ratio": 0.675,
+     "dur": 3.4,
+     "clip": "41375",
+     "fstart": 2,
+     "text": [
+      {
+       "text": "iPad",
+       "pos": "top",
+       "size": 110,
+       "fx": "slam"
+      }
+     ],
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.5,
+       "g": 0.6
+      }
+     ]
+    },
+    {
+     "type": "wide",
+     "file": "sdr_duo.mp4",
+     "ratio": 0.4615,
+     "dur": 3.4,
+     "clip": "49878",
+     "fstart": 8,
+     "text": [
+      {
+       "text": "iPhone Duo",
+       "pos": "top",
+       "size": 110,
+       "fx": "slam"
+      },
+      {
+       "text": "Made for every pose.",
+       "pos": "lower",
+       "y": 1420,
+       "size": 60,
+       "font": "sansm",
+       "at": 0.6
+      }
+     ],
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.5,
+       "g": 0.6
+      }
+     ]
+    },
+    {
+     "type": "watch",
+     "image": "~/kho/real/watch1.jpg",
+     "ratio": 1.192,
+     "dur": 2.8,
+     "clip": "39770",
+     "text": [
+      {
+       "text": "Apple Watch",
+       "pos": "top",
+       "size": 110,
+       "fx": "slam"
+      },
+      {
+       "text": "Tune with the Digital Crown.",
+       "pos": "lower",
+       "y": 1500,
+       "size": 60,
+       "font": "sansm",
+       "at": 0.6
+      }
+     ],
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.5,
+       "g": 0.6
+      }
+     ]
+    },
+    {
+     "type": "phone",
+     "file": "sdr_c1.mp4",
+     "dur": 3.0,
+     "text": [
+      {
+       "text": "Android & Wear OS",
+       "pos": "top",
+       "size": 100,
+       "fx": "slam"
+      }
+     ],
+     "fstart": 0,
+     "ratio": 2.22,
+     "sfx": [
+      {
+       "k": "whoosh",
+       "t": 0,
+       "d": 0.5,
+       "g": 0.6
+      }
+     ],
+     "clip": "21617"
+    },
+    {
+     "type": "slam",
+     "dur": 2.4,
+     "text": [
+      {
+       "text": "Widgets.",
+       "size": 124,
+       "fx": "slam",
+       "until": 0.8,
+       "fadeout": 0.05
+      },
+      {
+       "text": "Live Activities.",
+       "size": 110,
+       "fx": "slam",
+       "at": 0.8,
+       "until": 1.6,
+       "fadeout": 0.05
+      },
+      {
+       "text": "*Siri.*",
+       "size": 130,
+       "fx": "slam",
+       "at": 1.6,
+       "glow": true
+      }
+     ],
+     "dark": 0.5,
+     "sfx": [
+      {
+       "k": "hit",
+       "t": 0,
+       "d": 0.8,
+       "g": 0.5
+      },
+      {
+       "k": "hit",
+       "t": 0.8,
+       "d": 0.8,
+       "g": 0.5
+      },
+      {
+       "k": "hit",
+       "t": 1.6,
+       "d": 1.2,
+       "g": 0.7
+      }
+     ],
+     "clip": "1610"
+    },
+    {
+     "type": "end",
+     "dur": 4.0,
+     "waterfall": 0.16,
+     "leak": true
+    }
+   ]
+  }
+ ]
+}

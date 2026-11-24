@@ -46,16 +46,22 @@
     }
   },
   "iosStatus": "live",
-  "googlePlay": null,
-  "androidStatus": null,
+  "googlePlay": {
+    "package": "com.orientpro.globalsdr",
+    "url": "https://play.google.com/store/apps/details?id=com.orientpro.globalsdr",
+    "model": "ads-rewarded",
+    "privacy": "/globalsdr-android-privacy.html",
+    "minimumOs": "10"
+  },
+  "androidStatus": "live",
   "platforms": {
     "iphone": true,
     "ipad": true,
     "mac": "ipad-app",
     "watch": true,
     "vision": "ipad-app",
-    "android": false,
-    "wearOs": false
+    "android": true,
+    "wearOs": true
   },
   "surfaces": {
     "widgets": true,

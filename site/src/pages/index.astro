@@ -6,11 +6,17 @@ import Base from '../layouts/Base.astro';
 import PlatformChips from '../components/PlatformChips.astro';
 import HomeDirectory from '../components/HomeDirectory.astro';
 import DeveloperBadges from '../components/DeveloperBadges.astro';
-import { site, apps, current, legacy, featured, stats, cleanShot, poster, frameFor, pageUrl, shortName, TELEGRAM } from '../lib/home';
+import { site, apps, current, legacy, featured, stats, cleanShot, poster, frameFor, pageUrl, shortName, TELEGRAM, spotlight, showSpotlight } from '../lib/home';
+import { bySlug } from '../lib/apps';
 import { tagline, isNew } from '../lib/apps';
 import '../styles/home.css';
 
 const wall = [...apps].sort((a, b) => a.slug.localeCompare(b.slug));
+// Hero film strips: the icons dealt round-robin into 6 columns that scroll up and down endlessly
+const REELS = 6;
+const REEL_SECONDS = [46, 38, 52, 42, 56, 40];
+const reels = Array.from({ length: REELS }, (_, c) => wall.filter((_, i) => i % REELS === c));
+const spot = showSpotlight ? bySlug(spotlight.slug) : null;
 ---
 <Base
   title="ORIENTPRO — Apps for iPhone, iPad, Mac, Apple Watch and Android"
@@ -35,12 +41,40 @@ const wall = [...apps].sort((a, b) => a.slug.localeCompare(b.slug));
           <div><dd>{stats.languages}</dd><dt>languages</dt></div>
         </dl>
       </div>
-      <ul class="home-wall" aria-label="Our apps">
-        {wall.map((a, i) => (
-          <li style={`--i:${i}`} data-app={a.slug}><a href={pageUrl(a)} title={shortName(a)}><img src={`/assets/icons/${a.slug}.png`} alt={shortName(a)} width="80" height="80" fetchpriority={i < 6 ? 'high' : undefined} /></a></li>
-        ))}
-      </ul>
+      <div class="home-wall" role="group" aria-label="Our apps">
+        <div class="home-wall__tilt">
+          {reels.map((col, c) => (
+            <ul class="home-reel" data-dir={c % 2 ? 'down' : 'up'} style={`--dur:${REEL_SECONDS[c % REEL_SECONDS.length]}s;--phase:${[0, .37, .12, .61, .28, .83][c % 6]}`}>
+              {/* Each strip holds its icons 4 times so translateY(-50%) loops seamlessly; only the first copy is focusable and read out */}
+              {[...col, ...col, ...col, ...col].map((a, i) => {
+                const copy = i >= col.length;
+                return (
+                  <li data-app={a.slug} aria-hidden={copy ? 'true' : undefined}>
+                    <a href={pageUrl(a)} title={shortName(a)} tabindex={copy ? -1 : undefined}><img src={`/assets/icons/${a.slug}.png`} alt={copy ? '' : shortName(a)} width="80" height="80" fetchpriority={!copy && c < 6 && i < 2 ? 'high' : undefined} loading={i >= col.length * 2 ? 'lazy' : undefined} /></a>
+                  </li>
+                );
+              })}
+            </ul>
+          ))}
+        </div>
+      </div>
     </section>
+
+    {spot && (
+      <section class="home-spot" data-app={spot.slug} aria-labelledby="spot">
+        <div class="home-spot__copy">
+          <p class="home-spot__eyebrow"><img src={`/assets/icons/${spot.slug}.png`} alt="" width="28" height="28" />{spotlight.eyebrow}</p>
+          <h2 id="spot">{spotlight.title}</h2>
+          <p>{spotlight.text}</p>
+          <div class="home-spot__actions">
+            {spot.googlePlay && <a href={spot.googlePlay.url} aria-label={`Get ${shortName(spot)} on Google Play`}><img class="op-badge-google" src="/assets/badges/google-play-en.png" alt="Get it on Google Play" width="148" height="44" /></a>}
+            {spot.appStore && <a href={spot.appStore.url} aria-label={`Download ${shortName(spot)} on the App Store`}><img class="op-badge-apple" src="/assets/badges/app-store-white-en-us.svg" alt="Download on the App Store" width="132" height="44" /></a>}
+            <a class="home-spot__more" href={pageUrl(spot)}>Explore {shortName(spot)} →</a>
+          </div>
+        </div>
+        <img class="home-spot__img" src={spotlight.image} alt={spotlight.imageAlt} width="1600" height="686" loading="lazy" decoding="async" />
+      </section>
+    )}
 
     <section class="home-section" aria-labelledby="new">
       <h2 id="new">New and featured</h2>

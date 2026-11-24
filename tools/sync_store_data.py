@@ -173,6 +173,9 @@ def main():
             "googlePlay": None if not m.get("playPackage") else {
                 "package": m["playPackage"],
                 "url": f'https://play.google.com/store/apps/details?id={m["playPackage"]}',
+                # optional, from apps.manual.json: how the Android build earns (e.g. "ads-rewarded": free with ads,
+                # extras unlocked by rewarded ads, no purchases), its own privacy page, and the lowest Android version
+                **{k: m[f] for k, f in (("model", "playModel"), ("privacy", "playPrivacy"), ("minimumOs", "playMinimumOs")) if m.get(f)},
             },
             "androidStatus": "live" if m.get("playPackage") else m.get("androidStatus"),
             "platforms": {**(platforms(a) if a else {}), **({"vision": "native"} if m.get("visionNative") else {}), "android": bool(m.get("playPackage")), "wearOs": m.get("wearOs", False)},

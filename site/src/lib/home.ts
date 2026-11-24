@@ -45,6 +45,7 @@ const CLEAN: Record<string, string> = {
   aurora: '/assets/apps/aurora/iphone-01.webp',
   pinbord: '/assets/apps/pinbord/iphone-03.webp',
   omnidoc: '/assets/apps/omnidoc/android-01.webp',
+  globalsdr: '/assets/apps/globalsdr/media/clip-1.webp',
 };
 export const cleanShot = (a: App) => CLEAN[a.slug] ?? null;
 /** The App Store / Play listing's first screenshot (usually a captioned poster); falls back to a clean screen. */
@@ -64,5 +65,17 @@ export const directory = apps.map((a) => ({
   ].filter(([, h]) => h) as [string, string][],
 })).filter((d) => d.links.length);
 
+
+/** Launch spotlight under the hero. It disappears by itself after `until` (checked at build time), so set a new one per launch. */
+export const spotlight = {
+  slug: 'globalsdr',
+  until: '2027-01-31',
+  eyebrow: 'Just landed on Google Play',
+  title: 'GlobalSDR is now on Android and Wear OS',
+  text: 'Hear the world’s radio, live: 1,300+ real receivers on every continent, a live waterfall, what’s on air right now and NOAA band conditions. On iPhone, iPad, Apple Watch, and now Android phones, tablets and Wear OS watches.',
+  image: '/assets/apps/globalsdr/media/hero-poster.webp',
+  imageAlt: 'GlobalSDR on iPad, iPhone Duo and iPhone with live shortwave waterfalls',
+};
+export const showSpotlight = Date.now() < Date.parse(spotlight.until);
 
 export { apps, pageUrl, shortName };

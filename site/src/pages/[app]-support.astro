@@ -37,19 +37,24 @@ const hasSubscription = /subscri/i.test(desc) || /subscri/i.test(pd?.purchases ?
 const hasPurchase = hasSubscription || /lifetime|purchase|premium|\bpro\b/i.test(desc);
 const noAccount = /no account|nothing to sign in|no accounts/i.test(desc + ' ' + (pd?.summary ?? ''));
 const notCollected = pd?.storeLabel.some((c) => c.type === 'Data Not Collected');
+const gp = app.googlePlay;
+// Android builds with model "ads-rewarded" are free with ads and have no purchases: Google Play steps don't apply
+const playBuys = p.android && gp?.model !== 'ads-rewarded';
 const langNames = new Intl.DisplayNames(['en'], { type: 'language' });
 const langs = (app.appStore?.languages ?? []).map((l) => { try { return langNames.of(l) ?? l; } catch { return l; } });
 
 const faq: [string, string][] = [];
-faq.push([`Which devices does ${name} work on?`, `${name} works on ${list(works)}${app.appStore ? `, and needs iOS ${app.appStore.minimumOs} or later on iPhone` : ''}.${surfaces.length ? ` It also supports ${list(surfaces)}.` : ''}`]);
+const needs = [app.appStore && `iOS ${app.appStore.minimumOs} or later on iPhone`, gp?.minimumOs && `Android ${gp.minimumOs} or later on Android phones`].filter(Boolean) as string[];
+faq.push([`Which devices does ${name} work on?`, `${name} works on ${list(works)}${needs.length ? `, and needs ${list(needs)}` : ''}.${surfaces.length ? ` It also supports ${list(surfaces)}.` : ''}`]);
 if (noAccount) faq.push([`Do I need an account?`, `No. ${name} works without an account or sign-in.`]);
 if (pd) faq.push([`Does ${name} collect my data?`, notCollected
   ? `No. ${name}'s App Store privacy label is "Data Not Collected". Details are on the ${name} privacy page.`
   : `${name}'s App Store privacy label lists: ${pd.storeLabel.map((c) => `${c.type.toLowerCase()} (${c.items.join(', ').toLowerCase()})`).join('; ')}. The ${name} privacy page explains each one and how to turn tracking off.`]);
+if (gp?.model === 'ads-rewarded') faq.push([`Why does the Android version show ads?`, `On Android, ${name} is free and shows ads from Google AdMob${gp.privacy ? ', which may use data as described in the Android privacy policy' : ''}. Some extras unlock for a limited time when you choose to watch short ads. There are no purchases on Android${app.appStore ? ', and the iPhone and iPad version has no ads' : ''}.`]);
 if (pd && pd.permissions.length) faq.push([`Why does ${name} ask for permissions?`, pd.permissions.map((x) => `${x.name}: ${x.why}`).join(' ')]);
 if (tier) faq.push([`What do I get by upgrading?`, tier]);
-if (hasPurchase) faq.push([`How do I restore a purchase?`, `Sign in with the same Apple Account${p.android ? ' or Google account' : ''} you used to buy, open ${name}'s upgrade screen and tap Restore Purchases. Purchases belong to your account, so they also come back when you reinstall or move to a new device.`]);
-if (hasSubscription) faq.push([`How do I cancel a subscription?`, `On iPhone or iPad, open Settings, tap your name, then Subscriptions, choose ${name} and tap Cancel Subscription.${p.android ? ' On Android, open Google Play, tap your profile, then Payments and subscriptions, then Subscriptions.' : ''} Cancel at least 24 hours before the renewal date. Refunds are handled by Apple${p.android ? ' or Google' : ''}.`]);
+if (hasPurchase) faq.push([`How do I restore a purchase?`, `Sign in with the same Apple Account${playBuys ? ' or Google account' : ''} you used to buy, open ${name}'s upgrade screen and tap Restore Purchases. Purchases belong to your account, so they also come back when you reinstall or move to a new device.`]);
+if (hasSubscription) faq.push([`How do I cancel a subscription?`, `On iPhone or iPad, open Settings, tap your name, then Subscriptions, choose ${name} and tap Cancel Subscription.${playBuys ? ' On Android, open Google Play, tap your profile, then Payments and subscriptions, then Subscriptions.' : ''} Cancel at least 24 hours before the renewal date. Refunds are handled by Apple${playBuys ? ' or Google' : ''}.`]);
 if (langs.length > 1) faq.push([`Which languages does ${name} support?`, `${list(langs)}. ${name} follows your device language.`]);
 faq.push([`How do I contact you?`, `Write to info@orlproducts.com. Tell us your device, the version of ${name} and what happened; a person reads every message.`]);
 
@@ -82,7 +87,8 @@ const description = `Help with ${name}: devices, ${hasPurchase ? 'purchases and 
       </div>
       <ul class="op-links" style="margin-top:var(--space-6)">
         <li><a class="op-button op-button--secondary" href={`/${slug}.html`}>About {name}</a></li>
-        {app.web.privacy && <li><a class="op-button op-button--secondary" href={app.web.privacy}>Privacy Policy</a></li>}
+        {app.web.privacy && <li><a class="op-button op-button--secondary" href={app.web.privacy}>{gp?.privacy ? 'Privacy Policy (iOS)' : 'Privacy Policy'}</a></li>}
+        {gp?.privacy && <li><a class="op-button op-button--secondary" href={gp.privacy}>Privacy Policy (Android)</a></li>}
         <li><a class="op-button op-button--secondary" href={app.web.terms ?? '/terms.html'}>Terms</a></li>
         <li><a class="op-button op-button--primary" href={`mailto:info@orlproducts.com?subject=${encodeURIComponent(name + ' support')}`}>Email support</a></li>
       </ul>
