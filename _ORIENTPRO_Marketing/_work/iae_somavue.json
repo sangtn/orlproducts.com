@@ -1,0 +1,82 @@
+{
+ "app_name": "Somavue",
+ "icon": "assets/icons/somavue.png",
+ "accent": "#FF8A65",
+ "top": "#1a0f14",
+ "bot": "#6b1f3a",
+ "font_bold": "/mnt/user-data/uploads/orlproductscom/_ORIENTPRO_Marketing/_work/GTW-Bold.ttf",
+ "font_med": "/mnt/user-data/uploads/orlproductscom/_ORIENTPRO_Marketing/_work/GTW-Medium.ttf",
+ "music": "_ORIENTPRO_Marketing/_work/music_mixkit/mixkit_480.mp3",
+ "music_start": 2,
+ "cover_at": 5.0,
+ "end_line": "Anatomy Finals Review",
+ "end_small": "Dec 7 – 20 · iPhone & iPad",
+ "scenes": [
+  {
+   "type": "title",
+   "dur": 2.8,
+   "sub": "FINALS WEEK",
+   "text": "Anatomy final. *Monday, 8 AM.*",
+   "bgshot": "assets/apps/somavue/iphone-02.webp",
+   "bgcrop": [
+    66,
+    252,
+    534,
+    1262
+   ],
+   "bgalpha": 0.45
+  },
+  {
+   "type": "screen",
+   "dur": 3.3,
+   "shot": "assets/apps/somavue/iphone-02.webp",
+   "crop": [
+    66,
+    252,
+    534,
+    1262
+   ],
+   "text": "Peel the body, *layer by layer.*"
+  },
+  {
+   "type": "screen",
+   "dur": 3.3,
+   "shot": "assets/apps/somavue/iphone-01.webp",
+   "crop": [
+    66,
+    252,
+    534,
+    1262
+   ],
+   "text": "A name appears. *Tap it on the 3D body.*"
+  },
+  {
+   "type": "screen",
+   "dur": 3.3,
+   "shot": "assets/apps/somavue/iphone-04.webp",
+   "crop": [
+    66,
+    252,
+    534,
+    1262
+   ],
+   "text": "Origin, insertion, nerve. *Sourced.*"
+  },
+  {
+   "type": "screen",
+   "dur": 3.0,
+   "shot": "assets/apps/somavue/iphone-03.webp",
+   "crop": [
+    66,
+    252,
+    534,
+    1262
+   ],
+   "text": "18 reviews. *About 5 minutes.*"
+  },
+  {
+   "type": "end",
+   "dur": 3.4
+  }
+ ]
+}

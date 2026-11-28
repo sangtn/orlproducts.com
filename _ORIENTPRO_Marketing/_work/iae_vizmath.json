@@ -1,0 +1,15 @@
+{"app_name":"VizMath","icon":"assets/icons/vizmath.png","accent":"#C3B5FF","top":"#100c26","bot":"#33267d",
+"font_bold":"/mnt/user-data/uploads/orlproductscom/_ORIENTPRO_Marketing/_work/GTW-Bold.ttf","font_med":"/mnt/user-data/uploads/orlproductscom/_ORIENTPRO_Marketing/_work/GTW-Medium.ttf",
+"music":"_ORIENTPRO_Marketing/_work/music_mixkit/mixkit_132.mp3","music_start":4,"cover_at":5.0,
+"shapes":["assets/images/vizmath/ar-paraboloid-transparent.png","assets/images/vizmath/ar-wave-surface-transparent.png","assets/images/vizmath/ar-saddle-cut-transparent.png","assets/images/vizmath/ar-nautilus-shell-transparent.png"],
+"shape_pos_v":[[0.72,0.55],[0.26,0.72],[0.8,0.85],[0.2,0.42]],
+"shape_pos_h":[[0.68,0.45],[0.88,0.7],[0.45,0.8],[0.9,0.25]],
+"end_line":"Finals Week 3D Graphing","end_small":"Dec 7 – 18 · iPhone, iPad & Mac",
+"scenes":[
+ {"type":"title","dur":2.8,"sub":"FINALS WEEK","text":"Finals week. *Graphs on every page.*"},
+ {"type":"rec","dur":3.6,"file":"_ORIENTPRO_Marketing/Raw_ScreenRecordings/VizMath/VizMath_sliders_gallery_01.mp4","start":6,"ratio":2.1741,"text":"Drag a slider. *Watch the curve move.*"},
+ {"type":"screen","dur":3.0,"shot":"assets/images/vizmath/iphone-03-3d-wave-surface.jpg","text":"Type an equation. *See it in 3D.*"},
+ {"type":"screen","dur":3.0,"shot":"assets/images/vizmath/iphone-06-surface-intersection.jpg","text":"Slice two surfaces. *Find the curve.*"},
+ {"type":"screen","dur":3.0,"shot":"assets/images/vizmath/iphone-09-solve-problem.jpg","text":"Stuck on a problem? *See every step.*"},
+ {"type":"end","dur":3.4}
+]}
