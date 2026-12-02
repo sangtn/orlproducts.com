@@ -1,0 +1,60 @@
+# Lịch đăng 1–7/12/2026 (ET) — MAPZO + 7 app
+
+MAPZO: https://play.google.com/store/apps/details?id=com.orientpro.mapzo
+
+Mỗi kênh 2 bài/ngày (Facebook T7, CN: 1 bài): 1 MAPZO + 1 app khác. TikTok: thêm nhạc thư viện, tắt âm gốc. Sau khi lên: bình luận link (YouTube ghim).
+
+## TikTok @orient_pro26
+
+| ET | Giờ VN | App | File | Caption / Tiêu đề |
+|---|---|---|---|---|
+| Tue 1/12 1PM ET | 12-02 01:00 | VideoUpscale | Kho_Video_2026-11-17/VideoUpscale/B_19_VideoUpscale_Tilt3D.mp4 | Video Upscale \| Not bigger. Repaired. Grain and color fixed, original vs restored, and you can keep browsing while it works. What video would you restore first? #familymemories #camcorder #90snostalgia #iphonetips #restoration #VideoUpscale |
+| Tue 1/12 8PM ET | 12-02 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M01_MAPZO_CityGame.mp4 | MAPZO \| Your city, but it's a video game. Real turn-by-turn GPS, rivers of lava on your commute and night worlds that glow after sunset. Which world would you drive in? Free on Google Play. #gps #roadtrip #gaming #android #carsoftiktok #MAPZO |
+| Wed 2/12 1PM ET | 12-03 01:00 | OrigamiLearn | Kho_Video_2026-11-17/OrigamiLearn/B_16_OrigamiLearn_POVPoll.mp4 | Origami Learn \| POV: Sunday, one sheet of paper. Animals from beginner up, then make it yours in the studio. Cat face, swan or penguin? Comment A, B or C. #paperfolding #craftideas #relaxing #origamiart #handmade #OrigamiLearn |
+| Wed 2/12 8PM ET | 12-03 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M02_MAPZO_3Reasons.mp4 | MAPZO \| 3 reasons to ditch your boring map app. 1. 27 worlds, one for every mood. 2. Drive as a pixel racer or a rubber duck. 3. Turn the drive into a TikTok. Save this for your next road trip. Free on Google Play. #roadtrip #gps #androidapps #pixelart #gaming #MAPZO |
+| Thu 3/12 1PM ET | 12-04 01:00 | Auroline | Kho_Video_2026-11-17/Auroline/B_09_Auroline_POVPoll.mp4 | Auroline Aurora Forecast \| POV: Kp just jumped at midnight. Live Kp, Bz and solar wind, then the verdict for your spot. Go now, wait or sleep? Comment A, B or C. #spaceweather #astrophotography #auroraborealis #kpindex #nightphotography #Auroline |
+| Thu 3/12 8PM ET | 12-04 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M03_MAPZO_POVPoll.mp4 | MAPZO \| POV: your commute is a game level. Lava Forge, Coral Reef or Neon Night? Real GPS with spoken turns under the skin. Comment A, B or C. Free on Google Play. #commute #gps #gaming #androidapps #retrogaming #MAPZO |
+| Fri 4/12 6PM ET | 12-05 06:00 | Bumpline | Kho_Video_2026-11-17/Bumpline/B_13_Bumpline_POVPoll.mp4 | Bumpline Turbulence Forecast \| POV: the seatbelt sign just came on. "Smooth now, light in 1h08." Your trip bump by bump, even offline. Window, aisle or over the wing? Comment A, B or C. #aviation #nervousflyer #frequentflyer #traveltips #airplane #Bumpline |
+| Fri 4/12 8PM ET | 12-05 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M04_MAPZO_Tilt3D.mp4 | MAPZO \| 27 map worlds. One real GPS. 3D buildings in every world, spoken turns, your speed next to the limit and auto reroute. Which world first? Free on Google Play. #gps #navigation #androidapps #3dmap #gaming #MAPZO |
+| Sat 5/12 3PM ET | 12-06 03:00 | Somavue | Kho_Video_2026-11-17/Somavue/B_10_Somavue_POVPoll.mp4 | Somavue 3D Anatomy \| POV: anatomy practical tomorrow. Find-It on the 3D body and your weakest topics tracked. Upper limb, back or thorax? Comment A, B or C. #medstudent #nursingschool #medschool #studywithme #muscles #Somavue |
+| Sat 5/12 5PM ET | 12-06 05:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M05_MAPZO_BeforeAfter.mp4 | MAPZO \| Gray map vs MAPZO. Same route, but a neon night world or a jungle quest. Same real turn-by-turn GPS. Which one are you driving tonight? Free on Google Play. #gps #roadtrip #synthwave #androidapps #gaming #MAPZO |
+| Sun 6/12 1PM ET | 12-07 01:00 | OrigamiLearn | Kho_Video_2026-11-17/OrigamiLearn/B_24_OrigamiLearn_Tilt3D.mp4 | Origami Learn \| Drag the fold. Hold it halfway. Pick a model, fold it with your finger and level up your skills. What is your favorite model? #paperfolding #craftideas #relaxing #origamiart #handmade #OrigamiLearn |
+| Sun 6/12 8PM ET | 12-07 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M06_MAPZO_OwnWorld.mp4 | MAPZO \| Make a map out of your own photos. World Studio turns your photos into the ground, water and buildings, and your car, pet or face becomes the pointer. What would your world look like? Free on Google Play. #diy #customization #gps #androidapps #gaming #MAPZO |
+| Mon 7/12 1PM ET | 12-08 01:00 | VizMath | Kho_Video_2026-11-17/VizMath/B_15_VizMath_POVPoll.mp4 | VizMath \| POV: parabolas finally make sense. Vertex form with live sliders, or go full 3D. 2D graphs, 3D surfaces or geometry? Comment A, B or C. #mathematics #geometry #3dgraphs #stem #mathhelp #VizMath |
+| Mon 7/12 8PM ET | 12-08 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M07_MAPZO_RoadTripVideo.mp4 | MAPZO \| Holiday road trip? Make it a game video. Replay the drive with music and stats in 9:16, guidance keeps going with the screen off, and no account needed. Tag who's riding shotgun. Free on Google Play. #roadtrip #holidaytravel #gps #androidapps #gaming #MAPZO |
+
+## YouTube Shorts
+
+| ET | Giờ VN | App | File | Caption / Tiêu đề |
+|---|---|---|---|---|
+| Tue 1/12 12PM ET | 12-02 00:00 | VideoUpscale | Kho_Video_2026-11-17/VideoUpscale/B_19_VideoUpscale_Tilt3D.mp4 | Not bigger. Repaired. \| Video Upscale #shorts #vhs |
+| Tue 1/12 8PM ET | 12-02 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M01_MAPZO_CityGame.mp4 | Your city, but it's a video game \| MAPZO #shorts #gps |
+| Wed 2/12 12PM ET | 12-03 00:00 | OrigamiLearn | Kho_Video_2026-11-17/OrigamiLearn/B_16_OrigamiLearn_POVPoll.mp4 | POV: Sunday, one sheet of paper \| Origami Learn #shorts #origami |
+| Wed 2/12 8PM ET | 12-03 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M02_MAPZO_3Reasons.mp4 | 3 reasons to ditch your boring map app \| MAPZO #shorts #roadtrip |
+| Thu 3/12 12PM ET | 12-04 00:00 | Auroline | Kho_Video_2026-11-17/Auroline/B_09_Auroline_POVPoll.mp4 | POV: Kp just jumped at midnight \| Auroline Aurora Forecast #shorts #northernlights |
+| Thu 3/12 8PM ET | 12-04 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M03_MAPZO_POVPoll.mp4 | POV: your Monday commute is a game level \| MAPZO #shorts #gaming |
+| Fri 4/12 4PM ET | 12-05 04:00 | Bumpline | Kho_Video_2026-11-17/Bumpline/B_13_Bumpline_POVPoll.mp4 | POV: the seatbelt sign just came on \| Bumpline Turbulence Forecast #shorts #turbulence |
+| Fri 4/12 7PM ET | 12-05 07:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M04_MAPZO_Tilt3D.mp4 | 27 map worlds. One real GPS. \| MAPZO #shorts #navigation |
+| Sat 5/12 11AM ET | 12-05 23:00 | Somavue | Kho_Video_2026-11-17/Somavue/B_10_Somavue_POVPoll.mp4 | POV: anatomy practical tomorrow \| Somavue 3D Anatomy #shorts #anatomy |
+| Sat 5/12 7PM ET | 12-06 07:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M05_MAPZO_BeforeAfter.mp4 | Gray map vs MAPZO \| MAPZO #shorts #gps |
+| Sun 6/12 5PM ET | 12-07 05:00 | OrigamiLearn | Kho_Video_2026-11-17/OrigamiLearn/B_24_OrigamiLearn_Tilt3D.mp4 | Drag the fold. Hold it halfway. \| Origami Learn #shorts #origami |
+| Sun 6/12 8PM ET | 12-07 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M06_MAPZO_OwnWorld.mp4 | Make a map out of your own photos \| MAPZO #shorts #customization |
+| Mon 7/12 12PM ET | 12-08 00:00 | VizMath | Kho_Video_2026-11-17/VizMath/B_15_VizMath_POVPoll.mp4 | POV: parabolas finally make sense \| VizMath #shorts #math |
+| Mon 7/12 8PM ET | 12-08 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M07_MAPZO_RoadTripVideo.mp4 | Holiday road trip? Make it a game video \| MAPZO #shorts #roadtrip |
+
+## Facebook Reel (Orient Pro)
+
+| ET | Giờ VN | App | File | Caption / Tiêu đề |
+|---|---|---|---|---|
+| Tue 1/12 12PM ET | 12-02 00:00 | VideoUpscale | Kho_Video_2026-11-17/VideoUpscale/B_19_VideoUpscale_Tilt3D.mp4 | Video Upscale \| Not bigger. Repaired. Grain and color fixed, original vs restored, and you can keep browsing while it works. What video would you restore first? Search "Video Upscale" on the App Store. #familymemories #camcorder #90snostalgia #iphonetips #restoration #VideoUpscale |
+| Tue 1/12 8PM ET | 12-02 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M01_MAPZO_CityGame.mp4 | MAPZO \| Your city, but it's a video game. Real turn-by-turn GPS, rivers of lava on your commute and night worlds that glow after sunset. Which world would you drive in? Search "MAPZO" on Google Play. #gps #roadtrip #gaming #android #carsoftiktok #MAPZO |
+| Wed 2/12 12PM ET | 12-03 00:00 | OrigamiLearn | Kho_Video_2026-11-17/OrigamiLearn/B_16_OrigamiLearn_POVPoll.mp4 | Origami Learn \| POV: Sunday, one sheet of paper. Animals from beginner up, then make it yours in the studio. Cat face, swan or penguin? Comment A, B or C. Search "Origami Learn" on the App Store. #paperfolding #craftideas #relaxing #origamiart #handmade #OrigamiLearn |
+| Wed 2/12 8PM ET | 12-03 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M02_MAPZO_3Reasons.mp4 | MAPZO \| 3 reasons to ditch your boring map app. 1. 27 worlds, one for every mood. 2. Drive as a pixel racer or a rubber duck. 3. Turn the drive into a TikTok. Save this for your next road trip. Search "MAPZO" on Google Play. #roadtrip #gps #androidapps #pixelart #gaming #MAPZO |
+| Thu 3/12 12PM ET | 12-04 00:00 | Auroline | Kho_Video_2026-11-17/Auroline/B_09_Auroline_POVPoll.mp4 | Auroline Aurora Forecast \| POV: Kp just jumped at midnight. Live Kp, Bz and solar wind, then the verdict for your spot. Go now, wait or sleep? Comment A, B or C. Search "Auroline" on the App Store. #spaceweather #astrophotography #auroraborealis #kpindex #nightphotography #Auroline |
+| Thu 3/12 8PM ET | 12-04 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M03_MAPZO_POVPoll.mp4 | MAPZO \| POV: your commute is a game level. Lava Forge, Coral Reef or Neon Night? Real GPS with spoken turns under the skin. Comment A, B or C. Search "MAPZO" on Google Play. #commute #gps #gaming #androidapps #retrogaming #MAPZO |
+| Fri 4/12 12PM ET | 12-05 00:00 | Bumpline | Kho_Video_2026-11-17/Bumpline/B_13_Bumpline_POVPoll.mp4 | Bumpline Turbulence Forecast \| POV: the seatbelt sign just came on. "Smooth now, light in 1h08." Your trip bump by bump, even offline. Window, aisle or over the wing? Comment A, B or C. Search "Bumpline" on the App Store. #aviation #nervousflyer #frequentflyer #traveltips #airplane #Bumpline |
+| Fri 4/12 6PM ET | 12-05 06:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M04_MAPZO_Tilt3D.mp4 | MAPZO \| 27 map worlds. One real GPS. 3D buildings in every world, spoken turns, your speed next to the limit and auto reroute. Which world first? Search "MAPZO" on Google Play. #gps #navigation #androidapps #3dmap #gaming #MAPZO |
+| Sat 5/12 12PM ET | 12-06 00:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M05_MAPZO_BeforeAfter.mp4 | MAPZO \| Gray map vs MAPZO. Same route, but a neon night world or a jungle quest. Same real turn-by-turn GPS. Which one are you driving tonight? Search "MAPZO" on Google Play. #gps #roadtrip #synthwave #androidapps #gaming #MAPZO |
+| Sun 6/12 12PM ET | 12-07 00:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M06_MAPZO_OwnWorld.mp4 | MAPZO \| Make a map out of your own photos. World Studio turns your photos into the ground, water and buildings, and your car, pet or face becomes the pointer. What would your world look like? Search "MAPZO" on Google Play. #diy #customization #gps #androidapps #gaming #MAPZO |
+| Mon 7/12 12PM ET | 12-08 00:00 | VizMath | Kho_Video_2026-11-17/VizMath/B_15_VizMath_POVPoll.mp4 | VizMath \| POV: parabolas finally make sense. Vertex form with live sliders, or go full 3D. 2D graphs, 3D surfaces or geometry? Comment A, B or C. Search "VizMath" on the App Store. #mathematics #geometry #3dgraphs #stem #mathhelp #VizMath |
+| Mon 7/12 8PM ET | 12-08 08:00 | MAPZO | Kho_Video_MAPZO_2026-11-29/M07_MAPZO_RoadTripVideo.mp4 | MAPZO \| Holiday road trip? Make it a game video. Replay the drive with music and stats in 9:16, guidance keeps going with the screen off, and no account needed. Tag who's riding shotgun. Search "MAPZO" on Google Play. #roadtrip #holidaytravel #gps #androidapps #gaming #MAPZO |
