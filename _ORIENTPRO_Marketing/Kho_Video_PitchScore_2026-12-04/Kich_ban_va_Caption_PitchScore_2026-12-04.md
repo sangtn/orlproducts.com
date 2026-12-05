@@ -3,7 +3,8 @@
 > Ngày 04/12/2026 · Tiếng Anh Mỹ · App **chưa phát hành**, CTA là "Coming soon to the App Store".
 > Phong cách: nền đen, chữ trắng, một cụm nhấn màu xanh của app (#1E9BFF), khung máy, hình chụp và quay từ app thật.
 > Cấu trúc video theo App Preview của PitchLab: mở bằng **người ném bóng thật và đường bay của bóng**, sau đó mới đến các màn phân tích chỉ số.
-> Mỗi video có **hai phương án** để anh chọn:
+> **Anh đã chọn phương án A (05/12/2026).** Bản B giữ trong `Final/` để dự phòng.
+> Mỗi video có **hai phương án**:
 > - **A (ReviewPlayer):** cảnh quay thật phát trong trình xem lại pitch của app, có vệt đường bóng.
 > - **B (CameraStart):** bấm Start session, camera mở và quay người ném bóng thật, vệt bóng hiện ngay khi quay.
 
