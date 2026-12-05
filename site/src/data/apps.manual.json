@@ -282,6 +282,36 @@
       "tagline": "Speed Camera"
     },
     {
+      "slug": "pitchscore",
+      "appStoreId": null,
+      "playPackage": null,
+      "web": {
+        "landing": "/pitchscore.html",
+        "privacy": "/pitchscore-privacy.html",
+        "terms": "/pitchscore-terms.html",
+        "support": "/pitchscore-support.html"
+      },
+      "priority": true,
+      "group": "current",
+      "accent": "#1E9BFF",
+      "iosStatus": null,
+      "name": "PitchScore",
+      "subtitle": "Baseball & Softball Pitching",
+      "category": "Sports",
+      "accentInk": "#0B67C2",
+      "accentInkDark": "#1E9BFF",
+      "accentOn": "#1B1814",
+      "generatePage": false,
+      "brand": "PitchScore",
+      "tagline": "Pitch Tracker",
+      "platforms": {
+        "iphone": true,
+        "ipad": true,
+        "watch": true
+      },
+      "metaDescription": "Measure velocity, movement and spin on every pitch with just your iPhone. On-device, no sensors, no account. Baseball and fastpitch softball."
+    },
+    {
       "slug": "videoupscale",
       "appStoreId": 6814751776,
       "playPackage": null,

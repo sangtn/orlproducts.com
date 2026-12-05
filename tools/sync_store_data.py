@@ -178,7 +178,8 @@ def main():
                 **{k: m[f] for k, f in (("model", "playModel"), ("privacy", "playPrivacy"), ("minimumOs", "playMinimumOs")) if m.get(f)},
             },
             "androidStatus": "live" if m.get("playPackage") else m.get("androidStatus"),
-            "platforms": {**(platforms(a) if a else {}), **({"vision": "native"} if m.get("visionNative") else {}), "android": bool(m.get("playPackage")), "wearOs": m.get("wearOs", False)},
+            # before release there is no store data: apps.manual.json may list the platforms (PitchScore)
+            "platforms": {**(platforms(a) if a else m.get("platforms", {})), **({"vision": "native"} if m.get("visionNative") else {}), "android": bool(m.get("playPackage")), "wearOs": m.get("wearOs", False)},
             # CarPlay is never inferred from text (Volume Booster mentions it only as an audio output):
             # it comes from apps.manual.json, set for apps whose store text describes a CarPlay feature.
             "surfaces": {**{k: bool(re.search(p, desc, re.I)) for k, p in SURFACES.items()}, "carPlay": bool(m.get("carPlay"))},

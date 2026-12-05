@@ -1,0 +1,139 @@
+# PitchScore: kịch bản và chữ marketing (Giai đoạn 5, bản 2)
+
+> Ngày 04/12/2026 · Tiếng Anh Mỹ · App **chưa phát hành**, CTA là "Coming soon to the App Store".
+> Phong cách: nền đen, chữ trắng, một cụm nhấn màu xanh của app (#1E9BFF), khung máy, hình chụp và quay từ app thật.
+> Cấu trúc video theo App Preview của PitchLab: mở bằng **người ném bóng thật và đường bay của bóng**, sau đó mới đến các màn phân tích chỉ số.
+> Mỗi video có **hai phương án** để anh chọn:
+> - **A (ReviewPlayer):** cảnh quay thật phát trong trình xem lại pitch của app, có vệt đường bóng.
+> - **B (CameraStart):** bấm Start session, camera mở và quay người ném bóng thật, vệt bóng hiện ngay khi quay.
+
+## 1. Bảng file
+
+Mọi ảnh và video nằm trong thư mục `Final/`; đường dẫn dưới đây tính từ `Final/`.
+
+| File | Kích thước | Ghi chú |
+|---|---|---|
+| `L01_PitchScore_AppPreview_iPhone69_A_ReviewPlayer.mp4` | 886×1920, 30 fps, 27,9 s | App Preview iPhone 6.9", phương án A |
+| `L02_PitchScore_AppPreview_iPhone69_B_CameraStart.mp4` | 886×1920, 30 fps, 26,1 s | App Preview iPhone 6.9", phương án B |
+| `L03_PitchScore_AppPreview_iPad13_A_ReviewPlayer.mp4` | 1200×1600, 30 fps, 29,1 s | App Preview iPad 13", phương án A |
+| `L04_PitchScore_AppPreview_iPad13_B_CameraStart.mp4` | 1200×1600, 30 fps, 27,3 s | App Preview iPad 13", phương án B |
+| `AppStore_CreativeAssets/Header_21x9_3840x1646_A_ReviewPlayer.mp4` | 3840×1646, 30 fps, 18 s, chạy vòng | Video header của trang sản phẩm, A |
+| `AppStore_CreativeAssets/Header_21x9_3840x1646_B_CameraStart.mp4` | 3840×1646, 30 fps, 18 s, chạy vòng | Video header của trang sản phẩm, B |
+| `AppStore_CreativeAssets/Header_21x9_3840x1646.png` | 3840×1646 | Ảnh header tĩnh |
+| `AppStore_CreativeAssets/Search_3x2_3840x2560.png` | 3840×2560 | Ảnh trong kết quả tìm kiếm |
+| `AppStore_CreativeAssets/Universal_16x9_5244x2950.png` | 5244×2950 | Dùng được cho cả hai vị trí |
+| `AppStore_iPhone69/iPhone69_01…07.png` | 1320×2868 | 7 ảnh, ảnh 04 có cảnh quay thật trong trình xem lại |
+| `AppStore_iPad13/iPad13_01…05.png` | 2064×2752 | 5 ảnh, ảnh 04 có cảnh quay thật trong trình xem lại |
+| `AppStore_Duo/Duo_01…03.png` | 2853×2007 | Màn trong của iPhone Duo, chụp lại với dữ liệu mẫu mới |
+| `AppStore_Watch46/Watch46_01…04.png` | 416×496 | Ảnh trần, giờ đổi về 9:41 |
+
+Mọi video đều là H.264 kèm track AAC stereo im lặng: không nhạc, không lời đọc.
+
+## 2. Kịch bản App Preview iPhone 6.9"
+
+**A: ReviewPlayer (27,9 s)**
+
+| Thời gian | Hình | Chữ trên đầu |
+|---|---|---|
+| 0:00–0:04.8 | Màn Pitch 3 (FF 93.5 mph). Cảnh thật người ném bóng phát chậm 1/2× trong khung video. Bóng rời tay thì vệt đỏ chạy theo bóng, các chỉ số hiện ra. | Film the pitch. **Get the numbers.** |
+| 0:04.8–0:08.8 | Cùng màn, góc quay thứ hai (cầu thủ quay mặt vào camera), vệt bóng bay về phía camera | Replay **every pitch** |
+| 0:08.8–0:16.8 | Màn Live: demo ném liên tục, vận tốc, IVB, HB, spin và axis đổi theo từng pitch (tua 1,5×) | Velocity, movement & spin. **Live.** |
+| 0:16.8–0:21.8 | Summary: bảng trung bình theo loại pitch, biểu đồ Movement | Every pitch type, **averaged** |
+| 0:21.8–0:25.9 | Velocity by pitch và Pitch location (strike zone) | Velocity trend & **strike zone** |
+| 0:25.9–0:27.9 | Thẻ kết: icon, "PitchScore", "Baseball & softball pitch tracking" | |
+
+**B: CameraStart (26,1 s)**
+
+| Thời gian | Hình | Chữ trên đầu |
+|---|---|---|
+| 0:00–0:02.6 | Readiness check: camera thấy người ném bóng thật, khung vàng "Release" quanh vùng thả bóng, vòng chạm vào **Start session** | Frame the **release** |
+| 0:02.6–0:07.0 | Màn Live sau khi bấm Start: camera quay người ném, bóng rời tay kèm vệt xanh lá bay về phía camera | Film the pitch. **Get the numbers.** |
+| 0:07.0–0:24.1 | Giống A từ màn Live trở đi (Live → Summary → Strike zone) | như A |
+| 0:24.1–0:26.1 | Thẻ kết | |
+
+## 3. Kịch bản App Preview iPad 13"
+
+Cùng mạch với iPhone, quay trên iPad Pro 13" dọc. Màn iPad cho thấy danh sách pitch và chi tiết đặt cạnh nhau.
+
+- **A (29,1 s):**
+  1. Pitch 3 với cảnh thật trong trình xem lại, rồi góc quay thứ hai (0–8.8 s).
+  2. Màn Live trên iPad, demo ném liên tục, danh sách pitch tăng dần bên phải (8 s).
+  3. Summary (5 s).
+  4. Velocity và Strike zone (5,3 s).
+  5. Thẻ kết.
+- **B (27,3 s):**
+  1. Readiness check có cảnh thật, bấm Start session (2,6 s).
+  2. Camera Live quay người ném, có vệt bóng; số liệu hiện sau khi bóng rời tay (4,4 s).
+  3. Phần còn lại như A.
+
+Chữ trên đầu giống bản iPhone.
+
+## 4. Video Header & Search (Creative Assets, bố cục như PaddlePilot)
+
+- **Thông số:** 21:9, 3840×1646, 18 giây, chạy vòng liền mạch (nền trôi theo một vòng elip).
+- **Bố cục** (chép từ script dựng của PaddlePilot):
+  - iPad ngang rộng 1500 px đặt giữa.
+  - iPhone rộng 510 px bên trái.
+  - Watch rộng 375 px bên phải.
+- **Tiêu đề:** "Film the pitch. **Get the numbers.**" cỡ 120 px, nằm trên mép trên của iPad, có dải nền tối mờ cho dễ đọc. Chữ hạ thấp để không bị Dynamic Island của iPhone che khi App Store hiện header.
+- **iPhone** chạy chuỗi A hoặc B (cảnh quay thật trong app, rồi Live, rồi Summary).
+- **iPad** đổi lần lượt 3 màn, mỗi màn 6 giây, chuyển mờ dần: Session summary, Team, Progress.
+- **Watch:** màn Live (94.5 mph four-seam).
+- **Nền:** khung hình mờ tối của người ném bóng (Mixkit 856).
+- **Search 3:2:** "Velocity, movement & spin **from your iPhone**".
+- **Universal 16:9:** dùng tiêu đề của header. Nội dung chính nằm trong vùng giữa, nên crop 21:9 hay 3:2 đều không mất chữ.
+
+## 5. Chữ trên ảnh App Store
+
+**iPhone 6.9"**
+
+| # | Màn | Tiêu đề (từ **đậm** = màu xanh) | Dòng phụ |
+|---|---|---|---|
+| 1 | Live | Velocity, movement & spin. **Live.** | Just your iPhone camera. |
+| 2 | Summary | Know every pitch **by type** | Averages for velo, IVB, HB, spin and axis. |
+| 3 | Velocity + Location | Velocity trend & **strike zone** | See command, not just speed. |
+| 4 | Pitch detail (cảnh quay thật) | Every pitch, **on video** | Review, trim and share clips. |
+| 5 | List | Every pitch, **one list** | Sort and filter by pitch type. |
+| 6 | Team | Built for **coaches** & teams | Roster, programs and Remote Watcher. |
+| 7 | Home | Start free with **25 pitches** a month | Baseball and softball. |
+
+**iPad 13":**
+1. Your whole session **at a glance**
+2. A **coach dashboard** for your roster
+3. Track **progress** week to week
+4. Every pitch, **on video** (Slow-motion replay with the ball's path.)
+5. Start free with **25 pitches** a month
+
+**Duo:**
+1. Unfold for the **full picture**
+2. A **coach dashboard** in your pocket
+3. Track **progress** week to week
+
+## 6. Chữ cho App Store Connect (đề xuất, cần anh duyệt)
+
+- **Subtitle (≤ 30 ký tự):** `Pitch tracking from your phone` (30)
+- **Promotional text (≤ 170):** `Velocity, movement and spin for every pitch, measured with just your iPhone camera. Baseball and softball. Start free with 25 analyzed pitches a month.`
+
+## 7. Caption mạng xã hội (dùng khi app đã lên store)
+
+- **TikTok/Reels:** `PitchScore | Film the pitch, get the numbers: velocity, movement and spin from just your iPhone. What's your best fastball this season? #pitching #baseballtraining #softballpitching #pitchingcoach #bullpen #PitchScore`
+- **YouTube Shorts:** `PitchScore: film the pitch, get velocity, movement & spin on your iPhone`
+- **Facebook/Instagram:** `PitchScore | Track every bullpen: velocity, IVB, horizontal break, spin and a strike-zone map, all on your iPhone. Coaches get a team dashboard with workload alerts. Search "PitchScore" on the App Store. #pitching #baseballtraining #softballpitching #pitchingcoach #bullpen #PitchScore`
+
+Chưa xếp vào lịch đăng tuần vì app chưa phát hành và chưa có link store.
+
+## 8. Lưu ý trước khi nộp
+
+- **Luật App Preview của Apple:** App Preview phải là hình quay từ app. Cả A và B đều ghép cảnh stock vào khung video hoặc camera của app, nên người duyệt có thể coi là hình không quay từ app. Nếu bị từ chối, nộp lại bằng bản chỉ có hình quay app thật. Video header thuộc Creative Assets, không phải App Preview, nên rủi ro thấp hơn.
+- **Không nêu con số độ chính xác.** Chưa có bài test ngoài sân. Không có số người dùng, điểm đánh giá hay "#1".
+- **Số liệu là dữ liệu mẫu** (SampleData) có biến thiên tự nhiên: tốc độ dao động, mệt dần cuối buổi, strike zone phân tán. Tên vận động viên là tên hư cấu. Cờ `-marketing` (chỉ có ở bản Debug) ẩn nhãn "Sample".
+- **Giờ trên Watch** được vẽ lại thành 9:41, vì Simulator Watch không cho chỉnh thanh trạng thái.
+
+## 9. Cách dựng lại
+
+- **Ảnh thô:** chạy app Debug với `-seedSamples -marketing -lang en -appearance dark -AppleLocale en_US -pref.speed mph -pref.length inches -tab <home|sessions|progress|team>`; thêm `-capture` để vào luồng quay. Watch chạy với `-demoLive`. Trong zsh, phải truyền các tham số này bằng mảng, nếu không app sẽ hiện km/h và nhãn "Sample".
+- **Script** (trong scratchpad của phiên; em có thể chép vào `PitchScore/tools/marketing/` nếu anh muốn):
+  - `inapp.py`, `mk_iph.py`, `mk_ipad.py`: ghép cảnh stock vào khung camera và trình xem lại, vẽ vệt bóng.
+  - `build.py`, `ipad_segs.py`: dựng App Preview.
+  - `header.py`: Creative Assets theo bố cục PaddlePilot.
+  - `compose.py`: ảnh App Store.

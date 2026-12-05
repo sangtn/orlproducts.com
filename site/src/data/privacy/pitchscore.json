@@ -1,0 +1,55 @@
+{
+  "slug": "pitchscore",
+  "effective": "2026-12-05",
+  "storeLabel": [
+    {
+      "type": "Data Not Collected",
+      "items": []
+    }
+  ],
+  "basis": "The App Store privacy label planned for PitchScore (Data Not Collected), the app's privacy manifest and permission texts, and a check of the app's code for third-party SDKs. Draft prepared 5 December 2026; awaiting the developer's confirmation.",
+  "confirmed": false,
+  "summary": "PitchScore collects no data. Pitch videos are analyzed on your device, there is no account, and ORIENTPRO runs no server that receives your videos, measurements or athlete details.",
+  "onDevice": [
+    "Pitch videos you record, and the measurements PitchScore computes from them on your device (velocity, movement, spin, release point, location and pitch type)",
+    "Athletes, sessions, notes, comments, goals, throwing programs and pitch counts",
+    "Settings and your PitchScore Pro status"
+  ],
+  "permissions": [
+    {
+      "name": "Camera",
+      "why": "To film each pitch and measure velocity, movement and spin. Frames are analyzed on your device; the video stays on your device unless you share it.",
+      "optional": false
+    },
+    {
+      "name": "Photos (add only)",
+      "why": "To save a pitch clip to your photo library when you tap Save to Photos. PitchScore never reads your existing photos.",
+      "optional": true
+    },
+    {
+      "name": "Local Network",
+      "why": "For Remote Watcher: a second iPhone or iPad nearby can see the live feed and control capture. The two devices talk directly over your local network, encrypted; nothing is sent over the internet.",
+      "optional": true
+    }
+  ],
+  "services": [
+    {
+      "name": "Apple iCloud (CloudKit)",
+      "what": "When you are signed in to iCloud, your PitchScore data and clips sync between your devices through your own private iCloud account. If you share an athlete or a session with a coach or parent, Apple's iCloud sharing makes it visible to the people you invite, and you can stop sharing at any time. ORIENTPRO cannot read your iCloud data."
+    },
+    {
+      "name": "Apple App Store (StoreKit)",
+      "what": "Used only to buy and restore PitchScore Pro. Apple handles payment; we never see your payment details."
+    }
+  ],
+  "purchases": "PitchScore Pro is sold through the App Store as a weekly, monthly or yearly subscription, or a one-time Lifetime purchase. Apple handles payment.",
+  "icloud": true,
+  "extra": [
+    "iCloud sync uses the iCloud account on your device. To stop it, turn PitchScore off in Settings › Apple Account › iCloud; your data then stays only on that device. Videos sync over cellular only if you turn that on in PitchScore's settings.",
+    "PitchScore contains no third-party advertising, analytics or crash-reporting SDK, and shows no ads.",
+    "Apple Watch and widgets get their data from the PitchScore app on your iPhone, on your own devices.",
+    "Exports (clips, PDF and CSV reports) are created on your device and go only where you send them.",
+    "Athlete profiles need only a name; a birth year is optional and is used to suggest age-based pitch-count limits."
+  ],
+  "tracking": false
+}

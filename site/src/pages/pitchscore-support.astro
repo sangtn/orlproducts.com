@@ -1,0 +1,15 @@
+---
+// /pitchscore-support.html: PitchScore Support (iOS, iPadOS, watchOS). A hand-written page rather than the generated
+// [app]-support.astro: before release there is no App Store data (devices, languages, store text) for it to build from.
+import LegalPage from '../components/LegalPage.astro';
+import text from '../content/support/pitchscore.html?raw';
+---
+<LegalPage
+  title={'Support — PitchScore'}
+  heading="PitchScore Support"
+  eyebrow={'PitchScore: Baseball & Softball Pitching'}
+  description={'Help with PitchScore: setting up the camera, missed pitches, Free and Pro, restoring purchases, cancelling, sharing with a coach and Apple Watch.'}
+  path="/pitchscore-support.html"
+  html={text}
+  meta={'For the PitchScore app for iPhone, iPad and Apple Watch, published by ORIENTPRO. Updated 5 December 2026.'}
+/>

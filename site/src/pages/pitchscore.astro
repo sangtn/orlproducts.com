@@ -1,0 +1,564 @@
+---
+// PitchScore's own English landing page (/pitchscore.html). A dedicated page rather than the generated [app].astro
+// (apps.manual.json: generatePage false, web.landing "/pitchscore.html"), so it can explain the metrics,
+// softball and the coach features before the app is on the App Store. Plan: PitchScore/docs/LANDING_PAGE_PLAN.md.
+// Media in /assets/apps/pitchscore come from the Phase 5 marketing set (_ORIENTPRO_Marketing/Kho_Video_PitchScore_2026-12-04/Final),
+// converted to WebP with Pillow; the App Preview is re-encoded with ffmpeg (H.264, no audio, faststart).
+// Honesty: no accuracy figures, no user counts or ratings, no competitor names. AggregateRating only from real
+// App Store data. Until appStoreId is set, the CTA reads "Coming soon to the App Store".
+import Base from '../layouts/Base.astro';
+import AppCard from '../components/AppCard.astro';
+import { apps, bySlug } from '../lib/apps';
+
+const app = bySlug('pitchscore');
+const store = app.appStore;
+const site = Astro.site!.origin;
+const M = '/assets/apps/pitchscore';
+const path = '/pitchscore.html';
+
+const title = 'PitchScore: Pitch Tracking App for Baseball & Softball';
+const description = 'Measure velocity, movement and spin on every pitch with just your iPhone. On-device, no sensors, no account. Baseball and fastpitch softball.';
+
+const promises = [
+  { h: 'Honest numbers', p: 'Every metric carries a confidence mark. If PitchScore can’t measure something, it shows “—” and tells you why, never a made-up number.', i: 'M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3zM8.5 12l2.5 2.5 4.5-5' },
+  { h: 'Measured on your iPhone', p: 'Computer vision runs on the device. Your pitch videos are not uploaded anywhere for analysis.', i: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2' },
+  { h: 'No account, no sensors', p: 'Open the app and film. No sign-up, no radar gun, no smart ball, no wearable to charge.', i: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0M3 3l18 18' },
+];
+
+const steps = [
+  { n: '1', h: 'Set up', p: 'Put your iPhone or iPad on a tripod behind the plate, pick the sport and distance, and follow the Readiness Check until every item is green.' },
+  { n: '2', h: 'Throw', p: 'PitchScore spots each throw, follows the ball and saves a slow-motion clip with the ball’s path drawn on it.' },
+  { n: '3', h: 'See the numbers', p: 'Velocity, movement, spin, location and pitch type appear right after each pitch, and can be read aloud.' },
+];
+
+const metrics = [
+  { k: 'Velocity', u: 'mph · km/h', p: 'Release speed of the pitch, worked out from the ball’s whole flight in 3D rather than a single moment.' },
+  { k: 'Induced vertical break (IVB)', u: 'inches · cm', p: 'How much a pitch rises or sinks compared with a ball thrown the same way with no spin, with gravity taken out. A high-IVB four-seam fastball “rides” through the top of the zone.' },
+  { k: 'Horizontal break (HB)', u: 'inches · cm', p: 'Side-to-side movement compared with a spinless ball, seen from the catcher. It shows how far a sinker runs or a sweeper sweeps.' },
+  { k: 'Spin rate', u: 'rpm, an estimate', p: 'Estimated from the seams on 240 fps video when the ball is large and sharp enough, and from how the ball moves. PitchScore labels it as an estimate.' },
+  { k: 'Spin axis', u: 'clock face', p: 'The direction the spin pushes the ball, shown as a time on a clock (12:00 is pure backspin). Read from the movement, like the observed spin axis in pro data.' },
+  { k: 'Gyro and spin efficiency', u: 'degrees · %', p: 'How much of the spin actually moves the ball. The rest is “bullet” gyro spin, common on sliders and cutters.' },
+  { k: 'Release point and extension', u: 'feet · m', p: 'Release height and how far in front of the rubber the ball leaves the hand. A steady release point is a sign of a repeatable delivery.' },
+  { k: 'Strike-zone location', u: '9 zones + shadow', p: 'Where each pitch crossed the plate, on a zone sized for the athlete, so you see command, not just speed.' },
+  { k: 'Pitch type', u: 'automatic', p: 'Each pitch is classified automatically from its speed, movement and spin. Tap the pitch type to change it.' },
+  { k: 'PitchScore Index', u: '100 = level average', p: 'A Stuff+-style score from velocity, movement, spin and extension, compared with pitchers at the same level. The formula is in the app’s glossary. Baseball only.' },
+];
+
+const coach = [
+  { h: 'Every athlete in one place', p: 'Add your whole roster and switch athletes in the middle of a session without recalibrating. On iPad, a dashboard shows each athlete’s last session, trend and workload.' },
+  { h: 'Share and comment on every pitch', p: 'Share an athlete or a session through iCloud. Coaches and parents see the sessions and comment on single pitches. Stop sharing whenever you like.' },
+  { h: 'Remote Watcher', p: 'A second iPhone or iPad on the same Wi-Fi joins with a 4-digit code, sees the live numbers and can start, pause and end the session. Nothing goes over the internet.' },
+  { h: 'Throwing programs', p: 'Build weeks of work, from pitch type and count to intent and a target metric. Athletes see today’s plan on their Home screen.' },
+  { h: 'Pitch counts and rest days', p: 'Daily counts and rest-day guidance follow MLB and USA Baseball Pitch Smart for baseball, or a softball rule you can adjust. Guidance only, not medical advice.' },
+  { h: 'Reports and clips', p: 'Export a PDF report or a CSV of every pitch, compare two pitches side by side, and share a clip with the ball’s path and the numbers on it.' },
+];
+
+const watch = [
+  { img: 'live', alt: 'PitchScore on Apple Watch: live pitch 21, 94.5 mph four-seam fastball with IVB, HB and spin' },
+  { img: 'today', alt: 'PitchScore on Apple Watch: today’s pitch count, 21 of 85 pitches, no rest day needed' },
+  { img: 'remote', alt: 'PitchScore on Apple Watch: remote control with Pause, End session and Add pitch' },
+  { img: 'sessions', alt: 'PitchScore on Apple Watch: recent sessions with pitch counts and top velocity' },
+];
+
+const gallery = [
+  { img: 'summary', alt: 'PitchScore session summary on iPhone: averages by pitch type for velocity, IVB, HB, spin and axis, and a movement chart' },
+  { img: 'location', alt: 'PitchScore velocity-by-pitch chart and strike-zone location map on iPhone' },
+  { img: 'pitch', alt: 'PitchScore pitch replay on iPhone: a four-seam fastball at 93.5 mph with +16.5 in IVB and the ball’s path drawn on the video' },
+  { img: 'list', alt: 'PitchScore pitch list on iPhone, sortable and filterable by pitch type' },
+  { img: 'team', alt: 'PitchScore Team tab on iPhone: roster, shared athletes, throwing programs and Remote Watcher' },
+  { img: 'home', alt: 'PitchScore Home on iPhone: start a session, free analyses this month, last session and this week' },
+];
+
+const languages = ['English', 'Español', 'Español (México)', '日本語', '한국어', '繁體中文', '简体中文', 'Tiếng Việt', 'Português (Brasil)', 'Français', 'Deutsch', 'Italiano', 'Nederlands', 'Filipino'];
+
+const plans: [string, string, string][] = [
+  ['Weekly', '4.99', 'per week'],
+  ['Monthly', '7.99', 'per month'],
+  ['Yearly', '49.99', 'per year, about $0.96 a week'],
+  ['Lifetime', '99.99', 'one-time purchase'],
+];
+
+const faq: [string, string][] = [
+  ['Do I need a radar gun or sensors?', 'No. PitchScore measures from the video your iPhone or iPad records, so all you need is the device and a tripod. There is no radar, smart ball or wearable to buy.'],
+  ['How accurate is it?', 'PitchScore measures with computer vision on your device, and results depend on your iPhone, frame rate, light and setup. Every number shows how confident it is, and readings that are not realistic are never shown. We do not publish an accuracy figure. If you own a radar gun, Validation mode lets you compare PitchScore with it on your own setup. Use the numbers for training reference.'],
+  ['Does it work for fastpitch softball?', 'Yes. Softball has its own pitching distances, its own pitch types (rise, drop, curve, screw, change-up and more) and its own pitch-count rule. The PitchScore Index is baseball only, because there is no public softball baseline.'],
+  ['Does my video leave my phone?', 'Not for analysis: pitches are measured on your device and ORIENTPRO runs no server that receives them. If you are signed in to iCloud, your sessions and clips sync through your own private iCloud, and people you share with can see what you share.'],
+  ['Which iPhones and iPads work?', 'iPhone and iPad with iOS or iPadOS 17 or later, and Apple Watch with watchOS 10 or later. iPhones that film at 240 frames per second give the most measurements; at 120 fps PitchScore still works and marks what it is less sure of.'],
+  ['Can a coach or parent see my sessions?', 'Yes, if you share them. Share an athlete or a single session through iCloud; the people you invite can follow the sessions and comment on each pitch. A coach can also watch live from a second iPhone or iPad with Remote Watcher.'],
+  ['What is free, and what does Pro add?', 'Free includes unlimited recording and pitch counting and 25 analyzed pitches a month for one athlete. Pitches that can’t be measured don’t count. Pro adds unlimited analysis and athletes, sharing and comments, programs, Remote Watcher, live metrics on Apple Watch, reports and more.'],
+  ['When is PitchScore available?', 'PitchScore is coming soon to the App Store for iPhone, iPad and Apple Watch. This page will link to it as soon as it is live.'],
+];
+
+const related = ['speedgunner', 'paddlepilot']
+  .map((s) => apps.find((a) => a.slug === s))
+  .filter((a): a is NonNullable<typeof a> => !!a)
+  .concat(apps.filter((a) => a.group === 'current' && a.priority && !['pitchscore', 'speedgunner', 'paddlepilot'].includes(a.slug)))
+  .slice(0, 3);
+
+const offer = (name: string, price: string, category: string) => ({ '@type': 'Offer', name, price, priceCurrency: 'USD', category });
+const appLd = {
+  '@context': 'https://schema.org', '@type': 'MobileApplication', '@id': `${site}${path}#app`,
+  name: 'PitchScore', alternateName: 'PitchScore: Baseball & Softball Pitching', description, url: `${site}${path}`,
+  image: `${site}/assets/icons/pitchscore.png`,
+  screenshot: gallery.slice(0, 4).map((g) => `${site}${M}/iphone-${g.img}-640.webp`),
+  applicationCategory: 'SportsApplication', operatingSystem: 'iOS 17, iPadOS 17, watchOS 10',
+  inLanguage: 'en',
+  offers: [offer('PitchScore', '0', 'free'), ...plans.map(([n, p]) => offer(`PitchScore Pro, ${n}`, p, n === 'Lifetime' ? 'one-time purchase' : 'subscription'))],
+  author: { '@id': `${site}/#org` },
+  publisher: { '@type': 'Organization', '@id': `${site}/#org`, name: 'ORIENTPRO', url: `${site}/` },
+  ...(store ? { installUrl: store.url, downloadUrl: store.url, sameAs: [store.url], softwareVersion: store.version, datePublished: store.released, dateModified: store.updated, contentRating: store.contentRating } : {}),
+  ...(store?.rating && store.rating.count > 0 ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: store.rating.value, ratingCount: store.rating.count, bestRating: 5, worstRating: 1 } } : {}),
+};
+const crumbsLd = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ORIENTPRO', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: 'Apps', item: `${site}/apps.html` },
+    { '@type': 'ListItem', position: 3, name: 'PitchScore', item: `${site}${path}` },
+  ],
+};
+const faqLd = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const videoLd = {
+  '@context': 'https://schema.org', '@type': 'VideoObject', name: 'PitchScore App Preview on iPhone',
+  description: 'Film the pitch, get the numbers: a pitch replay with the ball’s path, live velocity, movement and spin, averages by pitch type, a velocity trend and the strike zone in PitchScore on iPhone.',
+  thumbnailUrl: `${site}${M}/preview-poster-600.webp`, contentUrl: `${site}${M}/app-preview-iphone.mp4`,
+  uploadDate: '2026-12-04T00:00:00Z', duration: 'PT28S', inLanguage: 'en', width: 720, height: 1560,
+};
+const ctaNote = 'Free: 25 analyzed pitches a month';
+---
+<Base title={title} description={description} path={path} image={`${M}/og.jpg`} imageAlt="PitchScore on iPhone, iPad and Apple Watch: film the pitch, get the numbers" app="pitchscore" appStoreId={store?.id} jsonLd={[appLd, crumbsLd, faqLd, videoLd]} lang="en" theme="dark">
+<div class="ps">
+
+  <!-- Hero -->
+  <section class="ps-hero" aria-labelledby="ps-title">
+    <div class="ps-hero__glow" aria-hidden="true"></div>
+    <div class="op-wrap ps-hero__grid">
+      <div class="ps-hero__copy">
+        <div class="ps-appline">
+          <img src="/assets/icons/pitchscore.png" alt="PitchScore app icon" width="56" height="56" />
+          <div>
+            <p class="ps-appline__name">PitchScore</p>
+            <p class="ps-appline__sub">Baseball &amp; softball pitch tracking app</p>
+          </div>
+        </div>
+        <h1 id="ps-title">Pro pitch data from just your <span>phone</span></h1>
+        <p class="ps-lead">PitchScore films every pitch with your iPhone camera and measures velocity, movement and spin right on the device. No radar gun, no sensors, no account.</p>
+        <div class="ps-cta">
+          {store ? (
+            <a class="ps-store" href={store.url} aria-label="Download PitchScore on the App Store"><img src="/assets/badges/app-store-white-en-us.svg" alt="Download on the App Store" width="150" height="50" /></a>
+          ) : (
+            <p class="ps-soon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2zM14 5.1c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>Coming soon to the App Store</p>
+          )}
+          <p class="ps-cta__note">{ctaNote}</p>
+        </div>
+        <ul class="ps-chips" aria-label="Works on">
+          <li>iPhone</li><li>iPad</li><li>Apple Watch</li><li>Widgets</li>
+        </ul>
+      </div>
+      <div class="ps-hero__media">
+        <img class="ps-hero__phone" src={`${M}/hero-live-400.webp`} srcset={`${M}/hero-live-400.webp 400w, ${M}/hero-live-800.webp 800w`} sizes="(max-width: 860px) 72vw, 380px" width="800" height="1680" alt="PitchScore live screen on iPhone: 58.3 mph softball screwball with +1.7 in IVB, 13.6 in HB, 1,120 rpm active spin and a 2:45 spin axis" fetchpriority="high" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Three promises -->
+  <section class="op-wrap ps-promises" aria-label="What PitchScore promises">
+    {promises.map((x) => (
+      <article>
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={x.i} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <h2>{x.h}</h2>
+        <p>{x.p}</p>
+      </article>
+    ))}
+  </section>
+
+  <!-- How it works + App Preview -->
+  <section class="op-wrap ps-sec ps-how" aria-labelledby="ps-how">
+    <div class="ps-how__copy">
+      <p class="op-eyebrow">How it works</p>
+      <h2 id="ps-how">Film the pitch. Get the numbers.</h2>
+      <p class="ps-sub">A pitching app for iPhone that turns a bullpen into data in three steps. Everything you need is already in your pocket.</p>
+      <ol class="ps-steps">
+        {steps.map((s) => <li><span aria-hidden="true">{s.n}</span><div><h3>{s.h}</h3><p>{s.p}</p></div></li>)}
+      </ol>
+    </div>
+    <div class="ps-how__media">
+      <div class="ps-frame">
+        <video controls muted playsinline preload="none" poster={`${M}/preview-poster-600.webp`} width="720" height="1560" aria-label="PitchScore App Preview on iPhone: a pitch replay with the ball’s path, live metrics, session summary and strike zone">
+          <source src={`${M}/app-preview-iphone.mp4`} type="video/mp4" />
+        </video>
+      </div>
+      <p class="ps-caption">App Preview, 28 seconds. Sample data; athlete names are fictional.</p>
+    </div>
+  </section>
+
+  <!-- Metrics -->
+  <section class="ps-band" aria-labelledby="ps-metrics">
+    <div class="op-wrap">
+      <div class="ps-head">
+        <p class="op-eyebrow">What PitchScore measures</p>
+        <h2 id="ps-metrics">Velocity, IVB, spin rate and spin axis, explained</h2>
+        <p>The same pitch metrics the pros talk about, measured from your iPhone’s camera. Here is what each one means.</p>
+      </div>
+      <dl class="ps-metrics">
+        {metrics.map((m) => <div><dt><span>{m.k}</span><small>{m.u}</small></dt><dd>{m.p}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="op-wrap ps-sec" aria-labelledby="ps-gallery">
+    <div class="ps-head">
+      <p class="op-eyebrow">Every pitch, on video</p>
+      <h2 id="ps-gallery">A bullpen tracker that keeps every pitch</h2>
+      <p>Replay any pitch in slow motion with its path drawn on the video, see averages by pitch type, a movement chart, the velocity trend and where each pitch crossed the zone.</p>
+    </div>
+    <div class="ps-shots" tabindex="0" aria-label="PitchScore screenshots on iPhone">
+      {gallery.map((g) => (
+        <img src={`${M}/iphone-${g.img}-320.webp`} srcset={`${M}/iphone-${g.img}-320.webp 320w, ${M}/iphone-${g.img}-640.webp 640w`} sizes="(max-width: 600px) 62vw, 260px" width="640" height="1391" alt={g.alt} loading="lazy" decoding="async" />
+      ))}
+    </div>
+  </section>
+
+  <!-- Baseball and softball -->
+  <section class="op-wrap ps-sec ps-sports" aria-labelledby="ps-sports">
+    <div class="ps-head ps-head--center">
+      <p class="op-eyebrow">Two sports, done properly</p>
+      <h2 id="ps-sports">A baseball and softball pitching app</h2>
+      <p>Fastpitch softball is not an afterthought. Each sport has its own distances, pitch types and workload rules.</p>
+    </div>
+    <div class="ps-sports__grid">
+      <article>
+        <h3>Baseball</h3>
+        <p>Distances from 40 ft to the full 60 ft 6 in, or your own. Pitch types follow the codes used in pro data:</p>
+        <ul class="ps-tags">
+          <li class="t-ff">FF Four-seam</li><li class="t-si">SI Sinker</li><li class="t-fc">FC Cutter</li><li class="t-sl">SL Slider</li><li class="t-sw">SW Sweeper</li><li class="t-cu">CU Curveball</li><li class="t-kc">KC Knuckle curve</li><li class="t-ch">CH Changeup</li><li class="t-fs">FS Splitter</li><li class="t-kn">KN Knuckleball</li>
+        </ul>
+        <p class="ps-small">Pitch counts and rest days follow MLB and USA Baseball Pitch Smart by age. The PitchScore Index compares each pitch with the athlete’s level.</p>
+      </article>
+      <article>
+        <h3>Fastpitch softball</h3>
+        <p>Distances of 35, 40 and 43 ft, or your own, with the bigger softball in the flight model. Softball pitch types:</p>
+        <ul class="ps-tags">
+          <li class="t-ff">Fastball</li><li class="t-sl">RI Rise</li><li class="t-si">DR Drop</li><li class="t-cu">Curve</li><li class="t-fc">Screw</li><li class="t-ch">Change-up</li><li class="t-kc">Drop-curve</li><li class="t-sw">Rise-curve</li>
+        </ul>
+        <p class="ps-small">A separate softball pitch-count rule you can adjust, never baseball tables. The PitchScore Index is baseball only, because there is no public softball baseline.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Coaches -->
+  <section class="ps-band" aria-labelledby="ps-coach">
+    <div class="op-wrap ps-coach">
+      <div>
+        <div class="ps-head">
+          <p class="op-eyebrow">For coaches, parents and teams</p>
+          <h2 id="ps-coach">A pitching coach app for your whole roster</h2>
+          <p>From one private student to a full staff: every athlete’s bullpens, comments and workload in one place.</p>
+        </div>
+        <ul class="ps-features">
+          {coach.map((c) => <li><h3>{c.h}</h3><p>{c.p}</p></li>)}
+        </ul>
+      </div>
+      <div class="ps-coach__media">
+        <img class="ps-tablet" src={`${M}/ipad-team-480.webp`} srcset={`${M}/ipad-team-480.webp 480w, ${M}/ipad-team-960.webp 960w`} sizes="(max-width: 860px) 80vw, 420px" width="960" height="1280" alt="PitchScore coach dashboard on iPad: pitches this week, average fastball, workload alerts and each athlete’s status" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Devices -->
+  <section class="op-wrap ps-sec" aria-labelledby="ps-devices">
+    <div class="ps-head ps-head--center">
+      <p class="op-eyebrow">iPhone, iPad, foldable iPhone and Apple Watch</p>
+      <h2 id="ps-devices">On every Apple device you bring to the bullpen</h2>
+    </div>
+
+    <div class="ps-device ps-device--watch">
+      <div class="ps-watches" aria-label="PitchScore on Apple Watch">
+        {watch.map((w) => (
+          <div class="ps-watch"><img src={`${M}/watch-${w.img}-208.webp`} srcset={`${M}/watch-${w.img}-208.webp 208w, ${M}/watch-${w.img}-416.webp 416w`} sizes="(max-width: 600px) 40vw, 180px" width="416" height="496" alt={w.alt} loading="lazy" decoding="async" /></div>
+        ))}
+      </div>
+      <div>
+        <h3>Apple Watch: live numbers and a remote</h3>
+        <p>See each pitch’s velocity, type, movement and spin on your wrist with a tap on every pitch. Pause, end, add a missed pitch or undo from the watch, and check today’s pitch count against the limit. A complication and Home Screen and Lock Screen widgets show today’s count and rest guidance.</p>
+      </div>
+    </div>
+
+    <div class="ps-device ps-device--ipad">
+      <div class="ps-pair">
+        <img src={`${M}/ipad-detail-480.webp`} srcset={`${M}/ipad-detail-480.webp 480w, ${M}/ipad-detail-960.webp 960w`} sizes="(max-width: 600px) 45vw, 280px" width="960" height="1280" alt="PitchScore on iPad: pitch list beside a pitch replay with the ball’s path and full metrics" loading="lazy" decoding="async" />
+        <img src={`${M}/ipad-progress-480.webp`} srcset={`${M}/ipad-progress-480.webp 480w, ${M}/ipad-progress-960.webp 960w`} sizes="(max-width: 600px) 45vw, 280px" width="960" height="1280" alt="PitchScore progress on iPad: weekly velocity trend, personal records, goals and workload" loading="lazy" decoding="async" />
+      </div>
+      <div>
+        <h3>iPad: film or coach from the big screen</h3>
+        <p>Capture on iPad, or use it as a coach’s workstation with the pitch list and details side by side, the roster dashboard and progress week to week.</p>
+      </div>
+    </div>
+
+    <div class="ps-duo">
+      <img src={`${M}/duo-summary-720.webp`} srcset={`${M}/duo-summary-720.webp 720w, ${M}/duo-summary-1440.webp 1440w`} sizes="(max-width: 960px) 100vw, 920px" width="1440" height="1013" alt="PitchScore on a foldable iPhone, open flat: pitch list beside averages by pitch type and the movement chart" loading="lazy" decoding="async" />
+      <div>
+        <h3>Foldable iPhone: unfold for the full picture</h3>
+        <p>Closed, PitchScore works like on any iPhone. Unfold it for the pitch list beside your averages and charts, the team dashboard or your progress.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy + languages -->
+  <section class="op-wrap ps-sec ps-values" aria-label="Privacy and languages">
+    <article>
+      <p class="op-eyebrow">Privacy</p>
+      <h2>Data Not Collected</h2>
+      <p>That is PitchScore’s App Store privacy label. There is no account, no ads and no third-party analytics, advertising or crash-reporting SDK. Your videos and athletes stay on your devices and in your own iCloud; ORIENTPRO runs no server that receives them.</p>
+      <a class="op-button op-button--secondary" href={app.web.privacy}>Read the privacy policy</a>
+    </article>
+    <article>
+      <p class="op-eyebrow">14 languages</p>
+      <h2>Coach in your language</h2>
+      <p>Switch the whole app, Apple Watch included, in Settings › Language.</p>
+      <ul class="ps-langs">{languages.map((l) => <li>{l}</li>)}</ul>
+    </article>
+  </section>
+
+  <!-- Pricing -->
+  <section class="op-wrap ps-sec" aria-labelledby="ps-price">
+    <div class="ps-head ps-head--center">
+      <p class="op-eyebrow">Free and Pro</p>
+      <h2 id="ps-price">Start free with 25 pitches a month</h2>
+      <p>Recording and pitch counting are always free. Pitches that can’t be measured never use your free analyses.</p>
+    </div>
+    <div class="ps-price">
+      <article>
+        <h3>Free</h3>
+        <p class="ps-price__big">$0</p>
+        <ul class="ps-checks">
+          <li>Unlimited video recording and pitch counting</li>
+          <li>The ball’s path on every clip</li>
+          <li>25 analyzed pitches a month</li>
+          <li>One athlete</li>
+          <li>Pitches over the limit are kept and analyzed when you upgrade</li>
+        </ul>
+      </article>
+      <article class="is-pro">
+        <h3>PitchScore Pro</h3>
+        <ul class="ps-plans">
+          {plans.map(([n, p, per]) => <li><span>{n}</span><b>${p}</b><small>{per}</small></li>)}
+        </ul>
+        <ul class="ps-checks">
+          <li>Unlimited pitch analysis and athletes</li>
+          <li>iCloud sharing and coach comments</li>
+          <li>Throwing programs and Remote Watcher</li>
+          <li>Live metrics on Apple Watch</li>
+          <li>PDF and CSV reports, compare and merge</li>
+          <li>Clips without a watermark</li>
+        </ul>
+      </article>
+    </div>
+    <p class="ps-fine">US prices; the App Store shows the price in your country. No free trial. Weekly, Monthly and Yearly are subscriptions that renew automatically unless canceled at least 24 hours before the end of the current period; your Apple Account is charged within 24 hours before renewal. Manage or cancel in Settings › Apple Account › Subscriptions. Lifetime is a one-time purchase. See the <a href={app.web.terms}>Terms of Use</a>.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="op-wrap ps-sec ps-faqsec" aria-labelledby="ps-faq">
+    <h2 id="ps-faq">Questions</h2>
+    <div class="ps-faq">
+      {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="op-wrap ps-final" aria-labelledby="ps-final">
+    <img src="/assets/icons/pitchscore.png" alt="" width="96" height="96" loading="lazy" />
+    <h2 id="ps-final">Your next bullpen, measured.</h2>
+    <p>PitchScore for iPhone, iPad and Apple Watch. Baseball and fastpitch softball.</p>
+    {store ? (
+      <a class="ps-store ps-store--lg" href={store.url} aria-label="Download PitchScore on the App Store"><img src="/assets/badges/app-store-white-en-us.svg" alt="Download on the App Store" width="150" height="50" loading="lazy" /></a>
+    ) : (
+      <p class="ps-soon ps-soon--center">Coming soon to the App Store</p>
+    )}
+    <p class="ps-fine">Measurements are computer-vision estimates for training reference, and depend on your device, setup and light. Workload guidance is not medical advice. Screens show sample data with fictional athletes.</p>
+  </section>
+
+  <!-- Help + more -->
+  <section class="op-wrap ps-sec ps-help" aria-labelledby="ps-help">
+    <h2 id="ps-help">Help and policies</h2>
+    <ul class="op-links">
+      <li><a class="op-button op-button--secondary" href={app.web.support}>Support</a></li>
+      <li><a class="op-button op-button--secondary" href={app.web.privacy}>Privacy policy</a></li>
+      <li><a class="op-button op-button--secondary" href={app.web.terms}>Terms of use</a></li>
+      <li><a class="op-button op-button--secondary" href="mailto:info@orlproducts.com?subject=PitchScore">info@orlproducts.com</a></li>
+    </ul>
+    <h2 class="ps-more">More apps from ORIENTPRO</h2>
+    <div class="op-appgrid">{related.map((a) => <AppCard app={a} lang="en" />)}</div>
+  </section>
+</div>
+
+<style>
+  :global(html[data-app="pitchscore"][data-theme]) {
+    --ps-blue: #1E9BFF; --ps-blue-2: #6CC0FF; --ps-red: #FF453A;
+    --ps-bg: #000; --ps-bg-2: #0B0C0E; --ps-card: #121316; --ps-line: #24262B;
+    --app-accent: #1E9BFF; --app-accent-ink: #1E9BFF; --app-on-accent: #000;
+    --paper: #000; --paper-2: #0B0C0E; --paper-3: #16181C; --rule: #24262B; --rule-strong: #3A3D44;
+    --ink: #FFFFFF; --ink-soft: #B4B8C0; --ink-faint: #8E939C;
+    --ps-num: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  }
+  :global(html[data-app="pitchscore"] .op-header) { background: rgb(0 0 0 / 80%); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); position: sticky; top: 0; z-index: 20; }
+  .ps { overflow-x: clip; }
+  .ps :global(.op-eyebrow) { color: var(--ps-blue); }
+
+  /* Hero */
+  .ps-hero { position: relative; padding-block: clamp(32px, 6vw, 80px) clamp(24px, 4vw, 48px); isolation: isolate; }
+  .ps-hero__glow { position: absolute; inset: -10% -20% 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(40% 50% at 72% 45%, rgb(30 155 255 / 22%), transparent 70%), radial-gradient(30% 35% at 15% 20%, rgb(30 155 255 / 8%), transparent 70%); }
+  .ps-hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .ps-appline { display: inline-flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); }
+  .ps-appline img { border-radius: var(--radius-icon); box-shadow: 0 8px 30px rgb(30 155 255 / 35%); }
+  .ps-appline p { margin: 0; line-height: 1.25; }
+  .ps-appline__name { font-weight: 700; }
+  .ps-appline__sub { font-size: var(--text-sm); color: var(--ink-soft); }
+  .ps-hero h1 { font-size: clamp(2.4rem, 6.4vw, 4.6rem); line-height: 1.03; letter-spacing: -0.03em; }
+  .ps-hero h1 span { color: var(--ps-blue); }
+  .ps-lead { font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--ink-soft); max-width: 40ch !important; margin: var(--space-5) 0 var(--space-6) !important; }
+  .ps-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+  .ps-cta__note { margin: 0 !important; font-size: var(--text-sm); color: var(--ink-soft); }
+  .ps-soon { display: inline-flex; align-items: center; gap: 10px; margin: 0 !important; min-height: 50px; padding: 0 22px; border-radius: 12px; border: 1px solid rgb(30 155 255 / 55%); background: rgb(30 155 255 / 10%); font-weight: 700; font-size: var(--text-sm); color: #fff; }
+  .ps-soon--center { margin-inline: auto !important; }
+  .ps-store { display: inline-flex; line-height: 0; border-radius: 10px; }
+  .ps-store img { height: 50px; width: auto; }
+  .ps-store--lg img { height: 58px; }
+  .ps-chips { list-style: none; padding: 0; margin: var(--space-6) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .ps-chips li { font-size: var(--text-xs); font-weight: 700; padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--ps-line); color: var(--ink-soft); }
+  .ps-hero__media { display: flex; justify-content: center; }
+  .ps-hero__phone { width: min(380px, 72vw); height: auto; -webkit-mask-image: radial-gradient(75% 60% at 50% 50%, #000 82%, transparent 100%); mask-image: radial-gradient(75% 60% at 50% 50%, #000 82%, transparent 100%); }
+  @media (max-width: 860px) { .ps-hero__grid { grid-template-columns: 1fr; } .ps-hero__copy { text-align: left; } }
+
+  /* Promises */
+  .ps-promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); padding-block: var(--space-6); }
+  .ps-promises article { padding: var(--space-6); border-radius: var(--radius-lg); background: var(--ps-card); border: 1px solid var(--ps-line); }
+  .ps-promises svg { color: var(--ps-blue); }
+  .ps-promises h2 { font-size: var(--text-lg) !important; margin: var(--space-3) 0 var(--space-2) !important; }
+  .ps-promises p { color: var(--ink-soft); font-size: var(--text-sm); margin: 0 !important; }
+  @media (max-width: 860px) { .ps-promises { grid-template-columns: 1fr; } }
+
+  /* Sections */
+  .ps-sec { padding-block: clamp(56px, 9vw, 112px); }
+  .ps-band { background: linear-gradient(180deg, var(--ps-bg), var(--ps-bg-2) 15%, var(--ps-bg-2) 85%, var(--ps-bg)); padding-block: clamp(56px, 9vw, 112px); }
+  .ps-head { max-width: 700px; margin-bottom: var(--space-7); }
+  .ps-head h2, .ps-how h2, .ps-values h2 { font-size: clamp(1.75rem, 4.2vw, 2.75rem); letter-spacing: -0.02em; margin: var(--space-3) 0 var(--space-4); }
+  .ps-head p, .ps-sub { color: var(--ink-soft); }
+  .ps-head--center { margin-inline: auto; text-align: center; }
+  .ps-head--center p { margin-inline: auto; }
+
+  /* How it works */
+  .ps-how { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .ps-steps { list-style: none; padding: 0; margin: var(--space-6) 0 0; display: grid; gap: var(--space-5); }
+  .ps-steps li { display: grid; grid-template-columns: 44px 1fr; gap: var(--space-4); }
+  .ps-steps li > span { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 800 1.25rem/1 var(--ps-num); color: #000; background: var(--ps-blue); }
+  .ps-steps h3 { font-size: var(--text-lg) !important; margin-bottom: 4px !important; }
+  .ps-steps p { color: var(--ink-soft); margin: 0 !important; }
+  .ps-how__media { display: grid; justify-items: center; gap: var(--space-3); }
+  .ps-frame { width: min(320px, 78vw); border-radius: 44px; padding: 9px; background: linear-gradient(145deg, #2c2e33, #0b0c0e); box-shadow: 0 0 0 1px #3a3d44, 0 40px 80px rgb(0 0 0 / 60%), 0 0 80px rgb(30 155 255 / 14%); }
+  .ps-frame video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1560; border-radius: 36px; background: #000; }
+  .ps-caption { font-size: var(--text-xs); color: var(--ink-faint); margin: 0 !important; text-align: center; }
+  @media (max-width: 860px) { .ps-how { grid-template-columns: 1fr; } }
+
+  /* Metrics */
+  .ps-metrics { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: var(--space-4); }
+  .ps-metrics div { padding: var(--space-5) var(--space-6); border-radius: var(--radius-lg); background: var(--ps-card); border: 1px solid var(--ps-line); }
+  .ps-metrics dt { display: flex; flex-direction: column; gap: 4px; margin-bottom: var(--space-3); }
+  .ps-metrics dt span { font: 800 1.2rem/1.2 var(--ps-num); letter-spacing: -0.01em; }
+  .ps-metrics dt small { font-size: var(--text-xs); font-weight: 700; color: var(--ps-blue); text-transform: uppercase; letter-spacing: .06em; }
+  .ps-metrics dd { margin: 0; color: var(--ink-soft); font-size: var(--text-sm); line-height: 1.6; }
+
+  /* Gallery */
+  .ps-shots { display: flex; gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-4); scrollbar-width: thin; }
+  .ps-shots img { flex: none; width: min(260px, 62vw); height: auto; border-radius: 22px; scroll-snap-align: start; border: 1px solid var(--ps-line); }
+
+  /* Sports */
+  .ps-sports__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .ps-sports__grid article { padding: clamp(24px, 4vw, 40px); border-radius: var(--radius-xl); background: var(--ps-card); border: 1px solid var(--ps-line); }
+  .ps-sports__grid h3 { font-size: var(--text-xl) !important; margin-bottom: var(--space-3) !important; }
+  .ps-sports__grid p { color: var(--ink-soft); }
+  .ps-small { font-size: var(--text-sm); margin: var(--space-4) 0 0 !important; }
+  .ps-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ps-tags li { font: 700 13px/1 var(--ps-num); padding: 7px 11px; border-radius: var(--radius-pill); background: rgb(var(--c) / 14%); color: rgb(var(--c)); }
+  .t-ff { --c: 255 69 58; } .t-si { --c: 255 159 10; } .t-fc { --c: 191 90 242; } .t-sl { --c: 100 210 255; } .t-sw { --c: 90 200 250; }
+  .t-cu { --c: 48 209 88; } .t-kc { --c: 52 199 89; } .t-ch { --c: 255 214 10; } .t-fs { --c: 172 142 104; } .t-kn { --c: 174 174 178; }
+  @media (max-width: 760px) { .ps-sports__grid { grid-template-columns: 1fr; } }
+
+  /* Coach */
+  .ps-coach { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .ps-features { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5) var(--space-6); }
+  .ps-features li { padding-left: var(--space-4); border-left: 2px solid rgb(30 155 255 / 60%); }
+  .ps-features h3 { font-size: var(--text-md) !important; margin-bottom: 4px !important; }
+  .ps-features p { font-size: var(--text-sm); color: var(--ink-soft); margin: 0 !important; }
+  .ps-coach__media { display: flex; justify-content: center; }
+  .ps-tablet { width: min(420px, 80vw); height: auto; border-radius: 24px; border: 1px solid var(--ps-line); box-shadow: 0 40px 90px rgb(0 0 0 / 60%); }
+  @media (max-width: 860px) { .ps-coach { grid-template-columns: 1fr; } .ps-features { grid-template-columns: 1fr; } }
+
+  /* Devices */
+  .ps-device { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-bottom: clamp(48px, 7vw, 88px); }
+  .ps-device h3, .ps-duo h3 { font-size: var(--text-xl) !important; margin-bottom: var(--space-3) !important; }
+  .ps-device p, .ps-duo p { color: var(--ink-soft); }
+  .ps-device--ipad > :first-child { order: 2; }
+  .ps-watches { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+  .ps-watch { aspect-ratio: 416 / 496; border-radius: 30%/26%; padding: 7px; background: linear-gradient(145deg, #2c2e33, #0b0c0e); box-shadow: 0 0 0 1px #3a3d44, 0 24px 50px rgb(0 0 0 / 55%); }
+  .ps-watch img { display: block; width: 100%; height: 100%; border-radius: 27%/23%; object-fit: cover; }
+  .ps-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .ps-pair img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--ps-line); }
+  .ps-duo { display: grid; gap: var(--space-6); max-width: 920px; margin-inline: auto; }
+  .ps-duo img { width: 100%; height: auto; border-radius: var(--radius-xl); border: 1px solid var(--ps-line); box-shadow: 0 40px 90px rgb(0 0 0 / 55%); }
+  .ps-duo > div { max-width: 680px; }
+  @media (max-width: 860px) { .ps-device { grid-template-columns: 1fr; } .ps-device--ipad > :first-child { order: 0; } .ps-watches { grid-template-columns: repeat(2, 1fr); max-width: 360px; } }
+
+  /* Values */
+  .ps-values { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); padding-top: 0 !important; }
+  .ps-values article { padding: clamp(24px, 4vw, 44px); border-radius: var(--radius-xl); border: 1px solid var(--ps-line); background: radial-gradient(120% 100% at 0% 0%, rgb(30 155 255 / 12%), transparent 60%), var(--ps-bg-2); }
+  .ps-values h2 { font-size: clamp(1.4rem, 3vw, 1.9rem) !important; }
+  .ps-values p { color: var(--ink-soft); }
+  .ps-langs { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ps-langs li { font-size: var(--text-xs); padding: 6px 10px; border-radius: var(--radius-pill); border: 1px solid var(--ps-line); }
+  @media (max-width: 760px) { .ps-values { grid-template-columns: 1fr; } }
+
+  /* Pricing */
+  .ps-price { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--space-4); max-width: 960px; margin-inline: auto; }
+  .ps-price article { padding: clamp(24px, 4vw, 40px); border-radius: var(--radius-xl); background: var(--ps-card); border: 1px solid var(--ps-line); }
+  .ps-price article.is-pro { border-color: rgb(30 155 255 / 55%); background: radial-gradient(120% 80% at 100% 0%, rgb(30 155 255 / 14%), transparent 60%), var(--ps-card); }
+  .ps-price h3 { font-size: var(--text-xl) !important; margin-bottom: var(--space-4) !important; }
+  .ps-price__big { font: 800 3rem/1 var(--ps-num); margin: 0 0 var(--space-5) !important; }
+  .ps-plans { list-style: none; padding: 0; margin: 0 0 var(--space-5); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .ps-plans li { display: grid; gap: 2px; padding: var(--space-4); border-radius: var(--radius-md); background: rgb(255 255 255 / 4%); border: 1px solid var(--ps-line); }
+  .ps-plans span { font-size: var(--text-xs); font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+  .ps-plans b { font: 800 1.6rem/1.1 var(--ps-num); }
+  .ps-plans small { font-size: var(--text-xs); color: var(--ink-faint); }
+  .ps-checks { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+  .ps-checks li { position: relative; padding-left: 28px; font-size: var(--text-sm); }
+  .ps-checks li::before { content: ''; position: absolute; left: 0; top: .2em; width: 18px; height: 18px; border-radius: 50%; background: rgb(30 155 255 / 16%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231E9BFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+  .ps-fine { font-size: var(--text-xs); color: var(--ink-faint); max-width: 80ch !important; margin: var(--space-6) auto 0 !important; text-align: center; }
+  @media (max-width: 760px) { .ps-price { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  .ps-faqsec { border-top: 1px solid var(--ps-line); max-width: 860px !important; }
+  .ps-faqsec h2 { margin-bottom: var(--space-5); }
+  .ps-faq details { border-bottom: 1px solid var(--ps-line); }
+  .ps-faq summary { cursor: pointer; padding: 18px 36px 18px 0; font-weight: 700; list-style: none; position: relative; }
+  .ps-faq summary::-webkit-details-marker { display: none; }
+  .ps-faq summary::after { content: '+'; position: absolute; right: 4px; top: 14px; font: 400 26px/1 var(--ps-num); color: var(--ps-blue); transition: transform var(--dur-base) var(--ease-out); }
+  .ps-faq details[open] summary::after { transform: rotate(45deg); }
+  .ps-faq details p { color: var(--ink-soft); font-size: var(--text-sm); }
+
+  /* Final CTA */
+  .ps-final { text-align: center; padding-block: clamp(64px, 10vw, 128px); position: relative; isolation: isolate; }
+  .ps-final::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 60% at 50% 40%, rgb(30 155 255 / 16%), transparent 70%); }
+  .ps-final img { border-radius: var(--radius-icon); box-shadow: 0 20px 60px rgb(30 155 255 / 35%); }
+  .ps-final h2 { font-size: clamp(1.9rem, 5vw, 3.25rem); letter-spacing: -0.02em; margin: var(--space-5) auto var(--space-3); max-width: 18ch; }
+  .ps-final > p { margin-inline: auto; color: var(--ink-soft); }
+
+  .ps-help { border-top: 1px solid var(--ps-line); }
+  .ps-help h2 { margin-bottom: var(--space-5); }
+  .ps-more { margin-top: var(--space-8) !important; }
+</style>
+</Base>

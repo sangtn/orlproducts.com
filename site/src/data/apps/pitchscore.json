@@ -1,0 +1,54 @@
+{
+  "_generated": "by tools/sync_store_data.py — edit apps.manual.json instead",
+  "slug": "pitchscore",
+  "name": "PitchScore",
+  "subtitle": "Baseball & Softball Pitching",
+  "brand": "PitchScore",
+  "tagline": "Pitch Tracker",
+  "group": "current",
+  "priority": true,
+  "accent": {
+    "base": "#1E9BFF",
+    "ink": "#0B67C2",
+    "inkDark": "#1E9BFF",
+    "on": "#1B1814"
+  },
+  "category": "Sports",
+  "appStore": null,
+  "iosStatus": null,
+  "googlePlay": null,
+  "androidStatus": null,
+  "platforms": {
+    "iphone": true,
+    "ipad": true,
+    "watch": true,
+    "android": false,
+    "wearOs": false
+  },
+  "surfaces": {
+    "widgets": false,
+    "liveActivities": false,
+    "dynamicIsland": false,
+    "controlCenter": false,
+    "standBy": false,
+    "complications": false,
+    "siri": false,
+    "shortcuts": false,
+    "spotlight": false,
+    "iCloud": false,
+    "carPlay": false
+  },
+  "web": {
+    "landing": "/pitchscore.html",
+    "privacy": "/pitchscore-privacy.html",
+    "terms": "/pitchscore-terms.html",
+    "support": "/pitchscore-support.html"
+  },
+  "generatePage": false,
+  "generateSupport": false,
+  "contentLang": "en",
+  "metaDescription": "Measure velocity, movement and spin on every pitch with just your iPhone. On-device, no sensors, no account. Baseball and fastpitch softball.",
+  "description": "",
+  "screenshots": {},
+  "issues": []
+}

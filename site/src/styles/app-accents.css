@@ -25,6 +25,8 @@
 @media (prefers-color-scheme: dark) { [data-app="somavue"] { --app-accent-ink: #1F80D9; } }
 [data-app="speedgunner"] { --app-accent: #720102; --app-accent-ink: #720102; --app-on-accent: #FFFFFF; }
 @media (prefers-color-scheme: dark) { [data-app="speedgunner"] { --app-accent-ink: #FD0507; } }
+[data-app="pitchscore"] { --app-accent: #1E9BFF; --app-accent-ink: #0B67C2; --app-on-accent: #1B1814; }
+@media (prefers-color-scheme: dark) { [data-app="pitchscore"] { --app-accent-ink: #1E9BFF; } }
 [data-app="videoupscale"] { --app-accent: #17A2C9; --app-accent-ink: #127D9B; --app-on-accent: #1B1814; }
 @media (prefers-color-scheme: dark) { [data-app="videoupscale"] { --app-accent-ink: #17A2C9; } }
 [data-app="voiceclock"] { --app-accent: #D0514C; --app-accent-ink: #CC413C; --app-on-accent: #FFFFFF; }
