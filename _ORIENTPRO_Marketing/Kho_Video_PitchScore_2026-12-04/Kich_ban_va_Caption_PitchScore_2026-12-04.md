@@ -132,6 +132,10 @@ Chưa xếp vào lịch đăng tuần vì app chưa phát hành và chưa có li
 
 ## 9. Cách dựng lại
 
+- **Đường bay bóng** (sửa 05/12/2026): đo từ khung hình thật, toạ độ theo khung 1920×1080 của clip gốc.
+  - Mixkit 856 (quay ngang, thấp): bóng rời tay ở t=9.535 s, gần (620, 330); bóng thật ở (265, 150) lúc t=9.58; ra mép trái lúc khoảng t=9.61. Đường gần thẳng, chếch lên trái.
+  - Mixkit 881 (người ném quay mặt vào camera đặt thấp): bóng rời tay ở t=3.63 s trước mặt, gần (965, 300); bóng lao về camera nên to dần và bay lên mép trên, lệch phải theo hướng vung tay. Vệt mờ dần sau khi bóng ra khỏi khung.
+
 - **Ảnh thô:** chạy app Debug với `-seedSamples -marketing -lang en -appearance dark -AppleLocale en_US -pref.speed mph -pref.length inches -tab <home|sessions|progress|team>`; thêm `-capture` để vào luồng quay. Watch chạy với `-demoLive`. Trong zsh, phải truyền các tham số này bằng mảng, nếu không app sẽ hiện km/h và nhãn "Sample".
 - **Script** (trong scratchpad của phiên; em có thể chép vào `PitchScore/tools/marketing/` nếu anh muốn):
   - `inapp.py`, `mk_iph.py`, `mk_ipad.py`: ghép cảnh stock vào khung camera và trình xem lại, vẽ vệt bóng.
