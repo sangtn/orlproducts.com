@@ -54,7 +54,7 @@
   "platforms": {
     "iphone": true,
     "ipad": true,
-    "mac": "ipad-app",
+    "mac": "native",
     "watch": true,
     "vision": "ipad-app",
     "android": true,

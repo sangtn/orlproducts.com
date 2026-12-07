@@ -1,14 +1,29 @@
 ---
-// /apps.html: every ORIENTPRO app, linked to its page or store listing.
+// /apps.html: every ORIENTPRO app, how many are live on each store, and a direct link to every store listing.
+// Counts come from lib/stores.ts (what the App Store and Google Play returned on the last `npm run sync`).
 import Base from '../layouts/Base.astro';
 import AppCard from '../components/AppCard.astro';
 import DeveloperBadges from '../components/DeveloperBadges.astro';
-import { apps, pageUrl } from '../lib/apps';
+import { apps, pageUrl, shortName, tagline } from '../lib/apps';
+import { storeApps, storeStats as s, checkedLabel, liveOnAppStore, liveOnPlay, APP_STORE_DEVELOPER, PLAY_DEVELOPER } from '../lib/stores';
+import '../styles/stores.css';
 
 const site = Astro.site!.origin;
 const current = apps.filter((a) => a.group === 'current');
 const legacy = apps.filter((a) => a.group === 'legacy');
-const watchCount = apps.filter((a) => a.platforms.watch).length;
+
+const devices = (a: (typeof apps)[number]) => {
+  const p = a.platforms, d: string[] = [];
+  if (p.iphone) d.push('iPhone');
+  if (p.ipad) d.push('iPad');
+  if (p.mac === 'native') d.push('Mac');
+  if (p.watch) d.push('Apple Watch');
+  if (p.vision === 'native') d.push('Vision Pro');
+  if (p.android) d.push('Android');
+  if (p.wearOs) d.push('Wear OS');
+  return d;
+};
+const stores = (a: (typeof apps)[number]) => [liveOnAppStore(a) && 'ios', liveOnPlay(a) && 'android'].filter(Boolean).join(' ');
 
 const listLd = {
   '@context': 'https://schema.org',
@@ -24,8 +39,8 @@ const listLd = {
 };
 ---
 <Base
-  title="All apps by ORIENTPRO for iPhone, iPad, Apple Watch and Android"
-  description={`All ${apps.length} ORIENTPRO apps for iPhone, iPad, Mac, Apple Watch and Android, with links to each app's store page, privacy policy and support.`}
+  title="All apps by ORIENTPRO on the App Store and Google Play"
+  description={`${s.live} ORIENTPRO apps live today: ${s.appStore} on the App Store and ${s.googlePlay} on Google Play, with a direct link to every store listing.`}
   path="/apps.html"
   jsonLd={[listLd]}
 >
@@ -33,9 +48,79 @@ const listLd = {
     <section class="op-hero">
       <p class="op-eyebrow">ORIENTPRO</p>
       <h1>All apps</h1>
-      <p class="op-lead">{apps.filter((a) => a.appStore).length} apps on the App Store, {watchCount} of them with an Apple Watch app, and {apps.filter((a) => a.platforms.android).length} on Google Play.</p>
+      <p class="op-lead">{s.live} apps live today: {s.appStore} on the App Store and {s.googlePlay} on Google Play, {s.both} of them on both.</p>
+
+      <ul class="st-tiles" aria-label="Apps live on each store">
+        <li class="st-tile st-tile--apple">
+          <a href={APP_STORE_DEVELOPER}>
+            <span class="st-tile__n">{s.appStore}</span>
+            <span class="st-tile__label">live on the App Store</span>
+            <span class="st-tile__sub">{s.watch} with an Apple Watch app{s.inReview.length > 0 && ` · ${s.inReview.length} in review`}</span>
+          </a>
+        </li>
+        <li class="st-tile st-tile--google">
+          <a href={PLAY_DEVELOPER}>
+            <span class="st-tile__n">{s.googlePlay}</span>
+            <span class="st-tile__label">live on Google Play</span>
+            <span class="st-tile__sub">{s.wearOs} with a Wear OS app</span>
+          </a>
+        </li>
+        <li class="st-tile">
+          <a href="#stores">
+            <span class="st-tile__n">{s.both}</span>
+            <span class="st-tile__label">on both stores</span>
+            <span class="st-tile__sub">{s.live} different apps in all</span>
+          </a>
+        </li>
+      </ul>
+      <p class="st-checked">Checked against the App Store and Google Play on {checkedLabel}.</p>
       <DeveloperBadges />
     </section>
+
+    <section class="op-section" aria-labelledby="stores">
+      <h2 id="stores">Every app on the stores</h2>
+      <p>Each link opens the app's own listing. Pick a store to see only the apps there.</p>
+      <div class="st-filter" role="group" aria-label="Show apps on">
+        <button type="button" data-filter="all" aria-pressed="true">All <span>{s.live}</span></button>
+        <button type="button" data-filter="ios" aria-pressed="false">App Store <span>{s.appStore}</span></button>
+        <button type="button" data-filter="android" aria-pressed="false">Google Play <span>{s.googlePlay}</span></button>
+        <button type="button" data-filter="both" aria-pressed="false">Both <span>{s.both}</span></button>
+      </div>
+      <div class="st-tablewrap">
+        <table class="st-table">
+          <thead>
+            <tr><th scope="col">App</th><th scope="col">App Store</th><th scope="col">Google Play</th><th scope="col">Devices</th></tr>
+          </thead>
+          <tbody>
+            {storeApps.map((a) => (
+              <tr data-app={a.slug} data-stores={stores(a)}>
+                <th scope="row">
+                  <a class="st-app" href={pageUrl(a)}>
+                    <img src={`/assets/icons/${a.slug}.png`} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                    <span><strong>{shortName(a)}</strong><small>{tagline(a)}</small></span>
+                  </a>
+                </th>
+                <td data-label="App Store">
+                  {liveOnAppStore(a)
+                    ? <a class="st-link st-link--apple" href={a.appStore!.url} aria-label={`${shortName(a)} on the App Store`}>App Store<small>v{a.appStore!.version}</small></a>
+                    : a.iosStatus === 'in-review' ? <span class="st-none">In review</span> : <span class="st-none" aria-label="Not on the App Store">—</span>}
+                </td>
+                <td data-label="Google Play">
+                  {liveOnPlay(a)
+                    ? <a class="st-link st-link--google" href={a.googlePlay!.url} aria-label={`${shortName(a)} on Google Play`}>Google Play</a>
+                    : a.androidStatus === 'in-progress' ? <span class="st-none">Coming</span> : <span class="st-none" aria-label="Not on Google Play">—</span>}
+                </td>
+                <td data-label="Devices" class="st-devices">{devices(a).join(' · ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {s.comingSoon.length > 0 && (
+        <p class="st-checked">Not on a store yet: {s.comingSoon.map((a, i) => <>{i > 0 && ', '}<a href={pageUrl(a)}>{shortName(a)}</a>{a.iosStatus === 'in-review' ? ' (App Store review)' : ''}</>)}.</p>
+      )}
+    </section>
+
     <section class="op-section" aria-labelledby="current">
       <h2 id="current">Current apps</h2>
       <div class="op-appgrid">{current.map((a) => <AppCard app={a} />)}</div>
@@ -46,3 +131,17 @@ const listLd = {
     </section>
   </div>
 </Base>
+
+<script>
+  // Store filter: rows carry data-stores="ios android"; with JavaScript off every row stays visible.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.st-filter button');
+  const rows = document.querySelectorAll<HTMLTableRowElement>('.st-table tbody tr');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter!;
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    rows.forEach((r) => {
+      const s = (r.dataset.stores ?? '').split(' ');
+      r.hidden = !(f === 'all' || (f === 'both' ? s.includes('ios') && s.includes('android') : s.includes(f)));
+    });
+  }));
+</script>

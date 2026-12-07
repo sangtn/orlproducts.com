@@ -18,9 +18,9 @@
     "id": 6809150709,
     "url": "https://apps.apple.com/app/id6809150709",
     "bundleId": "com.orientpro.LockScreenNotes",
-    "version": "1.0",
+    "version": "1.1",
     "released": "2026-09-16",
-    "updated": "2026-09-16",
+    "updated": "2026-11-20",
     "minimumOs": "18.0",
     "languages": [
       "en",
@@ -29,7 +29,7 @@
     "price": "Free",
     "rating": null,
     "contentRating": "4+",
-    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/50/2b/09/502b0978-9771-2913-1cf1-982cfcb9a161/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9a/d9/e5/9ad9e5ce-3a14-47c5-37ad-dd7195a0bd4b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
     "developerWebsite": "https://orlproducts.pages.dev/",
     "screenshots": {
       "iphone": 8,

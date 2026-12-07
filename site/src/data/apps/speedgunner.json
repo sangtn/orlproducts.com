@@ -52,15 +52,19 @@
     }
   },
   "iosStatus": "live",
-  "googlePlay": null,
-  "androidStatus": "in-progress",
+  "googlePlay": {
+    "package": "com.orientpro.speedgun",
+    "url": "https://play.google.com/store/apps/details?id=com.orientpro.speedgun",
+    "model": "ads-rewarded"
+  },
+  "androidStatus": "live",
   "platforms": {
     "iphone": true,
     "ipad": true,
     "mac": "ipad-app",
     "watch": true,
     "vision": "ipad-app",
-    "android": false,
+    "android": true,
     "wearOs": false
   },
   "surfaces": {

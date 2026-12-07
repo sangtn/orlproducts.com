@@ -101,3 +101,5 @@
   .home-feature { grid-template-columns: minmax(0, 1fr) 42%; min-height: 260px; padding: var(--space-4) 0 0 var(--space-4); }
   .home-community { padding: var(--space-6) var(--space-4); }
 }
+.home-stats dd a { color: inherit; text-decoration: none; }
+.home-stats dd a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }

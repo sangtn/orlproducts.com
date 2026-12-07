@@ -1,0 +1,68 @@
+{
+  "_generated": "by tools/sync_store_data.py — edit apps.manual.json instead",
+  "slug": "mapzo",
+  "name": "IRL Game Maps – MAPZO",
+  "subtitle": "GPS navigation as a game world",
+  "brand": "MAPZO",
+  "tagline": "IRL Game Maps",
+  "group": "current",
+  "priority": false,
+  "accent": {
+    "base": "#E04A5F",
+    "ink": "#C22A40",
+    "inkDark": "#F06B7E",
+    "on": "#FFFFFF"
+  },
+  "category": "Maps & Navigation",
+  "appStore": null,
+  "iosStatus": null,
+  "googlePlay": {
+    "package": "com.orientpro.mapzo",
+    "url": "https://play.google.com/store/apps/details?id=com.orientpro.mapzo",
+    "model": "ads-rewarded"
+  },
+  "androidStatus": "live",
+  "platforms": {
+    "android": true,
+    "wearOs": false
+  },
+  "surfaces": {
+    "widgets": false,
+    "liveActivities": false,
+    "dynamicIsland": false,
+    "controlCenter": false,
+    "standBy": false,
+    "complications": false,
+    "siri": false,
+    "shortcuts": false,
+    "spotlight": false,
+    "iCloud": false,
+    "carPlay": false
+  },
+  "web": {
+    "landing": null,
+    "privacy": "/mapzo-privacy.html",
+    "terms": "/mapzo-terms.html",
+    "support": "/mapzo-support.html"
+  },
+  "generatePage": true,
+  "generateSupport": false,
+  "contentLang": "en",
+  "metaDescription": null,
+  "description": "MAPZO is real turn-by-turn GPS navigation that redraws your whole city as a game world. Pick a world and everything changes: ground, water, roads, buildings, labels, icons, even the pointer that drives your route.\n\n27 WORLDS, ONE FOR EVERY MOOD\nMossy jungle ruins, a coral reef seabed, rivers of lava, a robot factory, an autumn park, blocky pixel land, a neon night grid, a synthwave sunset, a hand-drawn notebook, a galaxy dream and many more. Every world has 3D buildings, and night worlds glow after sunset.\n\nA REAL NAVIGATION APP UNDER THE FUN SKIN\n• Search addresses and places with fast autocomplete, or say where you want to go\n• Nearby in one tap: gas, EV charging, food, coffee, hotels, parking and groceries\n• Save Home, Work, favorites and your parking spot\n• Preview routes by car, bike or on foot, add stops, swap start and destination\n• Big turn cards and spoken turn-by-turn guidance, with co-pilot voices\n• Your speed next to the speed limit\n• Missed a turn? MAPZO reroutes automatically\n• Guidance keeps going in a notification when the screen is off\n\nMAKE IT YOURS\n• World Studio: build your own world from your photos, textures, colors and icons\n• Make your own pointer from a photo: your car, your pet, your face\n• 20+ game pointers: pixel racer, star fighter, pirate ship, rubber duck…\n• Alternate app icons, an Icon Studio and pixel fonts\n\nTURN TRIPS INTO VIDEOS\nRecord your drives, then replay them as a game-style video with music, stats and an optional facecam. Pick 9:16 for TikTok, Reels and Shorts, 1:1, 4:5 or 16:9, a 3D chase or orbit camera, then save or share. Posters and GPX export too. Everything is made on your phone.\n\nPRIVATE BY DESIGN\nNo account, no sign-up, no analytics. Trips, places, worlds and facecam clips stay on your phone. To answer a search or a route, the map service receives only what you search, your position (to show nearby results first) and the points of your route.\n\nFREE, WITH PRO UNLOCKED BY VIDEOS\nJungle Quest, Coral Reef, Block World and Doodle Notebook are free forever, with full search and navigation. Watch two short videos to unlock every world and Pro feature for 3 hours. No purchases, no subscriptions. Ads never play while you navigate.\n\nMap data © OpenStreetMap contributors via OpenFreeMap. Search and routing powered by Geoapify.\nInspired by game art styles. MAPZO is independent and not affiliated with any game or game publisher.\nAlways follow traffic laws and keep your eyes on the road.",
+  "screenshots": {
+    "android": [
+      "/assets/apps/mapzo/android-01.webp",
+      "/assets/apps/mapzo/android-02.webp",
+      "/assets/apps/mapzo/android-03.webp",
+      "/assets/apps/mapzo/android-04.webp",
+      "/assets/apps/mapzo/android-05.webp",
+      "/assets/apps/mapzo/android-06.webp",
+      "/assets/apps/mapzo/android-07.webp",
+      "/assets/apps/mapzo/android-08.webp"
+    ]
+  },
+  "issues": [
+    "No landing page on orlproducts.com."
+  ]
+}

@@ -9,6 +9,10 @@
 @media (prefers-color-scheme: dark) { [data-app="chemistry3d"] { --app-accent-ink: #1889A9; } }
 [data-app="omnidoc"] { --app-accent: #3E98FA; --app-accent-ink: #0671E6; --app-on-accent: #1B1814; }
 @media (prefers-color-scheme: dark) { [data-app="omnidoc"] { --app-accent-ink: #3E98FA; } }
+[data-app="mapzo"] { --app-accent: #E04A5F; --app-accent-ink: #C22A40; --app-on-accent: #FFFFFF; }
+@media (prefers-color-scheme: dark) { [data-app="mapzo"] { --app-accent-ink: #F06B7E; } }
+[data-app="cardashboard"] { --app-accent: #2FC84A; --app-accent-ink: #1A8A30; --app-on-accent: #0F2A14; }
+@media (prefers-color-scheme: dark) { [data-app="cardashboard"] { --app-accent-ink: #40DD5A; } }
 [data-app="origamilearn"] { --app-accent: #FF8A1F; --app-accent-ink: #B85800; --app-on-accent: #1B1814; }
 @media (prefers-color-scheme: dark) { [data-app="origamilearn"] { --app-accent-ink: #FF8A1F; } }
 [data-app="paddlepilot"] { --app-accent: #F9CC20; --app-accent-ink: #8C6F04; --app-on-accent: #1B1814; }

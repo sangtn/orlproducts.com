@@ -98,6 +98,56 @@
       "tagline": "Meeting & Class Notes"
     },
     {
+      "slug": "mapzo",
+      "appStoreId": null,
+      "playPackage": "com.orientpro.mapzo",
+      "playModel": "ads-rewarded",
+      "web": {
+        "landing": null,
+        "privacy": "/mapzo-privacy.html",
+        "terms": "/mapzo-terms.html",
+        "support": "/mapzo-support.html"
+      },
+      "priority": false,
+      "group": "current",
+      "accent": "#E04A5F",
+      "iosStatus": null,
+      "name": "IRL Game Maps – MAPZO",
+      "subtitle": "GPS navigation as a game world",
+      "category": "Maps & Navigation",
+      "accentInk": "#C22A40",
+      "accentInkDark": "#F06B7E",
+      "accentOn": "#FFFFFF",
+      "generatePage": true,
+      "brand": "MAPZO",
+      "tagline": "IRL Game Maps"
+    },
+    {
+      "slug": "cardashboard",
+      "appStoreId": null,
+      "playPackage": "com.orlproducts.cardashboard",
+      "playModel": "ads-rewarded",
+      "web": {
+        "landing": null,
+        "privacy": "/cardashboard-privacy.html",
+        "terms": "/cardashboard-terms.html",
+        "support": null
+      },
+      "priority": false,
+      "group": "current",
+      "accent": "#2FC84A",
+      "iosStatus": null,
+      "name": "Car Dashboard Auto Car Widgets",
+      "subtitle": "Speedometer & car screen dashboard",
+      "category": "Auto & Vehicles",
+      "accentInk": "#1A8A30",
+      "accentInkDark": "#40DD5A",
+      "accentOn": "#0F2A14",
+      "generatePage": true,
+      "brand": "CarDashboard",
+      "tagline": "Speedometer & Car Widgets"
+    },
+    {
       "slug": "origamilearn",
       "appStoreId": 6817002288,
       "playPackage": null,
@@ -239,7 +289,7 @@
     {
       "slug": "somavue",
       "appStoreId": 6815892596,
-      "playPackage": null,
+      "playPackage": "com.orientpro.somavue",
       "web": {
         "landing": null,
         "privacy": "/somavue-privacy.html",
@@ -256,12 +306,13 @@
       "generatePage": true,
       "generateSupport": true,
       "brand": "Somavue",
-      "tagline": "3D Anatomy Learning"
+      "tagline": "3D Anatomy Learning",
+      "playModel": "ads-rewarded"
     },
     {
       "slug": "speedgunner",
       "appStoreId": 6812750104,
-      "playPackage": null,
+      "playPackage": "com.orientpro.speedgun",
       "web": {
         "landing": null,
         "privacy": "/speedgunner-privacy.html",
@@ -271,7 +322,6 @@
       "priority": true,
       "group": "current",
       "accent": "#720102",
-      "androidStatus": "in-progress",
       "subtitle": "Measure speed with your Camera",
       "accentInk": "#720102",
       "accentInkDark": "#FD0507",
@@ -279,7 +329,8 @@
       "generatePage": true,
       "generateSupport": true,
       "brand": "SpeedGunner AI",
-      "tagline": "Speed Camera"
+      "tagline": "Speed Camera",
+      "playModel": "ads-rewarded"
     },
     {
       "slug": "pitchscore",

@@ -1,0 +1,68 @@
+{
+  "_generated": "by tools/sync_store_data.py — edit apps.manual.json instead",
+  "slug": "cardashboard",
+  "name": "Car Dashboard Auto Car Widgets",
+  "subtitle": "Speedometer & car screen dashboard",
+  "brand": "CarDashboard",
+  "tagline": "Speedometer & Car Widgets",
+  "group": "current",
+  "priority": false,
+  "accent": {
+    "base": "#2FC84A",
+    "ink": "#1A8A30",
+    "inkDark": "#40DD5A",
+    "on": "#0F2A14"
+  },
+  "category": "Auto & Vehicles",
+  "appStore": null,
+  "iosStatus": null,
+  "googlePlay": {
+    "package": "com.orlproducts.cardashboard",
+    "url": "https://play.google.com/store/apps/details?id=com.orlproducts.cardashboard",
+    "model": "ads-rewarded"
+  },
+  "androidStatus": "live",
+  "platforms": {
+    "android": true,
+    "wearOs": false
+  },
+  "surfaces": {
+    "widgets": true,
+    "liveActivities": false,
+    "dynamicIsland": false,
+    "controlCenter": false,
+    "standBy": false,
+    "complications": false,
+    "siri": false,
+    "shortcuts": true,
+    "spotlight": false,
+    "iCloud": false,
+    "carPlay": false
+  },
+  "web": {
+    "landing": null,
+    "privacy": "/cardashboard-privacy.html",
+    "terms": "/cardashboard-terms.html",
+    "support": null
+  },
+  "generatePage": true,
+  "generateSupport": false,
+  "contentLang": "en",
+  "metaDescription": null,
+  "description": "Turn your phone, tablet or Android car screen into a clean, modern dashboard. No subscription, no account, and never an ad while you drive.\n\nBig, clear speed, your music and map, live engine data and widgets you arrange yourself. Designed for a glance: dark, calm and readable in sunlight and at night.\n\nDashboards you design\n• 12 ready-made dashboards: Classic, Cockpit, Navigator, Daily, Easy, Sport, Neon, Retro LCD, Luxury, EV, Rally and Memories\n• Widget editor: drag to move, drag the corner to resize, see the real dashboard as you edit\n• 14 widgets: speed, map, music, weather, clock, date, trip, engine, compass, apps, speed dial, this week, phone battery, your photo or GIF and more\n• 9 speedometer styles: Digital, Classic, Sport, Minimal, Neon, Retro LCD, Luxury, Tech and Rally\n• 24 color themes, portrait and landscape, phones, tablets and car screens\n\nDrive Mode\n• A large GPS speedometer in km/h or mph\n• Live map, one tap to navigate with Google Maps, Waze or your favorite app\n• Trip time, distance, average and top speed\n• Your own speed alarm with a chime\n• Music controls for the app you already use\n• Big speed dial buttons and your Home, Work and recent places\n• Automatic night colors after sunset\n• HUD mode: your speed mirrored on the windshield at night\n\nDriving score\nEvery trip gets a calm-driving score from 0 to 100 with one simple tip: brake more gently, pull away smoothly or ease off the speed. See your weekly score and your streak of calm trips. Shown only when you are parked.\n\nEasy for everyone\n• Easy view: bigger text on every screen\n• The Easy dashboard: a huge speed number, the time and four big call buttons\n• A spoken break reminder after 2 hours of driving\n• \"I've arrived\" message: after a trip, one tap opens your messages with the text ready for someone you choose\n\nCar health in plain words\nConnect an ELM327 OBD-II adapter over Bluetooth, Bluetooth LE or Wi-Fi to see engine speed, coolant, battery voltage, fuel and more. Every trouble code is explained in plain words with what to do: Stop when safe, Book a check soon or Safe to drive. Send the details to your mechanic in one tap. No adapter yet? Try the built-in demo car. CarDashboard only reads diagnostic data and never changes vehicle settings.\n\nService reminders\nOil change, tyres, inspection and insurance, counted from your trips and the calendar: \"Oil change due in about 500 km\".\n\nFind my car\nYour parking spot is saved when your trip ends; add a photo and a note. In a car park, pick the level and zone in two taps, follow the arrow back to your car and share where you parked.\n\nTrips\nEvery drive is recorded on your device with its route, distance, time and speeds. Export to GPX or CSV.\n\nCrash detection and SOS\nIf you turn it on, CarDashboard watches for a hard impact while you drive. If you don't cancel the countdown, it opens a message with your location for your emergency contacts and calls your primary contact. It never calls emergency services by itself. Safety features are free for everyone.\n\nAlways at hand\n• 5 home-screen widgets and a floating speed bubble over Google Maps or Waze\n• Quick Settings tiles and app shortcuts\n• Start automatically and play a startup sound when your car's Bluetooth connects\n• On an Android head unit it can be your home screen, with steering-wheel media keys\n\nPro, free with one ad\nThere is nothing to buy and no subscription. When you want Pro, watch one short video ad and every Pro feature is unlocked for 24 hours. Banner ads appear only on parked screens and are hidden while Pro is on.\n\nPrivate by design\nNo account and no sign-up. Your location, trips, vehicles and contacts stay on your device.\n\nDrive safely\nSet up the app before you drive, mount your device where it does not block your view and follow local laws. GPS speed can be inaccurate; always follow road signs.\n\nLanguages: English, Tiếng Việt, Deutsch, Français, Español.\n\nQuestions or ideas: info@orlproducts.com",
+  "screenshots": {
+    "android": [
+      "/assets/apps/cardashboard/android-01.webp",
+      "/assets/apps/cardashboard/android-02.webp",
+      "/assets/apps/cardashboard/android-03.webp",
+      "/assets/apps/cardashboard/android-04.webp",
+      "/assets/apps/cardashboard/android-05.webp",
+      "/assets/apps/cardashboard/android-06.webp",
+      "/assets/apps/cardashboard/android-07.webp",
+      "/assets/apps/cardashboard/android-08.webp"
+    ]
+  },
+  "issues": [
+    "No landing page on orlproducts.com."
+  ]
+}

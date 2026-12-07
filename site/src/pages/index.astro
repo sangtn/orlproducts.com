@@ -35,8 +35,8 @@ const spot = showSpotlight ? bySlug(spotlight.slug) : null;
           <DeveloperBadges />
         </div>
         <dl class="home-stats">
-          <div><dd>{stats.onAppStore}</dd><dt>on the App Store</dt></div>
-          <div><dd>{stats.onPlay}</dd><dt>on Google Play</dt></div>
+          <div><dd><a href="/apps.html#stores">{stats.onAppStore}</a></dd><dt>live on the App Store</dt></div>
+          <div><dd><a href="/apps.html#stores">{stats.onPlay}</a></dd><dt>live on Google Play</dt></div>
           <div><dd>{stats.onWatch}</dd><dt>with Apple Watch</dt></div>
           <div><dd>{stats.languages}</dd><dt>languages</dt></div>
         </dl>

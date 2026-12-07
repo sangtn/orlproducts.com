@@ -1,0 +1,61 @@
+/* /apps.html: live-on-store tiles, store filter and the table of store links. */
+.st-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-4); }
+.op-page .st-tile a {
+  display: flex; flex-direction: column; gap: 4px; height: 100%; box-sizing: border-box;
+  padding: var(--space-5); border: 1px solid var(--rule); border-radius: var(--radius-lg);
+  background: var(--paper); color: inherit; text-decoration: none;
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.st-tile a:hover { border-color: var(--rule-strong); transform: translateY(-2px); }
+.st-tile__n { font-size: var(--text-4xl); font-weight: var(--weight-bold); line-height: 1; font-variant-numeric: tabular-nums; }
+.st-tile__label { font-weight: var(--weight-bold); font-size: var(--text-md); }
+.st-tile__sub { font-size: var(--text-sm); color: var(--ink-soft); }
+.st-tile--apple .st-tile__n { color: var(--ink); }
+.st-tile--google .st-tile__n { color: #01875F; }
+@media (prefers-color-scheme: dark) { .st-tile--google .st-tile__n { color: #3DDC97; } }
+:root[data-theme="dark"] .st-tile--google .st-tile__n { color: #3DDC97; }
+.st-checked { font-size: var(--text-sm); color: var(--ink-faint); margin: 0; }
+
+.st-filter { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-4) 0; }
+.st-filter button {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 8px 16px; border: 1px solid var(--rule); border-radius: var(--radius-pill);
+  background: var(--paper); color: var(--ink); font: var(--weight-medium) var(--text-sm)/1.2 var(--font);
+}
+.st-filter button span { font-variant-numeric: tabular-nums; color: var(--ink-faint); }
+.st-filter button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.st-filter button[aria-pressed="true"] span { color: inherit; opacity: .7; }
+
+.st-tablewrap { border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; }
+.st-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.st-table thead th { text-align: left; font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-faint); text-transform: uppercase; letter-spacing: .04em; padding: var(--space-3) var(--space-4); background: var(--paper-2); }
+.st-table tbody tr { border-top: 1px solid var(--rule); }
+.st-table tbody tr:hover { background: var(--paper-2); }
+.st-table th[scope="row"], .st-table td { padding: var(--space-3) var(--space-4); vertical-align: middle; text-align: left; font-weight: var(--weight-regular); }
+.op-page .st-app { display: flex; align-items: center; gap: var(--space-3); color: inherit; text-decoration: none; }
+.st-app img { width: 40px; height: 40px; border-radius: 10px; flex: none; box-shadow: 0 0 0 1px rgb(0 0 0 / 6%); }
+.st-app span { display: flex; flex-direction: column; min-width: 0; }
+.st-app strong { font-size: var(--text-md); }
+.st-app small { color: var(--ink-soft); }
+.st-app:hover strong { color: var(--app-accent-ink); }
+.op-page .st-link {
+  display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap;
+  padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--rule-strong);
+  color: var(--ink); text-decoration: none; font-weight: var(--weight-medium);
+}
+.st-link::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1FB35C; align-self: center; }
+.st-link small { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.st-link:hover { border-color: var(--ink); }
+.st-none { color: var(--ink-faint); }
+.st-devices { color: var(--ink-soft); }
+
+/* Phones: each row becomes a small card */
+@media (max-width: 720px) {
+  .st-table thead { display: none; }
+  .st-table, .st-table tbody, .st-table tr, .st-table th[scope="row"], .st-table td { display: block; }
+  .st-table tr[hidden] { display: none; }
+  .st-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: var(--space-3) 0; }
+  .st-table th[scope="row"], .st-table td.st-devices { grid-column: 1 / -1; }
+  .st-table td { padding-block: var(--space-2); }
+  .st-table td.st-devices { padding-top: 0; font-size: var(--text-xs); }
+}

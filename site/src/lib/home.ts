@@ -1,5 +1,6 @@
 // Everything the homepage shows, derived from the app data (site/src/data/apps/*.json).
 import { apps, pageUrl, shortName, isNew, type App } from './apps';
+import { storeStats } from './stores';
 
 export const site = (origin: string) => ({
   '@context': 'https://schema.org',
@@ -29,9 +30,10 @@ export const featured = [...current].sort((a, b) => Number(isNew(b)) - Number(is
 
 export const stats = {
   total: apps.length,
-  onAppStore: apps.filter((a) => a.appStore).length,
-  onWatch: apps.filter((a) => a.platforms.watch).length,
-  onPlay: apps.filter((a) => a.platforms.android).length,
+  // live on each store, as the stores returned them on the last `npm run sync` (see lib/stores.ts)
+  onAppStore: storeStats.appStore,
+  onWatch: storeStats.watch,
+  onPlay: storeStats.googlePlay,
   languages: new Set(apps.flatMap((a) => a.appStore?.languages ?? [])).size,
 };
 

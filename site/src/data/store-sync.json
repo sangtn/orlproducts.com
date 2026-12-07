@@ -1,0 +1,42 @@
+{
+  "_generated": "by tools/sync_store_data.py",
+  "checked": "2026-12-07",
+  "appStore": [
+    1614396365,
+    1615572010,
+    1615883784,
+    1616481958,
+    6450380621,
+    6474580317,
+    6478867245,
+    6482849425,
+    6484267417,
+    6754908231,
+    6756957225,
+    6809150709,
+    6809999771,
+    6810007650,
+    6812750104,
+    6814751776,
+    6815033866,
+    6815892596,
+    6816296527,
+    6816421549,
+    6817002288,
+    6817050346,
+    6818679164,
+    6818945751,
+    6822687291
+  ],
+  "googlePlay": [
+    "com.orientpro.chemistry3d",
+    "com.orientpro.dicomviewer",
+    "com.orientpro.globalsdr",
+    "com.orientpro.mapzo",
+    "com.orientpro.omnidoc",
+    "com.orientpro.somavue",
+    "com.orientpro.speedgun",
+    "com.orientpro.vizmath",
+    "com.orlproducts.cardashboard"
+  ]
+}

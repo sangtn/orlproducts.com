@@ -54,10 +54,19 @@ def play_listing(package):
     if m:
         desc = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<br\s*/?>", "\n", m.group(1)))).strip()
     shots = []
-    for src in re.findall(r'<img src="(https://play-lh\.googleusercontent\.com/[^"=]+)=[^"]*"[^>]*alt="Screenshot image"', page):
+    for src in re.findall(r'<img src="(https://play-lh\.googleusercontent\.com/[^"=]+)=[^"]*"[^>]*alt="Screenshot (?:image|\d+ of \d+)"', page):
         if src not in shots:
             shots.append(src)
     return desc, shots
+
+
+PLAY_DEVELOPER = "ORIENTPRO"
+
+
+def play_developer_packages():
+    """Package names on the public Google Play developer page, so a new Play app is never missed."""
+    page = fetch(f"https://play.google.com/store/apps/developer?id={PLAY_DEVELOPER}&hl=en&gl=US").decode("utf-8", "ignore")
+    return sorted(set(re.findall(r"/store/apps/details\?id=([A-Za-z0-9_.]+)", page)))
 
 
 def download_screenshots(slug, urls, kind):
@@ -114,6 +123,22 @@ def main():
     missing = [f'{a["trackId"]} {a["trackName"]}' for a in store.values() if a["trackId"] not in known]
     if missing:
         print("App Store apps not in apps.manual.json:", *missing, sep="\n  ")
+    try:
+        play = play_developer_packages()
+    except Exception as e:
+        play = None
+        print(f"WARNING could not read the Google Play developer page ({e})")
+    if play is not None:
+        known_play = {m["playPackage"] for m in manual if m.get("playPackage")}
+        if set(play) - known_play:
+            print("Google Play apps not in apps.manual.json:", *sorted(set(play) - known_play), sep="\n  ")
+        if known_play - set(play):
+            print("apps.manual.json lists Play packages the developer page does not show:", *sorted(known_play - set(play)), sep="\n  ")
+    # When the stores were last checked, shown on /apps.html next to the live counts
+    with open(os.path.join(DATA, "store-sync.json"), "w") as f:
+        json.dump({"_generated": "by tools/sync_store_data.py", "checked": date.today().isoformat(),
+                   "appStore": sorted(store), "googlePlay": play}, f, indent=2)
+        f.write("\n")
     out_dir = os.path.join(DATA, "apps")
     os.makedirs(out_dir, exist_ok=True)
     for m in manual:
