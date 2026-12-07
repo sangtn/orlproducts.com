@@ -1,0 +1,49 @@
+---
+// Guides / Blog tabs on an app page (English pages only). Renders nothing until the app has a live post.
+import PostCard from './PostCard.astro';
+import { SECTION, livePosts } from '../../lib/posts';
+interface Props { app: string; name: string }
+const { app, name } = Astro.props;
+const mine = (await livePosts()).filter((p) => p.data.app === app);
+const guides = mine.filter((p) => p.data.kind === 'guide');
+const blog = mine.filter((p) => p.data.kind === 'blog');
+const first = guides.length ? 'guide' : 'blog';
+const tabs = [['guide', guides], ['blog', blog]] as const;
+---
+{mine.length > 0 && (
+  <section class="op-section op-appposts" aria-labelledby="posts-title">
+    <h2 id="posts-title">Guides & Blog</h2>
+    <p class="op-lead" style="margin-top:var(--space-2)">Answers and stories about {name}, written by the developer.</p>
+    <div class="op-appposts__tabs" role="radiogroup" aria-label="Show">
+      {tabs.map(([k, list]) => (
+        <label class="op-appposts__tab">
+          <input type="radio" name={`posts-${app}`} value={k} checked={k === first} />
+          <span>{SECTION[k].name} <small>{list.length}</small></span>
+        </label>
+      ))}
+    </div>
+    {tabs.map(([k, list]) => (
+      <div class={`op-appposts__panel op-appposts__panel--${k}`}>
+        {list.length > 0
+          ? <ul class="op-appposts__grid">{list.slice(0, 6).map((p) => <li><PostCard post={p} /></li>)}</ul>
+          : <p class="op-appposts__empty">No {SECTION[k].name.toLowerCase()} posts about {name} yet.</p>}
+        <a class="op-appposts__all" href={`/${SECTION[k].path}.html#${app}`}>All {SECTION[k].name.toLowerCase()} →</a>
+      </div>
+    ))}
+  </section>
+)}
+
+<style>
+  .op-appposts__tabs { display: inline-flex; gap: 4px; margin-top: var(--space-4); padding: 4px; border-radius: var(--radius-pill); background: var(--paper-2); }
+  .op-appposts__tab input { position: absolute; opacity: 0; pointer-events: none; }
+  .op-appposts__tab span { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 var(--space-5); border-radius: var(--radius-pill); font: var(--weight-bold) var(--text-sm)/1 var(--font); cursor: pointer; }
+  .op-appposts__tab small { color: var(--ink-faint); font-weight: var(--weight-medium); }
+  .op-appposts__tab input:checked + span { background: var(--paper); box-shadow: var(--shadow-1); }
+  .op-appposts__tab input:focus-visible + span { outline: 2px solid var(--app-accent-ink); outline-offset: 2px; }
+  .op-appposts__panel { display: none; margin-top: var(--space-5); }
+  .op-appposts:has(input[value='guide']:checked) .op-appposts__panel--guide,
+  .op-appposts:has(input[value='blog']:checked) .op-appposts__panel--blog { display: block; }
+  .op-appposts__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .op-appposts__empty { color: var(--ink-soft); }
+  .op-appposts__all { display: inline-block; margin-top: var(--space-4); font-weight: var(--weight-bold); }
+</style>

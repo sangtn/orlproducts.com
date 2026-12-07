@@ -1,0 +1,57 @@
+---
+// /guides.html and /blog.html: every live post of one kind, grouped by app (each group has an #<app> anchor).
+import Base from '../../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import { SECTION, livePosts, postUrl, type Kind } from '../../lib/posts';
+import { bySlug, shortName } from '../../lib/apps';
+
+interface Props { kind: Kind }
+const { kind } = Astro.props;
+const section = SECTION[kind];
+const other = SECTION[kind === 'guide' ? 'blog' : 'guide'];
+const posts = (await livePosts()).filter((p) => p.data.kind === kind);
+const groups = new Map<string, typeof posts>();
+for (const p of posts) groups.set(p.data.app ?? '', [...(groups.get(p.data.app ?? '') ?? []), p]);
+const rows = [...groups.entries()].map(([key, items]) => ({ key, items, app: key ? bySlug(key) : undefined }));
+const site = Astro.site!.origin;
+const path = `/${section.path}.html`;
+const title = kind === 'guide' ? 'Guides: Turbulence, Randonauting, VHS and Aurora | ORIENTPRO' : 'Blog: Notes From Building ORIENTPRO Apps';
+const description = kind === 'guide'
+  ? 'Plain-language guides from the ORIENTPRO developer: turbulence forecasts, safe randonauting, restoring VHS home videos and reading an aurora forecast.'
+  : 'Stories and opinions from the developer behind ORIENTPRO apps: why the apps work the way they do, and what users taught us.';
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: section.name,
+  url: `${site}${path}`,
+  hasPart: posts.map((p) => ({ '@type': kind === 'guide' ? 'TechArticle' : 'BlogPosting', headline: p.data.title, url: `${site}${postUrl(p)}` })),
+}];
+---
+<Base title={title} description={description} path={path} jsonLd={jsonLd}>
+  <div class="op-wrap" style="padding-bottom:var(--space-9)">
+    <section class="op-hero">
+      <p class="op-eyebrow">ORIENTPRO</p>
+      <h1>{section.name}</h1>
+      <p class="op-lead" style="margin-top:var(--space-3)">{section.blurb} Looking for something else? See the <a href={`/${other.path}.html`}>{other.name.toLowerCase()}</a>.</p>
+    </section>
+    {rows.length === 0 && <p class="op-lead">The first {section.name.toLowerCase()} posts are on their way.</p>}
+    {rows.map((r) => (
+      <section class="op-section op-hub" id={r.key || 'general'} data-app={r.key || undefined}>
+        <h2>
+          {r.app && <img src={`/assets/icons/${r.app.slug}.png`} alt="" width="40" height="40" />}
+          {r.app ? <a href={`/${r.app.slug}.html`}>{shortName(r.app)}</a> : 'More from ORIENTPRO'}
+        </h2>
+        <ul class="op-hub__grid">{r.items.map((p) => <li><PostCard post={p} /></li>)}</ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .op-hub { scroll-margin-top: var(--space-6); }
+  .op-hub h2 { display: flex; align-items: center; gap: var(--space-3); }
+  .op-hub h2 img { border-radius: var(--radius-icon); }
+  .op-hub h2 a { color: var(--ink); text-decoration: none; }
+  .op-hub h2 a:hover { color: var(--app-accent-ink); }
+  .op-hub__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-3); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+</style>

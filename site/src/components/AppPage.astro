@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import StoreBadges from './StoreBadges.astro';
 import PlatformChips from './PlatformChips.astro';
 import AppCard from './AppCard.astro';
+import AppPosts from './posts/AppPosts.astro';
 import { apps, shortName, type App } from '../lib/apps';
 import { parseDescription, summary, linkify } from '../lib/description';
 import { translationFor, translatedLangs, appPageUrl, localizedLegacy, type Translation } from '../lib/translations';
@@ -164,6 +165,8 @@ const LANG_LABEL: Record<string, string> = { en: 'English', vi: 'Tiếng Việt'
         {tr && s.machineNote && <p class="op-legal__meta">{s.machineNote}</p>}
       </div>
     </section>
+
+    {lang === 'en' && !tr && <AppPosts app={app.slug} name={name} />}
 
     <section class="op-section" aria-labelledby="facts">
       <h2 id="facts">{s.information}</h2>

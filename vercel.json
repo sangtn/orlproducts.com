@@ -9,6 +9,16 @@
       "source": "/offline.html",
       "destination": "/offlinefiles.html",
       "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides",
+      "destination": "/guides.html",
+      "permanent": true
     }
   ]
 }

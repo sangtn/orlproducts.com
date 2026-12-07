@@ -1,0 +1,31 @@
+---
+import { SECTION, postDate, postUrl, type Post } from '../../lib/posts';
+import { bySlug, shortName } from '../../lib/apps';
+interface Props { post: Post }
+const { post } = Astro.props;
+const d = post.data;
+const app = d.app ? bySlug(d.app) : undefined;
+---
+<a class="op-postcard" href={postUrl(post)} data-app={d.app}>
+  <span class={`op-postcard__kind op-postcard__kind--${d.kind}`}>{SECTION[d.kind].name.replace(/s$/, '')}</span>
+  <span class="op-postcard__title">{d.title}</span>
+  <span class="op-postcard__desc">{d.description}</span>
+  <span class="op-postcard__meta">
+    {app && <img src={`/assets/icons/${app.slug}.png`} alt="" width="24" height="24" loading="lazy" />}
+    {app && <span>{shortName(app)}</span>}
+    <span>{postDate(d.updated ?? d.published)}</span>
+    <span>{d.readMinutes} min read</span>
+  </span>
+</a>
+
+<style>
+  .op-postcard { display: grid; gap: var(--space-2); align-content: start; height: 100%; box-sizing: border-box; padding: var(--space-5); border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--paper); color: var(--ink); text-decoration: none; transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .op-postcard:hover { border-color: var(--app-accent); transform: translateY(-2px); }
+  .op-postcard__kind { justify-self: start; padding: 4px 10px; border-radius: var(--radius-pill); font: var(--weight-bold) var(--text-xs)/1.2 var(--font); }
+  .op-postcard__kind--guide { background: var(--ink); color: var(--paper); }
+  .op-postcard__kind--blog { background: var(--app-accent); color: var(--app-on-accent); }
+  .op-postcard__title { font: var(--weight-bold) var(--text-lg)/var(--leading-snug) var(--font); text-wrap: balance; }
+  .op-postcard__desc { color: var(--ink-soft); font-size: var(--text-sm); line-height: 1.55; }
+  .op-postcard__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: var(--space-2); color: var(--ink-faint); font-size: var(--text-xs); }
+  .op-postcard__meta img { border-radius: var(--radius-icon); }
+</style>

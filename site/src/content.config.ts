@@ -1,0 +1,27 @@
+// Guides and Blog posts (site/src/posts/*.md). Each post can belong to one app (its slug in data/apps).
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const posts = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/posts' }),
+  schema: z.object({
+    title: z.string(),
+    seoTitle: z.string().max(70).optional(),
+    description: z.string().min(70).max(160),
+    kind: z.enum(['guide', 'blog']),
+    app: z.string().optional(),
+    published: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    hashtags: z.array(z.string()).default([]),
+    hero: z.string(),
+    heroAlt: z.string(),
+    heroCaption: z.string().optional(),
+    readMinutes: z.number(),
+    appPitch: z.string().optional(),
+    insightRows: z.array(z.number()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts };

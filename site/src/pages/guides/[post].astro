@@ -1,0 +1,10 @@
+---
+import PostPage from '../../components/posts/PostPage.astro';
+import { livePosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await livePosts()).filter((p) => p.data.kind === 'guide').map((post) => ({ params: { post: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+---
+<PostPage post={post} />

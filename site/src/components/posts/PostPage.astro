@@ -1,0 +1,161 @@
+---
+// One Guides or Blog post: /guides/<id>.html or /blog/<id>.html.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import StoreBadges from '../StoreBadges.astro';
+import PostCard from './PostCard.astro';
+import { SECTION, livePosts, postDate, postUrl, type Post } from '../../lib/posts';
+import { bySlug, shortName } from '../../lib/apps';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const d = post.data;
+const site = Astro.site!.origin;
+const path = postUrl(post);
+const section = SECTION[d.kind];
+const { Content } = await render(post);
+const app = d.app ? bySlug(d.app) : undefined;
+const name = app ? shortName(app) : undefined;
+const appPath = app ? `/${app.slug}.html` : undefined;
+const updated = d.updated ?? d.published;
+const more = (await livePosts()).filter((p) => p.id !== post.id && (d.app ? p.data.app === d.app : p.data.kind === d.kind)).slice(0, 3);
+const ogImage = app?.screenshots.iphone?.[0] ?? '/assets/images/favicon.png';
+
+const crumbs: [string, string][] = [['ORIENTPRO', '/'], [section.name, `/${section.path}.html`], [d.title, path]];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': d.kind === 'guide' ? 'TechArticle' : 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    image: [`${site}${ogImage}`],
+    datePublished: d.published.toISOString(),
+    dateModified: updated.toISOString(),
+    inLanguage: 'en',
+    author: { '@type': 'Person', name: 'Sangtn', jobTitle: 'App developer', worksFor: { '@id': `${site}/#org` } },
+    publisher: { '@type': 'Organization', '@id': `${site}/#org`, name: 'ORIENTPRO', url: `${site}/`, logo: { '@type': 'ImageObject', url: `${site}/assets/images/favicon.png` } },
+    mainEntityOfPage: `${site}${path}`,
+    keywords: d.hashtags.map((h) => h.replace(/^#/, '')).join(', '),
+    ...(app && { about: { '@id': `${site}/${app.slug}.html#app` } }),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${site}${p}` })),
+  },
+];
+const isVideo = /\.(mp4|webm)$/.test(d.hero);
+---
+<Base title={d.seoTitle ?? `${d.title} | ORIENTPRO`} description={d.description} path={path} image={ogImage} imageAlt={d.heroAlt} app={d.app} appStoreId={app?.appStore?.id} jsonLd={jsonLd}>
+  <article class="op-post">
+    <div class="op-wrap">
+      <nav class="op-post__crumbs" aria-label="Breadcrumb">
+        <a href="/">ORIENTPRO</a><span aria-hidden="true">/</span><a href={`/${section.path}.html`}>{section.name}</a>{app && <><span aria-hidden="true">/</span><a href={appPath}>{name}</a></>}
+      </nav>
+      <header class="op-post__head">
+        <a class={`op-post__kind op-post__kind--${d.kind}`} href={`/${section.path}.html`}>{section.name}</a>
+        <h1>{d.title}</h1>
+        <p class="op-post__byline">
+          {app && <img src={`/assets/icons/${app.slug}.png`} alt="" width="32" height="32" />}
+          <span>By Sangtn, ORIENTPRO developer</span>
+          <span>Updated <time datetime={updated.toISOString()}>{postDate(updated)}</time></span>
+          <span>{d.readMinutes} min read</span>
+        </p>
+      </header>
+      <figure class="op-post__hero">
+        {isVideo
+          ? <video autoplay muted loop playsinline preload="metadata" aria-label={d.heroAlt}><source src={d.hero} /></video>
+          : <img src={d.hero} width="1320" height="680" alt={d.heroAlt} />}
+        {d.heroCaption && <figcaption>{d.heroCaption}</figcaption>}
+      </figure>
+      <div class="op-post__layout">
+        <div class="op-post__body"><Content /></div>
+        {app && (
+          <aside class="op-post__app" aria-label={`${name} on the App Store`}>
+            <a class="op-post__appid" href={appPath}>
+              <img src={`/assets/icons/${app.slug}.png`} alt={`${name} app icon`} width="72" height="72" />
+              <span><strong>{name}</strong><small>{app.tagline ?? app.subtitle}</small></span>
+            </a>
+            <p class="op-post__appmeta">{app.appStore?.price === 'Free' ? 'Free' : app.appStore?.price}{app.appStore && ` · iOS ${app.appStore.minimumOs} or later`}</p>
+            <StoreBadges app={app} />
+          </aside>
+        )}
+      </div>
+      <footer class="op-post__foot">
+        {d.hashtags.length > 0 && <ul class="op-post__tags" aria-label="Hashtags">{d.hashtags.map((h) => <li>{h.startsWith('#') ? h : `#${h}`}</li>)}</ul>}
+        {app && (
+          <div class="op-post__cta">
+            <img src={`/assets/icons/${app.slug}.png`} alt="" width="64" height="64" loading="lazy" />
+            <div>
+              <h2>If you want an app for this</h2>
+              <p>{d.appPitch} <strong>Disclosure: I build {name} at ORIENTPRO.</strong></p>
+            </div>
+            <StoreBadges app={app} />
+          </div>
+        )}
+        {more.length > 0 && (
+          <>
+            <h2 class="op-post__moretitle">{name ? `More about ${name}` : `More ${section.name.toLowerCase()}`}</h2>
+            <ul class="op-post__more">{more.map((p) => <li><PostCard post={p} /></li>)}</ul>
+          </>
+        )}
+      </footer>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .op-post { padding-bottom: var(--space-9); }
+  .op-post__crumbs { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-top: var(--space-6); font-size: var(--text-sm); color: var(--ink-faint); }
+  .op-post__crumbs a { color: var(--ink-soft); text-decoration: none; }
+  .op-post__crumbs a:hover { color: var(--app-accent-ink); }
+  .op-post__head { padding-block: var(--space-6) var(--space-5); }
+  .op-post__kind { display: inline-block; padding: 6px 14px; border-radius: var(--radius-pill); font: var(--weight-bold) var(--text-xs)/1.2 var(--font); text-decoration: none; }
+  .op-post__kind--guide { background: var(--ink); color: var(--paper) !important; }
+  .op-post__kind--blog { background: var(--app-accent); color: var(--app-on-accent) !important; }
+  .op-post__head h1 { margin-top: var(--space-4); max-width: 20ch; }
+  .op-post__byline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); color: var(--ink-soft); font-size: var(--text-sm); max-width: none; }
+  .op-post__byline img { border-radius: var(--radius-icon); }
+  .op-post__hero { margin: 0 0 var(--space-7); }
+  .op-post__hero img, .op-post__hero video { display: block; width: 100%; height: auto; max-height: 640px; object-fit: contain; border-radius: var(--radius-xl); background: #0F1720; }
+  .op-post__hero figcaption { margin-top: var(--space-2); color: var(--ink-faint); font-size: var(--text-sm); }
+  .op-post__layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--space-7); align-items: start; }
+  .op-post__app { position: sticky; top: var(--space-6); display: grid; gap: var(--space-3); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--paper-2); }
+  .op-post__appid { display: flex; gap: var(--space-3); align-items: center; color: var(--ink) !important; text-decoration: none; }
+  .op-post__appid img { flex: none; border-radius: var(--radius-icon); box-shadow: var(--shadow-1); }
+  .op-post__appid strong { display: block; font-size: var(--text-lg); line-height: 1.2; }
+  .op-post__appid small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: var(--text-xs); line-height: 1.35; }
+  .op-post__appmeta { margin: 0; color: var(--ink-faint); font-size: var(--text-xs); }
+  .op-post__foot { margin-top: var(--space-7); }
+  .op-post__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .op-post__tags li { padding: 6px 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); color: var(--ink-soft); font-size: var(--text-xs); }
+  .op-post__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); margin-top: var(--space-7); padding: var(--space-6); border-radius: var(--radius-xl); background: var(--paper-2); border: 1px solid var(--rule); }
+  .op-post__cta > img { border-radius: var(--radius-icon); }
+  .op-post__cta > div { flex: 1 1 320px; }
+  .op-post__cta h2 { font-size: var(--text-xl); }
+  .op-post__cta p { margin: var(--space-2) 0 0; color: var(--ink-soft); }
+  .op-post__moretitle { margin: var(--space-8) 0 var(--space-4); }
+  .op-post__more { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 900px) {
+    .op-post__layout { grid-template-columns: 1fr; }
+    .op-post__app { position: static; order: -1; }
+  }
+</style>
+<style is:global>
+  .op-post__body { font-size: var(--text-md); }
+  .op-post__body > p:first-child { padding: var(--space-4) var(--space-5); border-left: 4px solid var(--app-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--paper-2); font-size: var(--text-lg); line-height: 1.6; }
+  .op-post__body h2 { margin: var(--space-7) 0 var(--space-3); }
+  .op-post__body h3 { margin: var(--space-5) 0 var(--space-2); }
+  .op-post__body ul, .op-post__body ol { max-width: var(--measure); padding-left: 1.3em; margin: 0 0 var(--space-4); }
+  .op-post__body li { margin-bottom: var(--space-2); }
+  .op-post__body li::marker { color: var(--app-accent-ink); font-weight: var(--weight-bold); }
+  .op-post__body table { width: 100%; max-width: var(--measure); margin: var(--space-2) 0 var(--space-5); border-collapse: collapse; font-size: var(--text-sm); }
+  .op-post__body th, .op-post__body td { padding: var(--space-3) var(--space-2); border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  .op-post__body thead th { color: var(--ink-faint); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .05em; }
+  .op-post__body figure { margin: var(--space-5) 0; }
+  .op-post__body figure img, .op-post__body figure video { display: block; height: auto; border-radius: var(--radius-lg); }
+  .op-post__body figure.op-shot img { width: min(100%, 320px); box-shadow: var(--shadow-2); }
+  .op-post__body figure.op-wide img { width: 100%; }
+  .op-post__body figcaption { margin-top: var(--space-2); color: var(--ink-faint); font-size: var(--text-sm); max-width: var(--measure); }
+  .op-post__body blockquote { margin: var(--space-5) 0; padding-left: var(--space-4); border-left: 3px solid var(--rule-strong); color: var(--ink-soft); }
+</style>

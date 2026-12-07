@@ -12,7 +12,17 @@ const s = t(lang);
     </a>
     <nav aria-label="Main">
       <a href="/apps.html">{s.allApps}</a>
+      {lang === 'en' && <><a href="/guides.html">Guides</a><a href="/blog.html">Blog</a></>}
       <a href="/contact.html">{s.contact}</a>
     </nav>
   </div>
 </header>
+
+<style is:global>
+  .op-header nav a { white-space: nowrap; }
+  @media (max-width: 480px) {
+    .op-header nav { gap: var(--space-3); }
+    .op-header__brand span { font-size: var(--text-sm); }
+  }
+  @media (max-width: 380px) { .op-header__brand span { display: none; } }
+</style>

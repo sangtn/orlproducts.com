@@ -48,7 +48,7 @@ const appData = Object.fromEntries(readdirSync(join(siteDir, 'src/data/apps')).m
   return [`${a.slug}.html`, a.appStore?.updated];
 }));
 const pages = walk(dist).filter((f) => f.endsWith('.html')).map((f) => relative(dist, f))
-  .filter((p) => p !== '404.html' && !/^google[0-9a-f]+\.html$/.test(p) && (!p.includes('/') || /^[a-z]{2}(-[A-Za-z]{2,4})?\/[^/]+\.html$/.test(p)))
+  .filter((p) => p !== '404.html' && !/^google[0-9a-f]+\.html$/.test(p) && (!p.includes('/') || /^[a-z]{2}(-[A-Za-z]{2,4})?\/[^/]+\.html$/.test(p) || /^(guides|blog)\/[^/]+\.html$/.test(p)))
   .sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
 const urls = pages.map((p) => {
   const loc = p === 'index.html' ? `${SITE}/` : `${SITE}/${p}`;
