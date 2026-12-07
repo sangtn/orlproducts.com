@@ -16,6 +16,8 @@ const posts = defineCollection({
     hashtags: z.array(z.string()).default([]),
     hero: z.string(),
     heroAlt: z.string(),
+    heroPoster: z.string().optional(),   // still frame shown before a video hero plays
+    ogImage: z.string().optional(),      // social preview image (raster); defaults to the app's first screenshot
     heroCaption: z.string().optional(),
     readMinutes: z.number(),
     appPitch: z.string().optional(),

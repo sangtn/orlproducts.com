@@ -8,6 +8,7 @@
 // unlocked for 24 h by two rewarded ads, no purchases), so ad and privacy claims always name the platform.
 import Base from '../layouts/Base.astro';
 import AppCard from './AppCard.astro';
+import AppPosts from './posts/AppPosts.astro';
 import { apps, type App } from '../lib/apps';
 import { translatedLangs } from '../lib/translations';
 
@@ -453,6 +454,7 @@ const badge = (cls = '') => `<a class="sdr-store ${cls}" href="${store.url}" ari
         {versions.map(([l, p]) => <li><a href={p} hreflang={l} lang={l} aria-current={l === 'en' ? 'page' : undefined}>{LANG_LABEL[l] ?? l}</a></li>)}
       </ul>
     )}
+    <AppPosts app="globalsdr" name="GlobalSDR" />
     <h2 class="sdr-more">More apps from ORIENTPRO</h2>
     <div class="op-appgrid">{related.map((a) => <AppCard app={a} lang="en" />)}</div>
   </section>

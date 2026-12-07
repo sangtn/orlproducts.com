@@ -15,9 +15,9 @@ for (const p of posts) groups.set(p.data.app ?? '', [...(groups.get(p.data.app ?
 const rows = [...groups.entries()].map(([key, items]) => ({ key, items, app: key ? bySlug(key) : undefined }));
 const site = Astro.site!.origin;
 const path = `/${section.path}.html`;
-const title = kind === 'guide' ? 'Guides: Turbulence, Randonauting, VHS and Aurora | ORIENTPRO' : 'Blog: Notes From Building ORIENTPRO Apps';
+const title = kind === 'guide' ? 'Guides: Shortwave, Speed, Scans, 3D Math and VHS | ORIENTPRO' : 'Blog: Notes From Building ORIENTPRO Apps';
 const description = kind === 'guide'
-  ? 'Plain-language guides from the ORIENTPRO developer: turbulence forecasts, safe randonauting, restoring VHS home videos and reading an aurora forecast.'
+  ? 'Plain-language guides from the ORIENTPRO developer: shortwave radio, street and pitch speed, hospital scans, 3D math, VHS restoring and more.'
   : 'Stories and opinions from the developer behind ORIENTPRO apps: why the apps work the way they do, and what users taught us.';
 const jsonLd = [{
   '@context': 'https://schema.org',
