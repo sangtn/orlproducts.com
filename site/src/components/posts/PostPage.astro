@@ -19,7 +19,7 @@ const name = app ? shortName(app) : undefined;
 const appPath = app ? `/${app.slug}.html` : undefined;
 const updated = d.updated ?? d.published;
 const more = (await livePosts()).filter((p) => p.id !== post.id && (d.app ? p.data.app === d.app : p.data.kind === d.kind)).slice(0, 3);
-const ogImage = d.ogImage ?? app?.screenshots.iphone?.[0] ?? '/assets/images/favicon.png';
+const ogImage = d.ogImage ?? app?.screenshots?.iphone?.[0] ?? app?.screenshots?.android?.[0] ?? '/assets/images/favicon.png';
 
 const crumbs: [string, string][] = [['ORIENTPRO', '/'], [section.name, `/${section.path}.html`], [d.title, path]];
 const jsonLd = [
@@ -76,7 +76,7 @@ const isVideo = /\.(mp4|webm)$/.test(d.hero);
               <img src={`/assets/icons/${app.slug}.png`} alt={`${name} app icon`} width="72" height="72" />
               <span><strong>{name}</strong><small>{app.tagline ?? app.subtitle}</small></span>
             </a>
-            <p class="op-post__appmeta">{app.appStore?.price === 'Free' ? 'Free' : app.appStore?.price}{app.appStore && ` · iOS ${app.appStore.minimumOs} or later`}</p>
+            <p class="op-post__appmeta">{app.appStore ? <>{app.appStore.price === 'Free' ? 'Free' : app.appStore.price}{app.appStore.minimumOs && ` · iOS ${app.appStore.minimumOs} or later`}{app.googlePlay && ' · also on Android'}</> : app.googlePlay ? 'Android app on Google Play' : 'Coming soon'}</p>
             <StoreBadges app={app} />
           </aside>
         )}

@@ -8,6 +8,7 @@
 // App Store data. Until appStoreId is set, the CTA reads "Coming soon to the App Store".
 import Base from '../layouts/Base.astro';
 import AppCard from '../components/AppCard.astro';
+import AppPosts from '../components/posts/AppPosts.astro';
 import { apps, bySlug } from '../lib/apps';
 
 const app = bySlug('pitchscore');
@@ -391,6 +392,7 @@ const ctaNote = 'Free: 25 analyzed pitches a month';
       <li><a class="op-button op-button--secondary" href={app.web.terms}>Terms of use</a></li>
       <li><a class="op-button op-button--secondary" href="mailto:info@orlproducts.com?subject=PitchScore">info@orlproducts.com</a></li>
     </ul>
+    <AppPosts app="pitchscore" name="PitchScore" />
     <h2 class="ps-more">More apps from ORIENTPRO</h2>
     <div class="op-appgrid">{related.map((a) => <AppCard app={a} lang="en" />)}</div>
   </section>
