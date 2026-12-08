@@ -13,12 +13,13 @@ const current = apps.filter((a) => a.group === 'current');
 const legacy = apps.filter((a) => a.group === 'legacy');
 
 const devices = (a: (typeof apps)[number]) => {
-  const p = a.platforms, d: string[] = [];
-  if (p.iphone) d.push('iPhone');
-  if (p.ipad) d.push('iPad');
-  if (p.mac === 'native') d.push('Mac');
-  if (p.watch) d.push('Apple Watch');
-  if (p.vision === 'native') d.push('Vision Pro');
+  // Devices the stores actually offer today: Apple devices only once the app is live on the App Store
+  const p = a.platforms, d: string[] = [], apple = liveOnAppStore(a);
+  if (apple && p.iphone) d.push('iPhone');
+  if (apple && p.ipad) d.push('iPad');
+  if (apple && p.mac === 'native') d.push('Mac');
+  if (apple && p.watch) d.push('Apple Watch');
+  if (apple && p.vision === 'native') d.push('Vision Pro');
   if (p.android) d.push('Android');
   if (p.wearOs) d.push('Wear OS');
   return d;
@@ -73,7 +74,7 @@ const listLd = {
           </a>
         </li>
       </ul>
-      <p class="st-checked">Checked against the App Store and Google Play on {checkedLabel}.</p>
+      <p class="st-checked">Last synced with the App Store and Google Play on {checkedLabel}. New apps appear here automatically.</p>
       <DeveloperBadges />
     </section>
 

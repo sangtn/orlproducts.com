@@ -1,5 +1,6 @@
 // Live-on-store counts for /apps.html and the homepage. An app counts as live only when the store itself
 // returned it on the last `npm run sync` (App Store: iTunes Lookup API; Google Play: the developer page).
+// .github/workflows/store-sync.yml runs that sync every day and pushes any change, so new apps appear on their own.
 import { apps, shortName, type App } from './apps';
 import sync from '../data/store-sync.json';
 

@@ -16,17 +16,21 @@
   "category": "Sports",
   "appStore": null,
   "iosStatus": null,
-  "googlePlay": null,
-  "androidStatus": null,
+  "googlePlay": {
+    "package": "com.orientpro.pitchscore",
+    "url": "https://play.google.com/store/apps/details?id=com.orientpro.pitchscore",
+    "privacy": "/pitchscore-android-privacy.html"
+  },
+  "androidStatus": "live",
   "platforms": {
     "iphone": true,
     "ipad": true,
     "watch": true,
-    "android": false,
+    "android": true,
     "wearOs": false
   },
   "surfaces": {
-    "widgets": false,
+    "widgets": true,
     "liveActivities": false,
     "dynamicIsland": false,
     "controlCenter": false,
@@ -48,7 +52,7 @@
   "generateSupport": false,
   "contentLang": "en",
   "metaDescription": "Measure velocity, movement and spin on every pitch with just your iPhone. On-device, no sensors, no account. Baseball and fastpitch softball.",
-  "description": "",
+  "description": "PitchScore turns your Android phone into a pitch tracker. Set the phone on a tripod behind the plate, throw, and get the numbers for every pitch. No radar gun, no sensors, no account.\n\nWHAT IT MEASURES\n• Velocity for every pitch\n• Movement: induced vertical break (IVB) and horizontal break\n• Spin rate and spin axis (estimated from the ball's flight)\n• Release point and pitch location on the strike zone\n• Automatic pitch type, with your own corrections\n• PitchScore Index, a single score for pitch quality\nEvery number shows how confident the app is, so you can see which readings to trust.\n\nBASEBALL AND FASTPITCH SOFTBALL\nPick your sport and distance. Pitch types, units and the strike zone follow your choice.\n\nREVIEW EVERY PITCH\nSlow-motion replay with the ball's path drawn on the video. Share clips, or save them to your gallery.\n\nSESSIONS AND PROGRESS\nAverages by pitch type, a movement chart, velocity by pitch and a strike-zone map for each session. Track personal bests and progress week to week.\n\nFOR COACHES AND TEAMS\n• Multiple athletes, switch between them mid-session\n• Share sessions with coaches and parents as a file they open in PitchScore\n• Remote Watcher: follow and control a live session from a second phone or tablet on the same Wi-Fi\n• Throwing programs and pitch-count limits with workload guidance\n• PDF and CSV reports\n\nPHONES, TABLETS AND FOLDABLES\nTwo-pane layouts on tablets and foldables: the session list and the pitch detail side by side.\n\nHOME SCREEN WIDGET\nThe \"Today\" widget shows today's pitch count and the athlete's rest guidance at a glance.\n\nPRIVATE BY DESIGN\nVideo and analysis stay on your device. No account, and no server of ours.\n\nTRY IT AT YOUR DESK\n\"Explore with sample data\" fills Sessions and Progress with example sessions, and \"Simulated pitches (no camera)\" in Settings runs simulated pitch flights through the same measurement engine.\n\n14 LANGUAGES\nEnglish, Spanish (Spain and Mexico), Japanese, Korean, Chinese (Simplified and Traditional), Vietnamese, Portuguese (Brazil), French, German, Italian, Dutch and Filipino.\n\nFREE AND PRO\nFree, with ads: unlimited recording, replay, ball tracer and pitch counting, plus 25 analyzed pitches every month. Watch a short rewarded ad to open every Pro feature for 24 hours.\nPitchScore Pro unlocks unlimited analysis and every Pro feature and removes all ads: weekly, monthly or yearly subscription, or a one-time Lifetime purchase on Google Play.\n\nSubscriptions renew automatically until cancelled. Manage or cancel anytime in Google Play › Payments & subscriptions.\n\nTerms of Use: https://orlproducts.com/pitchscore-terms.html\nPrivacy Policy: https://orlproducts.com/pitchscore-android-privacy.html",
   "screenshots": {},
   "issues": []
 }

@@ -1,0 +1,78 @@
+# Every day: read the App Store and Google Play, add new apps (icon, landing page, store links),
+# refresh counts, versions and screenshots, build the site to check it, and push to main.
+# Vercel deploys every push to main, so orlproducts.com follows the stores without anyone editing data.
+# Run it by hand from the Actions tab: "Store sync" > "Run workflow".
+name: Store sync
+
+on:
+  schedule:
+    - cron: "0 1 * * *"   # 08:00 in Vietnam
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: store-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+
+      - name: Read the stores
+        run: SYNC_SUMMARY="$RUNNER_TEMP/summary.md" python3 tools/sync_store_data.py
+
+      - name: Anything new?
+        id: diff
+        run: |
+          # The sync date alone is not worth a deploy
+          git add -A
+          if git diff --cached --quiet -- . ':(exclude)site/src/data/store-sync.json'; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No store changes today." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Build the site (a broken build is never pushed)
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          cd site && npm ci
+          cd .. && npm run build
+
+      - name: Commit and push
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          {
+            echo "Store sync $(date -u +%Y-%m-%d)"
+            echo
+            if [ -s "$RUNNER_TEMP/summary.md" ]; then
+              echo "New on the stores:"
+              cat "$RUNNER_TEMP/summary.md"
+            else
+              echo "Versions, ratings and screenshots refreshed from the App Store and Google Play."
+            fi
+          } > "$RUNNER_TEMP/message.txt"
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          git commit -q -F "$RUNNER_TEMP/message.txt"
+          git pull --rebase -q origin main
+          git push origin HEAD:main

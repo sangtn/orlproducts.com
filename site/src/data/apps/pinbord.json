@@ -37,16 +37,19 @@
     }
   },
   "iosStatus": "live",
-  "googlePlay": null,
-  "androidStatus": null,
+  "googlePlay": {
+    "package": "com.orientpro.lockscreennotes",
+    "url": "https://play.google.com/store/apps/details?id=com.orientpro.lockscreennotes"
+  },
+  "androidStatus": "live",
   "platforms": {
     "iphone": true,
     "ipad": true,
     "mac": "ipad-app",
     "watch": true,
     "vision": "ipad-app",
-    "android": false,
-    "wearOs": false
+    "android": true,
+    "wearOs": true
   },
   "surfaces": {
     "widgets": true,

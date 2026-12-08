@@ -5,10 +5,16 @@ Usage:  python3 tools/sync_store_data.py
 Reads   site/src/data/apps.manual.json   (hand-maintained facts; edit this one)
 Writes  site/src/data/apps/<slug>.json   (generated; do not edit by hand)
 
-App Store data comes from the public iTunes Lookup API (US storefront).
-Google Play has no public API, so Play facts live in apps.manual.json.
+App Store data comes from the public iTunes Lookup API (US storefront); the Google Play app list
+from the public developer page. Apps that appear on either store and are not in apps.manual.json are
+added to it (tools/auto_add.py), with an icon and their own landing page.
+.github/workflows/store-sync.yml runs this every day and pushes the result, which Vercel deploys.
+With SYNC_SUMMARY=<file> set, the list of added or newly linked apps is written there.
 """
 import html, json, os, re, sys, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import auto_add  # noqa: E402
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -117,23 +123,41 @@ def write_accent_css(manual):
 
 
 def main():
-    manual = json.load(open(os.path.join(DATA, "apps.manual.json")))["apps"]
+    manual_path = os.path.join(DATA, "apps.manual.json")
+    manual_doc = json.load(open(manual_path))
+    manual = manual_doc["apps"]
     store = lookup()
     known = {m["appStoreId"] for m in manual if m["appStoreId"]}
-    missing = [f'{a["trackId"]} {a["trackName"]}' for a in store.values() if a["trackId"] not in known]
-    if missing:
-        print("App Store apps not in apps.manual.json:", *missing, sep="\n  ")
+    # A store hiccup must never empty the site: stop if far fewer apps come back than we know about
+    if len(set(store) & known) < 0.8 * len(known):
+        print(f"ERROR the App Store returned only {len(store)} of {len(known)} known apps; nothing written")
+        return 1
     try:
         play = play_developer_packages()
     except Exception as e:
         play = None
         print(f"WARNING could not read the Google Play developer page ({e})")
-    if play is not None:
-        known_play = {m["playPackage"] for m in manual if m.get("playPackage")}
-        if set(play) - known_play:
-            print("Google Play apps not in apps.manual.json:", *sorted(set(play) - known_play), sep="\n  ")
-        if known_play - set(play):
-            print("apps.manual.json lists Play packages the developer page does not show:", *sorted(known_play - set(play)), sep="\n  ")
+    known_play = {m["playPackage"] for m in manual if m.get("playPackage")}
+    if play is not None and len(set(play) & known_play) < 0.8 * len(known_play):
+        print(f"WARNING Google Play returned only {len(play)} of {len(known_play)} known apps; keeping the Play list as it is")
+        play = None
+    if play is not None and known_play - set(play):
+        print("apps.manual.json lists Play packages the developer page does not show:", *sorted(known_play - set(play)), sep="\n  ")
+
+    changes = auto_add.run(ROOT, manual_doc, store, play)
+    if changes:
+        with open(manual_path, "w") as f:
+            json.dump(manual_doc, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print("Added to apps.manual.json:", *changes, sep="\n  ")
+    if os.environ.get("SYNC_SUMMARY"):
+        open(os.environ["SYNC_SUMMARY"], "w").write("".join(f"- {c}\n" for c in changes))
+    if play is None:
+        # keep the last good Play list rather than dropping every Play app from the counts
+        try:
+            play = json.load(open(os.path.join(DATA, "store-sync.json"))).get("googlePlay")
+        except Exception:
+            pass
     # When the stores were last checked, shown on /apps.html next to the live counts
     with open(os.path.join(DATA, "store-sync.json"), "w") as f:
         json.dump({"_generated": "by tools/sync_store_data.py", "checked": date.today().isoformat(),
@@ -227,7 +251,7 @@ def main():
         with open(os.path.join(out_dir, f'{m["slug"]}.json'), "w") as f:
             json.dump(rec, f, ensure_ascii=False, indent=2)
             f.write("\n")
-    write_accent_css(json.load(open(os.path.join(DATA, "apps.manual.json"))))
+    write_accent_css(manual_doc)
     print(f"Wrote {len(manual)} files to {os.path.relpath(out_dir, ROOT)} on {date.today()}")
 
 

@@ -13,6 +13,7 @@ import { apps, bySlug } from '../lib/apps';
 
 const app = bySlug('pitchscore');
 const store = app.appStore;
+const play = app.googlePlay;
 const site = Astro.site!.origin;
 const M = '/assets/apps/pitchscore';
 const path = '/pitchscore.html';
@@ -87,7 +88,7 @@ const faq: [string, string][] = [
   ['Which iPhones and iPads work?', 'iPhone and iPad with iOS or iPadOS 17 or later, and Apple Watch with watchOS 10 or later. iPhones that film at 240 frames per second give the most measurements; at 120 fps PitchScore still works and marks what it is less sure of.'],
   ['Can a coach or parent see my sessions?', 'Yes, if you share them. Share an athlete or a single session through iCloud; the people you invite can follow the sessions and comment on each pitch. A coach can also watch live from a second iPhone or iPad with Remote Watcher.'],
   ['What is free, and what does Pro add?', 'Free includes unlimited recording and pitch counting and 25 analyzed pitches a month for one athlete. Pitches that can’t be measured don’t count. Pro adds unlimited analysis and athletes, sharing and comments, programs, Remote Watcher, live metrics on Apple Watch, reports and more.'],
-  ['When is PitchScore available?', 'PitchScore is coming soon to the App Store for iPhone, iPad and Apple Watch. This page will link to it as soon as it is live.'],
+  ['When is PitchScore available?', 'PitchScore is on Google Play now for Android phones and tablets, and coming soon to the App Store for iPhone, iPad and Apple Watch. This page will link to the App Store as soon as it is live.'],
 ];
 
 const related = ['speedgunner', 'paddlepilot']
@@ -148,6 +149,7 @@ const ctaNote = 'Free: 25 analyzed pitches a month';
         <h1 id="ps-title">Pro pitch data from just your <span>phone</span></h1>
         <p class="ps-lead">PitchScore films every pitch with your iPhone camera and measures velocity, movement and spin right on the device. No radar gun, no sensors, no account.</p>
         <div class="ps-cta">
+          {play && <a class="ps-store" href={play.url} aria-label="Get PitchScore on Google Play"><img src="/assets/badges/google-play-en.png" alt="Get it on Google Play" width="168" height="50" /></a>}
           {store ? (
             <a class="ps-store" href={store.url} aria-label="Download PitchScore on the App Store"><img src="/assets/badges/app-store-white-en-us.svg" alt="Download on the App Store" width="150" height="50" /></a>
           ) : (
@@ -156,7 +158,7 @@ const ctaNote = 'Free: 25 analyzed pitches a month';
           <p class="ps-cta__note">{ctaNote}</p>
         </div>
         <ul class="ps-chips" aria-label="Works on">
-          <li>iPhone</li><li>iPad</li><li>Apple Watch</li><li>Widgets</li>
+          <li>iPhone</li><li>iPad</li><li>Apple Watch</li>{play && <li>Android</li>}<li>Widgets</li>
         </ul>
       </div>
       <div class="ps-hero__media">
@@ -374,7 +376,8 @@ const ctaNote = 'Free: 25 analyzed pitches a month';
   <section class="op-wrap ps-final" aria-labelledby="ps-final">
     <img src="/assets/icons/pitchscore.png" alt="" width="96" height="96" loading="lazy" />
     <h2 id="ps-final">Your next bullpen, measured.</h2>
-    <p>PitchScore for iPhone, iPad and Apple Watch. Baseball and fastpitch softball.</p>
+    <p>PitchScore for iPhone, iPad, Apple Watch and Android. Baseball and fastpitch softball.</p>
+    {play && <a class="ps-store ps-store--lg" href={play.url} aria-label="Get PitchScore on Google Play"><img src="/assets/badges/google-play-en.png" alt="Get it on Google Play" width="168" height="50" loading="lazy" /></a>}
     {store ? (
       <a class="ps-store ps-store--lg" href={store.url} aria-label="Download PitchScore on the App Store"><img src="/assets/badges/app-store-white-en-us.svg" alt="Download on the App Store" width="150" height="50" loading="lazy" /></a>
     ) : (

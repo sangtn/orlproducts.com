@@ -1,6 +1,6 @@
 {
   "_generated": "by tools/sync_store_data.py",
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "appStore": [
     1614396365,
     1615572010,
@@ -32,8 +32,10 @@
     "com.orientpro.chemistry3d",
     "com.orientpro.dicomviewer",
     "com.orientpro.globalsdr",
+    "com.orientpro.lockscreennotes",
     "com.orientpro.mapzo",
     "com.orientpro.omnidoc",
+    "com.orientpro.pitchscore",
     "com.orientpro.somavue",
     "com.orientpro.speedgun",
     "com.orientpro.vizmath",

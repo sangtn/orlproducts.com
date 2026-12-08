@@ -335,7 +335,7 @@
     {
       "slug": "pitchscore",
       "appStoreId": null,
-      "playPackage": null,
+      "playPackage": "com.orientpro.pitchscore",
       "web": {
         "landing": "/pitchscore.html",
         "privacy": "/pitchscore-privacy.html",
@@ -360,7 +360,8 @@
         "ipad": true,
         "watch": true
       },
-      "metaDescription": "Measure velocity, movement and spin on every pitch with just your iPhone. On-device, no sensors, no account. Baseball and fastpitch softball."
+      "metaDescription": "Measure velocity, movement and spin on every pitch with just your iPhone. On-device, no sensors, no account. Baseball and fastpitch softball.",
+      "playPrivacy": "/pitchscore-android-privacy.html"
     },
     {
       "slug": "videoupscale",
@@ -433,7 +434,7 @@
     {
       "slug": "pinbord",
       "appStoreId": 6809150709,
-      "playPackage": null,
+      "playPackage": "com.orientpro.lockscreennotes",
       "web": {
         "landing": null,
         "privacy": "/pinbord-privacy.html",
@@ -451,7 +452,8 @@
       "carPlay": true,
       "generateSupport": true,
       "brand": "Pinbord",
-      "tagline": "Lock Screen Notes"
+      "tagline": "Lock Screen Notes",
+      "wearOs": true
     },
     {
       "slug": "giavang",
