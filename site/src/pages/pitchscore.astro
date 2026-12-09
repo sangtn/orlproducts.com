@@ -103,12 +103,14 @@ const appLd = {
   name: 'PitchScore', alternateName: 'PitchScore: Baseball & Softball Pitching', description, url: `${site}${path}`,
   image: `${site}/assets/icons/pitchscore.png`,
   screenshot: gallery.slice(0, 4).map((g) => `${site}${M}/iphone-${g.img}-640.webp`),
-  applicationCategory: 'SportsApplication', operatingSystem: 'iOS 17, iPadOS 17, watchOS 10',
+  applicationCategory: 'SportsApplication', operatingSystem: play ? 'iOS 17, iPadOS 17, watchOS 10, Android' : 'iOS 17, iPadOS 17, watchOS 10',
   inLanguage: 'en',
   offers: [offer('PitchScore', '0', 'free'), ...plans.map(([n, p]) => offer(`PitchScore Pro, ${n}`, p, n === 'Lifetime' ? 'one-time purchase' : 'subscription'))],
   author: { '@id': `${site}/#org` },
   publisher: { '@type': 'Organization', '@id': `${site}/#org`, name: 'ORIENTPRO', url: `${site}/` },
-  ...(store ? { installUrl: store.url, downloadUrl: store.url, sameAs: [store.url], softwareVersion: store.version, datePublished: store.released, dateModified: store.updated, contentRating: store.contentRating } : {}),
+  ...(play ? { installUrl: play.url, downloadUrl: play.url } : {}),
+  ...([store?.url, play?.url].some(Boolean) ? { sameAs: [store?.url, play?.url].filter(Boolean) } : {}),
+  ...(store ? { installUrl: store.url, downloadUrl: store.url, softwareVersion: store.version, datePublished: store.released, dateModified: store.updated, contentRating: store.contentRating } : {}),
   ...(store?.rating && store.rating.count > 0 ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: store.rating.value, ratingCount: store.rating.count, bestRating: 5, worstRating: 1 } } : {}),
 };
 const crumbsLd = {
