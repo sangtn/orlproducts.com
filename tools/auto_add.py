@@ -92,17 +92,45 @@ def save_icon(root, slug, url):
 
 
 # ---- matching and adding -----------------------------------------------------------------------------------
-def unique_slug(root, brand, taken, package=None):
+def unique_slug(brand, taken, package=None):
     # a short brand makes the slug (Pinbord -> pinbord); a long store name with no brand in it uses the
     # package's last part instead (Car Dashboard Auto Car Widgets, com.orlproducts.cardashboard -> cardashboard)
     source = brand if len(brand.split()) <= 2 or not package else package.rsplit(".", 1)[-1]
     base = re.sub(r"[^a-z0-9]+", "-", source.lower()).strip("-") or "app"
     slug, n = base, 2
-    # never take a slug that a hand-written page or another app already uses
-    while slug in taken or os.path.exists(os.path.join(root, f"{slug}.html")) \
-            or os.path.exists(os.path.join(root, "site", "src", "pages", f"{slug}.astro")):
+    # only another app in apps.manual.json blocks a slug; a hand-written puffly.html is this app's own page
+    while slug in taken:
         slug, n = f"{base}-{n}", n + 1
     return slug
+
+
+def existing_pages(root, slug):
+    """Pages that already exist on the site for this slug: hand-written at the repo root, Astro pages, or
+    a privacy page built from site/src/data/privacy/<slug>.json."""
+    def page(name):
+        if os.path.exists(os.path.join(root, f"{name}.html")) or \
+                os.path.exists(os.path.join(root, "site", "src", "pages", f"{name}.astro")):
+            return f"/{name}.html"
+        return None
+    web = {"landing": page(slug), "privacy": page(f"{slug}-privacy"), "terms": page(f"{slug}-terms"),
+           "support": page(f"{slug}-support")}
+    if not web["privacy"] and os.path.exists(os.path.join(root, "site", "src", "data", "privacy", f"{slug}.json")):
+        web["privacy"] = f"/{slug}-privacy.html"
+    return web
+
+
+def link_pages(root, m):
+    """Fill an auto-added app's missing page links from what exists now. A hand-written landing page wins
+    over the generated one, so the two never fight over /<slug>.html. Returns True if anything changed."""
+    found, changed = existing_pages(root, m["slug"]), False
+    for k, v in found.items():
+        if v and not m["web"].get(k):
+            m["web"][k] = v
+            changed = True
+    if m["web"].get("landing") and m.get("generatePage"):
+        m["generatePage"] = False
+        changed = True
+    return changed
 
 
 def run(root, manual, store, play):
@@ -135,15 +163,16 @@ def run(root, manual, store, play):
             changes.append(f'{m["slug"]}: now on the App Store ({a["trackName"]})')
             by_ios[tid] = m
             continue
-        slug = unique_slug(root, brand, {x["slug"] for x in apps}, a["bundleId"])
+        slug = unique_slug(brand, {x["slug"] for x in apps}, a["bundleId"])
         entry = {"slug": slug, "appStoreId": tid, "playPackage": None,
-                 "web": {"landing": None, "privacy": None, "terms": None, "support": None},
+                 "web": existing_pages(root, slug),
                  "priority": False, "group": "current", "generatePage": True, "brand": brand, "tagline": tagline,
                  "autoAdded": True}
         try:
             entry.update(accents(save_icon(root, slug, a["artworkUrl512"])))
         except Exception as e:
             print(f"WARNING {slug}: no icon or colours ({e})")
+        entry["generatePage"] = not entry["web"]["landing"]   # a hand-written page is the landing page
         apps.append(entry)
         by_ios[tid] = entry
         changes.append(f'{slug}: new App Store app "{a["trackName"]}"')
@@ -165,18 +194,24 @@ def run(root, manual, store, play):
             changes.append(f'{m["slug"]}: now on Google Play ({pkg})')
             by_play[pkg.lower()] = m
             continue
-        slug = unique_slug(root, brand, {x["slug"] for x in apps}, pkg)
+        slug = unique_slug(brand, {x["slug"] for x in apps}, pkg)
         entry = {"slug": slug, "appStoreId": None, "playPackage": pkg,
-                 "web": {"landing": None, "privacy": None, "terms": None, "support": None},
+                 "web": existing_pages(root, slug),
                  "priority": False, "group": "current", "iosStatus": None, "name": d["name"], "category": d["category"],
                  "generatePage": True, "brand": brand, "tagline": tagline, "autoAdded": True}
         try:
             entry.update(accents(save_icon(root, slug, d["icon"] + "=s512")))
         except Exception as e:
             print(f"WARNING {slug}: no icon or colours ({e})")
+        entry["generatePage"] = not entry["web"]["landing"]   # a hand-written page is the landing page
         apps.append(entry)
         by_play[pkg.lower()] = entry
         changes.append(f'{slug}: new Google Play app "{d["name"]}"')
+
+    # auto-added apps pick up pages written since (privacy, support, a hand-written landing page)
+    for m in apps:
+        if m.get("autoAdded") and link_pages(root, m):
+            changes.append(f'{m["slug"]}: linked to its pages on the site ({", ".join(k for k, v in m["web"].items() if v)})')
 
     # entries without colours fall back to the ORIENTPRO brand colours
     b = manual.get("brand", {})
