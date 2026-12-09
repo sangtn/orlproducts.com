@@ -99,6 +99,21 @@ function setHead(root, { url, lang, alternates }) {
   head.insertAdjacentHTML('beforeend', `\n<meta property="og:locale" content="${OG_LOCALE[lang] ?? lang}">\n${links}\n`);
 }
 
+/** FAQPage structured data must match the visible questions, so translated pages take them from their own <details>. */
+function syncFaqLd(root) {
+  const qa = root.querySelectorAll('details').map((d) => [d.querySelector('summary'), d.querySelector('p')])
+    .filter(([q, a]) => q && a).map(([q, a]) => [textOf(q.innerHTML), textOf(a.innerHTML)]);
+  for (const el of root.querySelectorAll('script[type="application/ld+json"]')) {
+    let data;
+    try { data = JSON.parse(el.innerHTML); } catch { continue; }
+    const items = Array.isArray(data['@graph']) ? data['@graph'] : [data];
+    const faq = items.find((i) => i['@type'] === 'FAQPage');
+    if (!faq || !Array.isArray(faq.mainEntity) || faq.mainEntity.length !== qa.length) continue;
+    faq.mainEntity = qa.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } }));
+    el.set_content(JSON.stringify(data).replace(/</g, '\\u003c'));
+  }
+}
+
 function markPicker(root, lang, urls) {
   const picker = root.querySelector('[data-lang-select]');
   if (picker) for (const o of picker.querySelectorAll('option')) {
@@ -133,6 +148,7 @@ export function prerenderTranslations(dist) {
       const dict = JSON.parse(readFileSync(join(dist, 'assets/i18n', `${set}.${lang}.json`), 'utf8'));
       const root = parse(html, { comment: true });
       applyDict(root, dict, contact);
+      syncFaqLd(root);
       // Page-specific SEO text: the shared JSON key gives legal pages the landing page's
       // description and a bare "Support" title, which would repeat across apps and pages.
       const descEl = root.querySelector('meta[name="description"]');
