@@ -10,6 +10,7 @@ type Dict = {
   category: string; price: string; free: string; requires: string; iosOrLater: (v: string) => string; worksOn: string;
   language: string; languages: (n: number) => string; version: string; updated: string; ageRating: string; developer: string;
   inReview: string; inReviewChip: string; questions: (n: string) => string; writeTo: string;
+  get: (n: string) => string; availableOn: string; freeWithAds: string; androidOrLater: (v: string) => string; playSoon: string;
   support: string; privacy: string; terms: string; termsService: string;
   apps: string; company: string; asDev: string; gpDev: string;
   shot: (n: string, i: number) => string; shotIpad: (n: string, i: number) => string; icon: (n: string) => string;
@@ -24,6 +25,7 @@ const en: Dict = {
   category: 'Category', price: 'Price', free: 'Free to download', requires: 'Requires', iosOrLater: (v) => `iOS ${v} or later`, worksOn: 'Works on',
   language: 'Language', languages: (n) => `${n} languages`, version: 'Version', updated: 'updated', ageRating: 'Age rating', developer: 'Developer',
   inReview: 'The iPhone and iPad version is waiting for App Store review.', inReviewChip: 'iPhone and iPad version in review',
+  get: (n) => `Get ${n}`, availableOn: 'Available on', freeWithAds: 'Free, with ads', androidOrLater: (v) => `Android ${v} or later`, playSoon: 'The Android version is coming soon to Google Play.',
   questions: (n) => `Questions about ${n}?`, writeTo: 'Write to us at',
   support: 'Support', privacy: 'Privacy Policy', terms: 'Terms of Use', termsService: 'Terms of Service',
   apps: 'Apps', company: 'Company', asDev: 'App Store developer page', gpDev: 'Google Play developer page',
@@ -40,6 +42,7 @@ const ja: Dict = {
   category: 'カテゴリ', price: '価格', free: '無料でダウンロード', requires: '動作環境', iosOrLater: (v) => `iOS ${v} 以降`, worksOn: '対応デバイス',
   language: '言語', languages: (n) => `${n} 言語`, version: 'バージョン', updated: '更新', ageRating: '年齢制限', developer: 'デベロッパ',
   inReview: 'iPhone 版と iPad 版は App Store の審査待ちです。', inReviewChip: 'iPhone 版・iPad 版は審査中',
+  get: (n) => `${n} を入手`, availableOn: '配信ストア', freeWithAds: '無料（広告あり）', androidOrLater: (v) => `Android ${v} 以降`, playSoon: 'Android 版は近日 Google Play で公開予定です。',
   questions: (n) => `${n}についてのご質問は`, writeTo: 'こちらまでお送りください：',
   support: 'サポート', privacy: 'プライバシーポリシー', terms: '利用規約', termsService: '利用規約',
   apps: 'アプリ', company: '会社情報', asDev: 'App Store のデベロッパページ', gpDev: 'Google Play のデベロッパページ',
@@ -56,6 +59,7 @@ const es: Dict = {
   category: 'Categoría', price: 'Precio', free: 'Descarga gratuita', requires: 'Requiere', iosOrLater: (v) => `iOS ${v} o posterior`, worksOn: 'Funciona en',
   language: 'Idioma', languages: (n) => `${n} idiomas`, version: 'Versión', updated: 'actualizada el', ageRating: 'Clasificación por edad', developer: 'Desarrollador',
   inReview: 'La versión para iPhone y iPad está pendiente de revisión en el App Store.', inReviewChip: 'Versión para iPhone y iPad en revisión',
+  get: (n) => `Consigue ${n}`, availableOn: 'Disponible en', freeWithAds: 'Gratis, con anuncios', androidOrLater: (v) => `Android ${v} o posterior`, playSoon: 'La versión para Android llegará pronto a Google Play.',
   questions: (n) => `¿Tienes preguntas sobre ${n}?`, writeTo: 'Escríbenos a',
   support: 'Soporte', privacy: 'Política de privacidad', terms: 'Términos de uso', termsService: 'Términos del servicio',
   apps: 'Apps', company: 'Empresa', asDev: 'Página de desarrollador en el App Store', gpDev: 'Página de desarrollador en Google Play',
@@ -72,6 +76,7 @@ const fr: Dict = {
   category: 'Catégorie', price: 'Prix', free: 'Téléchargement gratuit', requires: 'Configuration requise', iosOrLater: (v) => `iOS ${v} ou version ultérieure`, worksOn: 'Fonctionne sur',
   language: 'Langue', languages: (n) => `${n} langues`, version: 'Version', updated: 'mise à jour le', ageRating: 'Âge', developer: 'Développeur',
   inReview: 'La version iPhone et iPad est en attente de validation sur l’App Store.', inReviewChip: 'Version iPhone et iPad en cours de validation',
+  get: (n) => `Obtenir ${n}`, availableOn: 'Disponible sur', freeWithAds: 'Gratuit, avec publicités', androidOrLater: (v) => `Android ${v} ou version ultérieure`, playSoon: 'La version Android arrive bientôt sur Google Play.',
   questions: (n) => `Des questions sur ${n} ?`, writeTo: 'Écrivez-nous à',
   support: 'Assistance', privacy: 'Politique de confidentialité', terms: 'Conditions d’utilisation', termsService: 'Conditions de service',
   apps: 'Apps', company: 'Société', asDev: 'Page développeur sur l’App Store', gpDev: 'Page développeur sur Google Play',
@@ -88,6 +93,7 @@ const de: Dict = {
   category: 'Kategorie', price: 'Preis', free: 'Kostenloser Download', requires: 'Erfordert', iosOrLater: (v) => `iOS ${v} oder neuer`, worksOn: 'Läuft auf',
   language: 'Sprache', languages: (n) => `${n} Sprachen`, version: 'Version', updated: 'aktualisiert am', ageRating: 'Altersfreigabe', developer: 'Entwickler',
   inReview: 'Die Version für iPhone und iPad wartet auf die Prüfung im App Store.', inReviewChip: 'Version für iPhone und iPad in Prüfung',
+  get: (n) => `${n} laden`, availableOn: 'Erhältlich im', freeWithAds: 'Kostenlos, mit Werbung', androidOrLater: (v) => `Android ${v} oder neuer`, playSoon: 'Die Android-Version erscheint bald bei Google Play.',
   questions: (n) => `Fragen zu ${n}?`, writeTo: 'Schreib uns an',
   support: 'Support', privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen', termsService: 'Nutzungsbedingungen',
   apps: 'Apps', company: 'Unternehmen', asDev: 'Entwicklerseite im App Store', gpDev: 'Entwicklerseite bei Google Play',
@@ -104,6 +110,7 @@ const vi: Dict = {
   category: 'Danh mục', price: 'Giá', free: 'Tải miễn phí', requires: 'Yêu cầu', iosOrLater: (v) => `iOS ${v} trở lên`, worksOn: 'Chạy trên',
   language: 'Ngôn ngữ', languages: (n) => `${n} ngôn ngữ`, version: 'Phiên bản', updated: 'cập nhật ngày', ageRating: 'Độ tuổi', developer: 'Nhà phát triển',
   inReview: 'Bản cho iPhone và iPad đang chờ App Store duyệt.', inReviewChip: 'Bản iPhone và iPad đang chờ duyệt',
+  get: (n) => `Tải ${n}`, availableOn: 'Có trên', freeWithAds: 'Miễn phí, có quảng cáo', androidOrLater: (v) => `Android ${v} trở lên`, playSoon: 'Bản Android sắp có trên Google Play.',
   questions: (n) => `Có câu hỏi về ${n}?`, writeTo: 'Viết cho chúng tôi tại',
   support: 'Hỗ trợ', privacy: 'Chính sách quyền riêng tư', terms: 'Điều khoản sử dụng', termsService: 'Điều khoản dịch vụ',
   apps: 'Ứng dụng', company: 'Công ty', asDev: 'Trang nhà phát triển trên App Store', gpDev: 'Trang nhà phát triển trên Google Play',

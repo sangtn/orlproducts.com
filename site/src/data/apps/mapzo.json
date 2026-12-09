@@ -19,7 +19,10 @@
   "googlePlay": {
     "package": "com.orientpro.mapzo",
     "url": "https://play.google.com/store/apps/details?id=com.orientpro.mapzo",
-    "model": "ads-rewarded"
+    "model": "ads-rewarded",
+    "ads": true,
+    "inAppPurchases": false,
+    "updated": "2026-11-28"
   },
   "androidStatus": "live",
   "platforms": {

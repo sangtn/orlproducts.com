@@ -4,6 +4,7 @@ import { cpSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync 
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prerenderTranslations } from './prerender-i18n.mjs';
+import { loadApps, fillStoreSlots } from './store-slots.mjs';
 
 const SITE = 'https://orlproducts.com';
 const siteDir = fileURLToPath(new URL('..', import.meta.url));
@@ -40,19 +41,49 @@ for (const name of readdirSync(root)) {
 const translated = prerenderTranslations(dist);
 for (const p of translated) generated.add(p);
 
+// 2c. Store badges in hand-written pages: every <store-slot> becomes the official badge once the app is live
+// on that store (see store-slots.mjs), so no page keeps a stale "coming soon" or a hand-copied store link.
+const storeApps = loadApps(join(siteDir, 'src/data/apps'));
+const slotNotes = [];
+let slotsFilled = 0, slotsKept = 0;
+for (const p of walk(dist).filter((f) => f.endsWith('.html'))) {
+  const html = readFileSync(p, 'utf8');
+  if (!html.includes('<store-slot')) continue;
+  const rel = relative(dist, p);
+  const lang = rel.match(/^([a-z]{2})\//)?.[1] ?? html.match(/<html[^>]*\slang="([a-z]{2})/i)?.[1] ?? 'en';
+  const r = fillStoreSlots(html, storeApps, lang);
+  writeFileSync(p, r.html);
+  slotsFilled += r.filled; slotsKept += r.kept;
+  for (const x of r.problems) slotNotes.push(`${rel}: ${x}`);
+}
+// A hand-copied store link to an app that is not live there is a broken promise: warn about it
+const liveApple = new Set(Object.values(storeApps).flatMap((a) => (a.appStore ? [String(a.appStore.id)] : [])));
+const livePlay = new Set(Object.values(storeApps).flatMap((a) => (a.googlePlay ? [a.googlePlay.package.toLowerCase()] : [])));
+for (const p of walk(dist).filter((f) => f.endsWith('.html') && !relative(dist, f).includes('/'))) {
+  const html = readFileSync(p, 'utf8');
+  for (const m of html.matchAll(/apps\.apple\.com\/[a-z/-]*app\/[^"'\s]*?id(\d{6,})/g)) {
+    if (!liveApple.has(m[1]) && m[1] !== '1614396757') slotNotes.push(`${relative(dist, p)}: links App Store id${m[1]}, which is not live`);
+  }
+  for (const m of html.matchAll(/play\.google\.com\/store\/apps\/details\?id=([A-Za-z0-9_.]+)/g)) {
+    if (!livePlay.has(m[1].toLowerCase())) slotNotes.push(`${relative(dist, p)}: links Google Play ${m[1]}, which is not live`);
+  }
+}
+console.log(`store-slots: ${slotsFilled} badges filled, ${slotsKept} kept as "not live yet"`);
+for (const n of [...new Set(slotNotes)]) console.warn(`  warning: ${n}`);
+
 // 3. sitemap.xml: lastmod comes from app data for generated app pages, and from the previous sitemap for legacy pages
 const oldSitemap = existsSync(join(root, 'sitemap.xml')) ? readFileSync(join(root, 'sitemap.xml'), 'utf8') : '';
 const oldLastmod = Object.fromEntries([...oldSitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
 const appData = Object.fromEntries(readdirSync(join(siteDir, 'src/data/apps')).map((f) => {
   const a = JSON.parse(readFileSync(join(siteDir, 'src/data/apps', f), 'utf8'));
-  return [`${a.slug}.html`, a.appStore?.updated];
+  return [`${a.slug}.html`, a.appStore?.updated ?? a.googlePlay?.updated];
 }));
 const pages = walk(dist).filter((f) => f.endsWith('.html')).map((f) => relative(dist, f))
   .filter((p) => p !== '404.html' && !/^google[0-9a-f]+\.html$/.test(p) && (!p.includes('/') || /^[a-z]{2}(-[A-Za-z]{2,4})?\/[^/]+\.html$/.test(p) || /^(guides|blog)\/[^/]+\.html$/.test(p)))
   .sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
 const urls = pages.map((p) => {
   const loc = p === 'index.html' ? `${SITE}/` : `${SITE}/${p}`;
-  const lastmod = (generated.has(p) && appData[p]) || oldLastmod[loc];
+  const lastmod = (generated.has(p) && appData[p]) || oldLastmod[loc] || appData[p];
   return `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
 });
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);

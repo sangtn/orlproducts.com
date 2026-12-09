@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Puffly: Cute Weather Widgets for iPhone and iPad</title>
 <meta name="description" content="Cute weather widgets for iPhone and iPad: 12 animal friends dress for rain, snow, sun and night. 2,404 templates. No account; your designs stay on your device.">
-<!-- APP STORE LINK: put the US listing URL in content="" when Puffly is live; the script at the end turns the
-     "Coming soon" badges into App Store links. -->
-<meta name="puffly-app-store-url" content="">
 <meta name="apple-mobile-web-app-title" content="ORIENTPRO">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="color-scheme" content="light dark">
@@ -379,7 +376,8 @@ footer .copy{color:var(--foot-line);font-size:12.5px;margin:0}
       <h1>Cute weather, every day.</h1>
       <p class="lede">Puffly puts the weather on your Home Screen and Lock Screen with little animal friends who live it with you. They grab an umbrella when it rains, pull on a beanie in the snow and nap under the moon at night.</p>
       <div class="cta" id="get">
-        <a class="store" data-appstore href="#get" style="background:none;border:0;padding:0;box-shadow:none;height:auto;color:inherit"><span class="soon" style="font-size:15px;color:var(--ink-soft)"><span data-i18n="store.soon.top">Coming soon to the</span> <span data-i18n="store.soon.name">App Store</span></span><picture class="live"><source srcset="/assets/badges/app-store-white-en-us.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="162" height="54" style="height:54px;width:auto;display:block"></picture></a>
+        <store-slot data-app="puffly" data-store="appstore" data-height="54"><a class="store" data-appstore href="#get" style="background:none;border:0;padding:0;box-shadow:none;height:auto;color:inherit"><span class="soon" style="font-size:15px;color:var(--ink-soft)"><span data-i18n="store.soon.top">Coming soon to the</span> <span data-i18n="store.soon.name">App Store</span></span><picture class="live"><source srcset="/assets/badges/app-store-white-en-us.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="162" height="54" style="height:54px;width:auto;display:block"></picture></a></store-slot>
+        <store-slot data-app="puffly" data-store="googleplay" data-height="54" class="store-play"></store-slot>
         <a class="btn btn-ghost" href="#templates">See the templates</a>
       </div>
       <p class="hero-note">Free to download · No account · Weather from Apple Weather</p>
@@ -573,21 +571,6 @@ footer .copy{color:var(--foot-line);font-size:12.5px;margin:0}
     </div>
   </div>
 </footer>
-<script>
-/* Turns the App Store placeholders into real links once the URL is set in
-   <meta name="puffly-app-store-url"> at the top of this file. */
-(function () {
-  var m = document.querySelector('meta[name="puffly-app-store-url"]');
-  var url = m && m.getAttribute('content');
-  if (!url || !/^https:\/\/apps\.apple\.com\//.test(url)) return;
-  document.querySelectorAll('[data-appstore]').forEach(function (a) {
-    a.href = url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.classList.add('is-live');
-  });
-})();
-</script>
 <script src="./assets/js/orl-i18n.js?v=20260929" defer></script>
 </body>
 </html>

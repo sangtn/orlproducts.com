@@ -29,7 +29,7 @@ const title = subtitle && !repeats && withSub.length <= 60 ? withSub
   : !tr ? app.name
   : subtitle && `${name} — ${subtitle}`.length <= 65 ? `${name} — ${subtitle}`
   : `${app.name} — ${categoryName(lang, app.category)}`;
-const description = tr ? tr.metaDescription : app.metaDescription ?? summary(app.description);
+const baseDescription = tr ? tr.metaDescription : app.metaDescription ?? summary(app.description);
 const blocks = parseDescription(text);
 // Policy links inside the store text point at this app's own pages
 const links = { site, privacy: app.web.privacy ?? '/privacy.html', terms: app.web.terms ?? '/terms.html' };
@@ -47,19 +47,36 @@ if (app.platforms.watch) works.push('Apple Watch');
 if (app.platforms.vision === 'native') works.push('Apple Vision Pro');
 if (app.platforms.android) works.push('Android');
 if (app.platforms.wearOs) works.push('Wear OS');
+// Google shows 70-160 characters; a store text with a one-line opening would make a thin snippet (and fail the
+// build check), so a short one is completed with what the app is and where it runs.
+const description = baseDescription.length >= 70 || tr ? baseDescription
+  : `${baseDescription.replace(/[.!]?$/, '.')} ${name}${app.tagline ? `, ${app.tagline.toLowerCase()},` : ''} for ${works.join(', ') || 'iPhone and Android'}. Free from ORIENTPRO.`.slice(0, 160);
 
 const langNames = new Intl.DisplayNames([lang], { type: 'language' });
 const langs = (app.appStore?.languages ?? []).map((l) => { try { return langNames.of(l) ?? l; } catch { return l; } });
 const dateFmt = (d: string) => new Date(d).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
 const facts: [string, string][] = [];
 if (app.category) facts.push([s.category, categoryName(lang, app.category)]);
+// Store facts come only from stores where the app is live (the sync writes appStore / googlePlay only then)
+const gp = app.googlePlay;
 if (app.appStore) facts.push([s.price, app.appStore.price === 'Free' ? s.free : app.appStore.price]);
-if (app.appStore) facts.push([s.requires, s.iosOrLater(app.appStore.minimumOs)]);
+else if (gp) facts.push([s.price, gp.ads ? s.freeWithAds : s.free]);
+const requires = [app.appStore && s.iosOrLater(app.appStore.minimumOs), gp?.minimumOs && s.androidOrLater(gp.minimumOs)].filter(Boolean) as string[];
+if (requires.length) facts.push([s.requires, requires.join(' · ')]);
 if (works.length) facts.push([s.worksOn, works.join(', ')]);
 if (langs.length) facts.push([langs.length === 1 ? s.language : s.languages(langs.length), langs.join(', ')]);
 if (app.appStore) facts.push([s.version, `${app.appStore.version}, ${s.updated} ${dateFmt(app.appStore.updated)}`]);
 if (app.appStore?.contentRating) facts.push([s.ageRating, app.appStore.contentRating]);
 facts.push([s.developer, 'ORIENTPRO (LA Investment and Trade JSC)']);
+
+const stores: [string, string][] = [];
+if (app.appStore) stores.push(['App Store', app.appStore.url]);
+if (gp) stores.push(['Google Play', gp.url]);
+// Shown when a store is announced but the app is not live there yet
+const notes: string[] = [];
+if (!app.appStore && app.iosStatus === 'in-review') notes.push(s.inReview);
+if (!gp && app.androidStatus === 'in-progress') notes.push(s.playSoon);
+const heroShot = shots[0];
 
 const related = apps
   .filter((a) => a.slug !== app.slug && a.group === 'current')
@@ -90,6 +107,7 @@ const appLd: Record<string, unknown> = {
   applicationCategory: app.category,
   operatingSystem: os.join(', '),
   installUrl: app.appStore?.url ?? app.googlePlay?.url,
+  sameAs: stores.length ? stores.map(([, u]) => u) : undefined,
   inLanguage: lang,
   softwareVersion: app.appStore?.version,
   datePublished: app.appStore?.released,
@@ -119,7 +137,8 @@ const LANG_LABEL: Record<string, string> = { en: 'English', vi: 'Tiếng Việt'
 ---
 <Base title={title} description={description} path={path} image={heroImage} imageAlt={s.shot(name, 1)} app={app.slug} appStoreId={app.appStore?.id} jsonLd={[appLd, crumbsLd]} lang={lang} alternates={alternates}>
   <div class="op-wrap">
-    <section class="op-hero">
+    <section class={`op-hero${heroShot ? ' op-hero--app' : ''}`}>
+      <div class="op-hero__copy">
       <div class="op-hero__head">
         <img class="op-icon op-icon--lg" src={`/assets/icons/${app.slug}.png`} alt={s.icon(name)} width="112" height="112" />
         <div>
@@ -128,13 +147,20 @@ const LANG_LABEL: Record<string, string> = { en: 'English', vi: 'Tiếng Việt'
           {subtitle && <p class="op-lead" style="margin:var(--space-2) 0 0">{subtitle}</p>}
         </div>
       </div>
+      {!subtitle && !tr && <p class="op-lead" style="margin:0;max-width:60ch">{summary(app.description, 200, 80)}</p>}
       <StoreBadges app={app} lang={BADGE_LANG[lang] ?? 'en'} />
-      {app.iosStatus === 'in-review' && <p class="op-hero__note">{s.inReview}</p>}
+      {notes.map((n) => <p class="op-hero__note">{n}</p>)}
       <PlatformChips app={app} lang={lang} />
       {versions.length > 1 && (
         <ul class="op-lang" aria-label="Language">
           {versions.map(([l, p]) => <li><a href={p} hreflang={l} lang={l} aria-current={l === lang ? 'page' : undefined}>{LANG_LABEL[l] ?? l}</a></li>)}
         </ul>
+      )}
+      </div>
+      {heroShot && (
+        <div class="op-hero__media" aria-hidden="true">
+          <div class={`op-device op-device--${shotFrame}`}><img src={heroShot} alt="" width="600" height="1300" fetchpriority="high" decoding="async" /></div>
+        </div>
       )}
     </section>
 
@@ -172,6 +198,7 @@ const LANG_LABEL: Record<string, string> = { en: 'English', vi: 'Tiếng Việt'
       <h2 id="facts">{s.information}</h2>
       <dl class="op-facts">
         {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        {stores.length > 0 && <div><dt>{s.availableOn}</dt><dd>{stores.map(([label, url], i) => <>{i > 0 && ' · '}<a href={url}>{label}</a></>)}</dd></div>}
       </dl>
     </section>
 
@@ -184,6 +211,16 @@ const LANG_LABEL: Record<string, string> = { en: 'English', vi: 'Tiếng Việt'
         <p style="margin:0">{s.questions(name)} {s.writeTo} <a href={`mailto:info@orlproducts.com?subject=${encodeURIComponent(name)}`}>info@orlproducts.com</a>.</p>
       </div>
     </section>
+
+    {stores.length > 0 && (
+      <section class="op-section op-getapp" aria-labelledby="get">
+        <img class="op-icon op-icon--lg" src={`/assets/icons/${app.slug}.png`} alt="" width="112" height="112" loading="lazy" />
+        <h2 id="get">{s.get(name)}</h2>
+        {subtitle && <p class="op-lead">{subtitle}</p>}
+        <StoreBadges app={app} lang={BADGE_LANG[lang] ?? 'en'} />
+        {notes.map((n) => <p class="op-hero__note">{n}</p>)}
+      </section>
+    )}
 
     <section class="op-section" aria-labelledby="more">
       <h2 id="more">{s.more}</h2>

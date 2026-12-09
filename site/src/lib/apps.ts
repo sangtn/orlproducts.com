@@ -17,7 +17,7 @@ export interface App {
     contentRating: string; icon: string; developerWebsite: string;
   };
   iosStatus: 'live' | 'in-review' | null;
-  googlePlay: null | { package: string; url: string; model?: 'ads-rewarded'; privacy?: string; minimumOs?: string };
+  googlePlay: null | { package: string; url: string; model?: 'ads-rewarded'; privacy?: string; minimumOs?: string; ads?: boolean; inAppPurchases?: boolean; updated?: string };
   androidStatus: 'live' | 'in-progress' | null;
   platforms: { iphone?: boolean; ipad?: boolean; mac?: 'native' | 'ipad-app'; watch?: boolean; vision?: 'native' | 'ipad-app'; android: boolean; wearOs: boolean };
   surfaces: Record<string, boolean>;

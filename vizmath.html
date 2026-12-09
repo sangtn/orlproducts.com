@@ -312,9 +312,8 @@ footer .fine{color:var(--foot-line);font-size:12.5px;margin:0}
       <p class="lede" data-i18n="hero.lede">Type an equation and VizMath draws it. Every extra letter becomes a slider, or grab the graph itself: drag the vertex, a root or a 3D peak and the equation follows. Then keep going: data and statistics, geometry constructions, a problem solver that shows every step, the class TV, your desk in AR and your space on Apple Vision Pro.</p>
       <div class="cta">
         <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/id6822687291" target="_blank" rel="noopener" aria-label="Download VizMath on the App Store"><picture><source srcset="/assets/badges/app-store-white-en-us.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="162" height="54" style="height:54px;width:auto;display:block"></picture></a>
-          <!-- Google Play listing: replace the href when the store link is final -->
-          <a class="store store-play" href="https://play.google.com/store/apps/details?id=com.orientpro.vizmath" target="_blank" rel="noopener"><img src="./assets/images/vizmath/google-play-badge-en.png" data-i18n-src="badge.gp.src" width="564" height="168" alt="Get it on Google Play" data-i18n-alt="badge.gp.alt"></a>
+          <store-slot data-app="vizmath" data-store="appstore" data-height="54" class="store"></store-slot>
+          <store-slot data-app="vizmath" data-store="googleplay" data-height="54" class="store store-play"></store-slot>
         </div>
         <a class="btn btn-ghost" href="#studio" data-i18n="hero.cta.primary">Try it in your browser</a>
       </div>
@@ -618,7 +617,7 @@ x^2 + y^2 = 9</textarea>
         <p data-i18n="android.tablet.p">On a tablet the equation list, the canvas and the explanation sit side by side. On a foldable the layout follows the device: unfold it and the side panel opens next to the canvas, fold it and your work carries on where it was.</p>
         <h3 data-i18n="android.wear.h3">Wear OS</h3>
         <p data-i18n="android.wear.p">The Wear OS app runs on its own, without the phone: solve a problem, look at graphs and turning 3D surfaces, and turn the crown or bezel to move a slider.</p>
-        <a class="store store-play" href="https://play.google.com/store/apps/details?id=com.orientpro.vizmath" target="_blank" rel="noopener"><img src="./assets/images/vizmath/google-play-badge-en.png" data-i18n-src="badge.gp.src" width="564" height="168" alt="Get it on Google Play" data-i18n-alt="badge.gp.alt" loading="lazy"></a>
+        <store-slot data-app="vizmath" data-store="googleplay" data-height="54" class="store store-play"></store-slot>
       </div>
     </div>
     <div class="watch wear" style="margin-top:44px">
@@ -797,7 +796,7 @@ x^2 + y^2 = 9</textarea>
         <h3><span data-i18n="footer.apps">Get FREE Our Apps 💬</span></h3>
         <p data-i18n="footer.apps.sub">Available on the App Store and Google Play.</p>
         <a class="getapp" href="https://apps.apple.com/us/developer/orientpro-lam-an-investment-trade-jsc/id1614396757" target="_blank" rel="noopener" aria-label="Download on the App Store" style="background:none;border:0;padding:0;box-shadow:none;height:auto"><picture><source srcset="/assets/badges/app-store-white-en-us.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="120" height="40" style="height:40px;width:auto;display:block"></picture></a>
-        <a class="getapp" href="https://play.google.com/store/apps/details?id=com.orientpro.vizmath" target="_blank" rel="noopener" aria-label="Download on the App Store" style="background:none;border:0;padding:0;box-shadow:none;height:auto"><picture><source srcset="/assets/badges/app-store-white-en-us.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="120" height="40" style="height:40px;width:auto;display:block"></picture></a>
+        <a class="getapp" href="https://play.google.com/store/apps/developer?id=ORIENTPRO" target="_blank" rel="noopener" aria-label="ORIENTPRO apps on Google Play" style="background:none;border:0;padding:0;box-shadow:none;height:auto"><img src="/assets/badges/google-play-en.png" alt="Get it on Google Play" width="134" height="40" style="height:40px;width:auto;display:block"></a>
       </div>
     </div>
     <p class="fine" data-i18n="footer.fine.short">© 2026 ORIENTPRO. All Rights Reserved.</p>

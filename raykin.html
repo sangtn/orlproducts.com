@@ -6,7 +6,6 @@
 <title data-i18n="meta.title">DICOM Viewer: Raykin — Your family’s scans, kept private</title>
 <meta name="description" data-i18n-content="meta.description" content="Open the CD, USB, ZIP or hospital link you were given and see X-ray, CT, MRI and ultrasound images. No account; scans stay on your device.">
 <!-- APP STORE LINK (US listing). The badges below carry it in their href; the script at the end keeps them in step with this tag. -->
-<meta name="raykin-app-store-url" content="https://apps.apple.com/us/app/dicom-viewer-mri-ct-raykin/id6817050346">
 <meta name="apple-itunes-app" content="app-id=6817050346">
 <meta name="apple-mobile-web-app-title" content="ORIENTPRO">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -510,9 +509,8 @@ footer .copy{color:var(--foot-line);font-size:12.5px;margin:0}
       <h1 data-i18n="hero.h1">Your family’s scans, kept private.</h1>
       <p class="lede" data-i18n="hero.lede">Open the CD, USB drive, ZIP or hospital link you were given, and see your family’s X-ray, CT, MRI and ultrasound images in plain language — on iPhone, iPad, Mac and Apple Watch.</p>
       <div class="cta">
-        <a class="store is-live" data-appstore href="https://apps.apple.com/us/app/dicom-viewer-mri-ct-raykin/id6817050346" target="_blank" rel="noopener" style="background:none;border:0;padding:0;box-shadow:none;height:auto;color:inherit"><span class="soon" style="font-size:15px;color:var(--ink-soft,#57504A)"><span data-i18n="store.soon.top">Coming soon to the</span> <span data-i18n="store.soon.name">App Store</span></span><picture class="live"><source srcset="/assets/badges/app-store-white-en-us.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="162" height="54" style="height:54px;width:auto;display:block"></picture></a>
-        <!-- Google Play listing: live after review -->
-        <a class="store-play" href="https://play.google.com/store/apps/details?id=com.orientpro.dicomviewer" target="_blank" rel="noopener" aria-label="Get Raykin on Google Play"><img src="./assets/images/raykin/google-play-badge.png" width="564" height="168" alt="Get it on Google Play"></a>
+        <store-slot data-app="raykin" data-store="appstore" data-height="54"></store-slot>
+        <store-slot data-app="raykin" data-store="googleplay" data-height="54" class="store-play"></store-slot>
         <a class="btn btn-ghost" href="#import" data-i18n="hero.cta.secondary">See how it works</a>
       </div>
       <p class="hero-note" data-i18n="hero.note">Free on the App Store and Google Play · No account · For viewing only, not for diagnosis</p>
@@ -755,7 +753,7 @@ footer .copy{color:var(--foot-line);font-size:12.5px;margin:0}
       <p data-i18n="android.p">Raykin for Android brings the same private family library to phones, tablets, foldables and Chromebooks with Android 10 or later, with home-screen widgets and a Wear OS app. Your scans stay on your device, with no account and no server of ours.</p>
       <p class="android-ads" data-i18n="android.ads" data-i18n-html="keep">On Android, Raykin is free with ads from Google AdMob, and there is nothing to buy. Then &amp; Now, Pro Tools, Clean Share, more family members and Smart Search unlock for 24 hours when you choose to watch two short ads. Ads never appear over your images and never see your scans. The <a href="./raykin-privacy.html#android">privacy policy</a> explains what the ads involve.</p>
     </div>
-    <a class="store-play" href="https://play.google.com/store/apps/details?id=com.orientpro.dicomviewer" target="_blank" rel="noopener" aria-label="Get Raykin on Google Play"><img src="./assets/images/raykin/google-play-badge.png" width="564" height="168" alt="Get it on Google Play" loading="lazy"></a>
+    <store-slot data-app="raykin" data-store="googleplay" data-height="54" class="store-play"></store-slot>
   </div>
 </section>
 
@@ -901,8 +899,8 @@ footer .copy{color:var(--foot-line);font-size:12.5px;margin:0}
     <h2 data-i18n="band.h2">Your family’s scans, kept private.</h2>
     <p data-i18n="band.p">Free on iPhone, iPad, Mac and Apple Watch, and free with ads on Android. No account needed.</p>
     <div class="cta">
-      <a class="store is-live" data-appstore href="https://apps.apple.com/us/app/dicom-viewer-mri-ct-raykin/id6817050346" target="_blank" rel="noopener" style="background:none;border:0;padding:0;box-shadow:none;height:auto;color:inherit"><span class="soon" style="font-size:15px;color:var(--ink-soft,#57504A)"><span data-i18n="store.soon.top">Coming soon to the</span> <span data-i18n="store.soon.name">App Store</span></span><picture class="live"><source srcset="/assets/badges/app-store-white-en-us.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="162" height="54" style="height:54px;width:auto;display:block"></picture></a>
-      <a class="store-play" href="https://play.google.com/store/apps/details?id=com.orientpro.dicomviewer" target="_blank" rel="noopener" aria-label="Get Raykin on Google Play"><img src="./assets/images/raykin/google-play-badge.png" width="564" height="168" alt="Get it on Google Play" loading="lazy"></a>
+      <store-slot data-app="raykin" data-store="appstore" data-height="54"></store-slot>
+      <store-slot data-app="raykin" data-store="googleplay" data-height="54" class="store-play"></store-slot>
     </div>
     <p class="small" data-i18n="hero.req">Requires iOS 26, iPadOS 26, macOS 26 or watchOS 26 or later, or Android 10 or later.</p>
   </div>
@@ -954,8 +952,8 @@ footer .copy{color:var(--foot-line);font-size:12.5px;margin:0}
       <div class="apps">
         <h3><span data-i18n="footer.apps">Get FREE Our Apps 💬</span></h3>
         <p data-i18n="footer.apps.sub">Available on the App Store and Google Play.</p>
-        <a class="getapp" href="https://apps.apple.com/us/app/dicom-viewer-mri-ct-raykin/id6817050346" target="_blank" rel="noopener" aria-label="Download on the App Store" style="background:none;border:0;padding:0;box-shadow:none;height:auto"><picture><source srcset="/assets/badges/app-store-white-en-us.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="120" height="40" style="height:40px;width:auto;display:block"></picture></a>
-        <a class="getapp" href="https://play.google.com/store/apps/details?id=com.orientpro.dicomviewer" target="_blank" rel="noopener" aria-label="Get it on Google Play" style="background:none;border:0;padding:0;box-shadow:none;height:auto"><picture><source srcset="/assets/badges/app-store-white-en-us.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="120" height="40" style="height:40px;width:auto;display:block"></picture></a>
+        <a class="getapp" href="https://apps.apple.com/us/developer/orientpro-lam-an-investment-trade-jsc/id1614396757" target="_blank" rel="noopener" aria-label="Download on the App Store" style="background:none;border:0;padding:0;box-shadow:none;height:auto"><picture><source srcset="/assets/badges/app-store-white-en-us.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="120" height="40" style="height:40px;width:auto;display:block"></picture></a>
+        <a class="getapp" href="https://play.google.com/store/apps/developer?id=ORIENTPRO" target="_blank" rel="noopener" aria-label="ORIENTPRO apps on Google Play" style="background:none;border:0;padding:0;box-shadow:none;height:auto"><img src="/assets/badges/google-play-en.png" alt="Get it on Google Play" width="134" height="40" style="height:40px;width:auto;display:block"></a>
       </div>
     </div>
     <div class="legalline">
@@ -964,21 +962,6 @@ footer .copy{color:var(--foot-line);font-size:12.5px;margin:0}
     </div>
   </div>
 </footer>
-<script>
-/* Turns the App Store placeholders into real links once the URL is set in
-   <meta name="raykin-app-store-url"> at the top of this file. */
-(function () {
-  var m = document.querySelector('meta[name="raykin-app-store-url"]');
-  var url = m && m.getAttribute('content');
-  if (!url || !/^https:\/\/apps\.apple\.com\//.test(url)) return;
-  document.querySelectorAll('[data-appstore]').forEach(function (a) {
-    a.href = url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.classList.add('is-live');
-  });
-})();
-</script>
 <script src="./assets/js/orl-i18n.js?v=20260929" defer></script>
 </body>
 </html>

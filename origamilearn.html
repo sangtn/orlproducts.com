@@ -227,7 +227,8 @@ footer .fine{color:var(--foot-line);font-size:12.5px;margin:0}
       <h1 data-i18n="hero.h1">Fold it, don’t just watch it.</h1>
       <p class="lede" data-i18n="hero.lede">Origami Learn simulates the paper. Drag a fold half-way and hold it there, turn the sheet over, see which layer moves, replay the step as many times as you need. When a diagram in a book leaves you stuck, this is what unsticks you.</p>
       <div class="cta">
-        <a href="https://apps.apple.com/app/id6817002288" target="_blank" rel="noopener" aria-label="Download Origami Learn on the App Store" style="display:inline-flex"><picture><source srcset="/assets/badges/app-store-white-en-us.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="144" height="48" style="height:48px;width:auto;display:block"></picture></a>
+        <store-slot data-app="origamilearn" data-store="appstore" data-height="48"></store-slot>
+        <store-slot data-app="origamilearn" data-store="googleplay" data-height="48"></store-slot>
         <a class="btn btn-primary" href="#pricing" data-i18n="hero.cta.primary">See what’s inside</a>
         <a class="btn btn-ghost" href="#features" data-i18n="hero.cta.secondary">How it works</a>
       </div>

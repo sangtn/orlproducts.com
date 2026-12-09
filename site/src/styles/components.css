@@ -225,3 +225,18 @@
 
 /* "New" marker for apps released in the last 30 days */
 .home-new { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: var(--radius-pill); background: var(--app-accent); color: var(--app-on-accent); font: var(--weight-bold) 11px/1.5 var(--font); font-style: normal; letter-spacing: .03em; vertical-align: 2px; }
+
+/* Generated app pages: copy beside the first screenshot on wide screens, and a closing "Get the app" block */
+.op-hero__copy { display: grid; gap: var(--space-5); align-content: center; min-width: 0; }
+.op-hero__media { display: none; }
+@media (min-width: 900px) {
+  .op-hero--app { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-8); }
+  .op-hero--app .op-hero__media { display: block; }
+  .op-hero__media .op-device--iphone { width: 260px; }
+  .op-hero__media .op-device--android { width: 250px; }
+}
+.op-hero .op-badges .op-badge-apple, .op-getapp .op-badges .op-badge-apple { height: 52px; }
+.op-hero .op-badges .op-badge-google, .op-getapp .op-badges .op-badge-google { height: 52px; }
+.op-getapp { display: grid; justify-items: center; text-align: center; gap: var(--space-4); }
+.op-getapp > h2 { margin: 0; }
+.op-getapp .op-lead { margin: 0; }

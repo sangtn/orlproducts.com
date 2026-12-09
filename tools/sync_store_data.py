@@ -66,6 +66,17 @@ def play_listing(package):
     return desc, shots
 
 
+def play_facts(package):
+    """Ads, in-app purchases and last update from the public Play listing (best effort, like play_listing)."""
+    from datetime import datetime
+    page = fetch(f"https://play.google.com/store/apps/details?id={package}&hl=en&gl=US").decode("utf-8", "ignore")
+    facts = {"ads": "Contains ads" in page, "inAppPurchases": "In-app purchases" in page}
+    m = re.search(r"Updated on</div><div[^>]*>([A-Z][a-z]{2} \d{1,2}, \d{4})<", page)
+    if m:
+        facts["updated"] = datetime.strptime(m.group(1), "%b %d, %Y").date().isoformat()
+    return facts
+
+
 PLAY_DEVELOPER = "ORIENTPRO"
 
 
@@ -163,6 +174,16 @@ def main():
         json.dump({"_generated": "by tools/sync_store_data.py", "checked": date.today().isoformat(),
                    "appStore": sorted(store), "googlePlay": play}, f, indent=2)
         f.write("\n")
+    play_set = {p.lower() for p in play} if play is not None else None
+    # Live on Google Play = on the developer page; if that page could not be read at all, trust apps.manual.json
+    play_live = lambda m: bool(m.get("playPackage")) and (play_set is None or m["playPackage"].lower() in play_set)
+    play_info = {}
+    for m in manual:
+        if play_live(m):
+            try:
+                play_info[m["slug"]] = play_facts(m["playPackage"])
+            except Exception as e:
+                print(f'WARNING {m["slug"]}: could not read Play facts ({e})')
     out_dir = os.path.join(DATA, "apps")
     os.makedirs(out_dir, exist_ok=True)
     for m in manual:
@@ -219,16 +240,18 @@ def main():
                 "screenshots": {"iphone": len(a.get("screenshotUrls", [])), "ipad": len(a.get("ipadScreenshotUrls", []))},
             },
             "iosStatus": "live" if a else m.get("iosStatus"),
-            "googlePlay": None if not m.get("playPackage") else {
+            # only when Google Play lists it now: every badge and link on the site follows this
+            "googlePlay": None if not play_live(m) else {
                 "package": m["playPackage"],
                 "url": f'https://play.google.com/store/apps/details?id={m["playPackage"]}',
                 # optional, from apps.manual.json: how the Android build earns (e.g. "ads-rewarded": free with ads,
                 # extras unlocked by rewarded ads, no purchases), its own privacy page, and the lowest Android version
                 **{k: m[f] for k, f in (("model", "playModel"), ("privacy", "playPrivacy"), ("minimumOs", "playMinimumOs")) if m.get(f)},
+                **play_info.get(m["slug"], {}),
             },
-            "androidStatus": "live" if m.get("playPackage") else m.get("androidStatus"),
+            "androidStatus": "live" if play_live(m) else m.get("androidStatus"),
             # before release there is no store data: apps.manual.json may list the platforms (PitchScore)
-            "platforms": {**(platforms(a) if a else m.get("platforms", {})), **({"vision": "native"} if m.get("visionNative") else {}), "android": bool(m.get("playPackage")), "wearOs": m.get("wearOs", False)},
+            "platforms": {**(platforms(a) if a else m.get("platforms", {})), **({"vision": "native"} if m.get("visionNative") else {}), "android": play_live(m), "wearOs": play_live(m) and m.get("wearOs", False)},
             # CarPlay is never inferred from text (Volume Booster mentions it only as an audio output):
             # it comes from apps.manual.json, set for apps whose store text describes a CarPlay feature.
             "surfaces": {**{k: bool(re.search(p, desc, re.I)) for k, p in SURFACES.items()}, "carPlay": bool(m.get("carPlay"))},

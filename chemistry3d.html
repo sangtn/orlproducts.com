@@ -477,10 +477,8 @@ footer .fine{color:var(--foot-line);font-size:12.5px;margin:0}
       <h1>Build molecules. <span class="grad">See chemistry in 3D.</span> <span class="why">Understand why.</span></h1>
       <p class="lede">Put a molecule together atom by atom and watch it settle into its real 3D shape. Chemistry 3D names the shape, measures every angle, shows where the charge sits and explains why, then takes you through the periodic table, reactions, a virtual lab, calculators and guided lessons.</p>
       <div class="cta">
-        <!-- TODO app-store: replace the developer-page URL with https://apps.apple.com/app/id<APP_ID> once AppConfig.appStoreID is filled in -->
-        <span class="store-soon" style="font-size:15px;color:var(--ink-soft,#57504A)">iPhone and iPad version coming soon to the App Store</span>
-        <!-- Google Play listing: live after review -->
-        <a class="store-play" href="https://play.google.com/store/apps/details?id=com.orientpro.chemistry3d" target="_blank" rel="noopener" aria-label="Get Chemistry 3D on Google Play"><img src="./assets/chemistry3d/google-play-badge.png" width="564" height="168" alt="Get it on Google Play"></a>
+        <store-slot data-app="chemistry3d" data-store="appstore" data-height="54"><span class="store-soon" style="font-size:15px;color:var(--ink-soft,#57504A)">iPhone and iPad version coming soon to the App Store</span></store-slot>
+        <store-slot data-app="chemistry3d" data-store="googleplay" data-height="54" class="store-play"></store-slot>
         <a class="btn btn-ghost" href="#viewer">Try the 3D viewer</a>
       </div>
       <p class="hero-note">Free on the App Store and Google Play · No account · Works offline</p>
@@ -752,7 +750,7 @@ footer .fine{color:var(--foot-line);font-size:12.5px;margin:0}
       <p>Chemistry 3D on Android phones, tablets and foldables: solve chemistry problems step by step from text, speech, photos, scans, PDFs and Word files, build molecules in 3D, and explore the periodic table, reactions, virtual experiments, lessons and practice, in the same 20 languages. Text in photos and scans is read on your device.</p>
       <p class="android-ads">On Android, Chemistry 3D is free with ads and there is nothing to buy. Some extra lessons, reactions, simulation scenarios and tools open when you choose to watch two short ads: lessons, reactions and scenarios stay open for good, and tools stay on for 24 hours. The <a href="./chemistry3d-privacy.html#android">privacy policy</a> explains what the ads involve.</p>
     </div>
-    <a class="store-play" href="https://play.google.com/store/apps/details?id=com.orientpro.chemistry3d" target="_blank" rel="noopener" aria-label="Get Chemistry 3D on Google Play"><img src="./assets/chemistry3d/google-play-badge.png" width="564" height="168" alt="Get it on Google Play" loading="lazy"></a>
+    <store-slot data-app="chemistry3d" data-store="googleplay" data-height="54" class="store-play"></store-slot>
   </div>
 </section>
 
@@ -926,9 +924,8 @@ footer .fine{color:var(--foot-line);font-size:12.5px;margin:0}
     <h2>See why molecules look the way they do.</h2>
     <p>Free on iPhone, iPad, Mac, Apple Vision Pro and Apple Watch, and free with ads on Android.</p>
     <div class="cta">
-      <!-- TODO app-store: replace with https://apps.apple.com/app/id<APP_ID> -->
-      <a class="btn btn-primary" href="https://apps.apple.com/us/developer/orientpro-lam-an-investment-trade-jsc/id1614396757" target="_blank" rel="noopener">Download on the App Store</a>
-      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.orientpro.chemistry3d" target="_blank" rel="noopener">Get it on Google Play</a>
+      <store-slot data-app="chemistry3d" data-store="appstore" data-height="54"></store-slot>
+      <store-slot data-app="chemistry3d" data-store="googleplay" data-height="54" class="store-play"></store-slot>
       <a class="btn btn-ghost" href="./chemistry3d-support.html">Get help</a>
     </div>
   </div>
@@ -958,7 +955,7 @@ footer .fine{color:var(--foot-line);font-size:12.5px;margin:0}
         <h3><span>Get FREE Our Apps 💬</span></h3>
         <p>Available on the App Store and Google Play.</p>
         <a class="getapp" href="https://apps.apple.com/us/developer/orientpro-lam-an-investment-trade-jsc/id1614396757" target="_blank" rel="noopener" aria-label="Download on the App Store" style="background:none;border:0;padding:0;box-shadow:none;height:auto"><picture><source srcset="/assets/badges/app-store-white-en-us.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="120" height="40" style="height:40px;width:auto;display:block"></picture></a>
-        <a class="getapp" href="https://play.google.com/store/apps/details?id=com.orientpro.chemistry3d" target="_blank" rel="noopener" aria-label="Download on the App Store" style="background:none;border:0;padding:0;box-shadow:none;height:auto"><picture><source srcset="/assets/badges/app-store-white-en-us.svg" media="(prefers-color-scheme: dark)"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="120" height="40" style="height:40px;width:auto;display:block"></picture></a>
+        <a class="getapp" href="https://play.google.com/store/apps/developer?id=ORIENTPRO" target="_blank" rel="noopener" aria-label="ORIENTPRO apps on Google Play" style="background:none;border:0;padding:0;box-shadow:none;height:auto"><img src="/assets/badges/google-play-en.png" alt="Get it on Google Play" width="134" height="40" style="height:40px;width:auto;display:block"></a>
       </div>
     </div>
     <p class="fine">Copyright © 2026 ORIENTPRO. All rights reserved.</p>

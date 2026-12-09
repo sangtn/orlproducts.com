@@ -100,7 +100,7 @@
  "measure.h": "Mesures",
  "measure.p": "Mesurez des distances en millimètres, des angles et des surfaces, et relevez la densité en HU sur les images de scanner. Les mesures sont approximatives.",
  "meta.description": "Ouvrez le CD, la clé USB, le fichier ZIP ou le lien de l’hôpital qu’on vous a remis, et consultez les radios, scanners, IRM et échographies de votre famille avec des explications simples, sur iPhone, iPad, Mac et Apple Watch, ainsi que sur Android et Wear OS. Sans compte, et vos examens restent sur votre appareil. Pour la consultation uniquement, pas pour le diagnostic.",
- "meta.title": "DICOM Viewer: Raykin — Les examens de votre famille, en toute confidentialité",
+ "meta.title": "DICOM Viewer: Raykin — IRM, scanner et radios en privé",
  "mpr.alt": "Rendu volumique 3D d’un examen de scanner dans Raykin",
  "mpr.h": "MPR et 3D",
  "mpr.p": "Affichez une série de scanner ou d’IRM sous tous les angles : plans axial, coronal et sagittal, plans obliques, et coupes épaisses en MIP, MinIP ou moyenne.",
