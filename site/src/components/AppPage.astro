@@ -25,8 +25,13 @@ const nameWords = new Set(app.name.toLowerCase().match(/[\p{L}\d]+/gu) ?? []);
 const repeats = (subtitle?.toLowerCase().match(/[\p{L}\d]+/gu) ?? []).some((w) => w.length > 3 && nameWords.has(w));
 const withSub = `${app.name} — ${subtitle}`;
 // Translations always carry words in their own language, so every language version has its own title
+// Where it runs, for short English titles: people search "<what it does> app for iPhone / Android"
+const onIos = !!app.appStore && app.iosStatus !== 'in-review';
+const onAndroid = !!app.googlePlay && app.androidStatus === 'live';
+const where = onIos && onAndroid ? 'iPhone & Android' : onAndroid ? 'Android' : app.platforms.ipad ? 'iPhone & iPad' : 'iPhone';
+const withWhere = [`${app.name} | App for ${where}`, `${app.name} | ${where} App`].find((x) => x.length <= 60);
 const title = subtitle && !repeats && withSub.length <= 60 ? withSub
-  : !tr ? app.name
+  : !tr ? (lang === 'en' && withWhere) || app.name
   : subtitle && `${name} — ${subtitle}`.length <= 65 ? `${name} — ${subtitle}`
   : `${app.name} — ${categoryName(lang, app.category)}`;
 const baseDescription = tr ? tr.metaDescription : app.metaDescription ?? summary(app.description);
@@ -169,7 +174,7 @@ const LANG_LABEL: Record<string, string> = { en: 'English', vi: 'Tiếng Việt'
         <h2 id="shots">{s.screenshots}</h2>
         <div class="op-shots" tabindex="0" aria-label={s.screenshots}>
           {shots.map((x, i) => (
-            <div class={`op-device op-device--${shotFrame}`}><img src={x} alt={s.shot(name, i + 1)} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" /></div>
+            <div class={`op-device op-device--${shotFrame}`}><img src={x} alt={s.shot(name, i + 1)} loading={i < 2 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" /></div>
           ))}
         </div>
         {ipadShots.length > 0 && (
