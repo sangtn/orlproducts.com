@@ -720,6 +720,54 @@
       "generateSupport": true,
       "brand": "ID Passport",
       "tagline": "Photo Booth AI"
+    },
+    {
+      "slug": "puffly",
+      "appStoreId": null,
+      "playPackage": "com.orientpro.puffly",
+      "web": {
+        "landing": "/puffly.html",
+        "privacy": "/puffly-privacy.html",
+        "terms": null,
+        "support": "/puffly-support.html"
+      },
+      "priority": false,
+      "group": "current",
+      "iosStatus": null,
+      "name": "Cute Weather Widgets: Puffly",
+      "category": "Weather",
+      "generatePage": false,
+      "brand": "Puffly",
+      "tagline": "Cute Weather Widgets",
+      "autoAdded": true,
+      "accent": "#5EA5F4",
+      "accentInk": "#0F71DD",
+      "accentInkDark": "#5EA5F4",
+      "accentOn": "#1B1814"
+    },
+    {
+      "slug": "textark",
+      "appStoreId": null,
+      "playPackage": "com.orientpro.textark",
+      "web": {
+        "landing": null,
+        "privacy": "/textark-privacy.html",
+        "terms": null,
+        "support": "/textark-support.html"
+      },
+      "priority": false,
+      "group": "current",
+      "iosStatus": null,
+      "name": "Text Message Export: TextArk",
+      "category": "Productivity",
+      "generatePage": true,
+      "brand": "TextArk",
+      "tagline": "Text Message Export",
+      "autoAdded": true,
+      "accent": "#17D821",
+      "accentInk": "#0E8514",
+      "accentInkDark": "#17D821",
+      "accentOn": "#1B1814"
     }
   ],
   "brand": {

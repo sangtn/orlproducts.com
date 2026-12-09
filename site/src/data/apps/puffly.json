@@ -1,0 +1,54 @@
+{
+  "_generated": "by tools/sync_store_data.py — edit apps.manual.json instead",
+  "slug": "puffly",
+  "name": "Cute Weather Widgets: Puffly",
+  "subtitle": null,
+  "brand": "Puffly",
+  "tagline": "Cute Weather Widgets",
+  "group": "current",
+  "priority": false,
+  "accent": {
+    "base": "#5EA5F4",
+    "ink": "#0F71DD",
+    "inkDark": "#5EA5F4",
+    "on": "#1B1814"
+  },
+  "category": "Weather",
+  "appStore": null,
+  "iosStatus": null,
+  "googlePlay": {
+    "package": "com.orientpro.puffly",
+    "url": "https://play.google.com/store/apps/details?id=com.orientpro.puffly"
+  },
+  "androidStatus": "live",
+  "platforms": {
+    "android": true,
+    "wearOs": false
+  },
+  "surfaces": {
+    "widgets": true,
+    "liveActivities": false,
+    "dynamicIsland": false,
+    "controlCenter": false,
+    "standBy": false,
+    "complications": false,
+    "siri": false,
+    "shortcuts": false,
+    "spotlight": false,
+    "iCloud": false,
+    "carPlay": false
+  },
+  "web": {
+    "landing": "/puffly.html",
+    "privacy": "/puffly-privacy.html",
+    "terms": null,
+    "support": "/puffly-support.html"
+  },
+  "generatePage": false,
+  "generateSupport": false,
+  "contentLang": "en",
+  "metaDescription": null,
+  "description": "Cute weather, every day.\n\nPuffly puts the weather on your Home Screen with little animal friends who live it with you. When it rains, Mochi the bunny grabs an umbrella. When it snows, out comes a cozy beanie. At night, everyone naps under the moon. Your friend changes outfits by itself whenever the sky does.\n\n12 WEATHER FRIENDS\nMochi, Kumo, Bao, Pip, Momo, Tofu, Lulu, Nori, Puff, Kiki, Yuzu and Rin. Each one has a look for sunny, cloudy, rain, snow, storm and night. Tap a friend on your widget to say hi.\n\n2,404 TEMPLATES\nMix a friend with one of 16 color styles and 12 layouts, or pick from 100 hand-made designs in collections like Kawaii Friends, Pastel Minimal, Scrapbook Diary, Sticker Pop, Dreamy Night, Seasons and Cottagecore Garden. Templates come in small, medium and large.\n\nTYPE AND FIND\nSearch the way you think: \"bunny rain\", \"matcha\", \"polaroid\", \"penguin snow\". Filter by size, by weather, by what's free or what you saved, or tap Shuffle for a surprise.\n\nHOME SCREEN WIDGETS\nSmall, medium and large widgets. Temperature, conditions, highs and lows, and the next hours at a glance. Add a design straight from the app, or long-press your Home Screen and pick Puffly.\n\nMAKE A WIDGET THAT'S ALL YOU\nStart from a template or a blank canvas. Add your own photos, sweet notes, fonts, stickers and frames. Puffly can cut out the subject of a photo right on your device, so your pet or your best friend can stand on the widget. Save a design as an image or set it as your wallpaper.\n\nREAL WEATHER, YOUR WAY\nForecasts from MET Norway, for where you are or for any city you choose. °F or °C. Location is optional and only approximate.\n\nPUFFLY PRO\nPuffly is free, with ads. 145 templates, 4 friends, 5 color styles, 6 layouts and 2 custom widgets are always free. Go Pro for:\n• All 2,404 templates\n• All 12 weather friends\n• All 16 color styles and 12 layouts\n• Unlimited custom widgets\n• Widgets that refresh every hour instead of every two\n• No ads\nChoose Weekly ($1.99), Monthly ($3.99) or Yearly ($19.99), subscriptions that renew until you cancel in Google Play, or Lifetime ($39.99), a one-time purchase. Prices may vary by country.\nNot sure yet? Watch one short ad to try everything in Pro free for 24 hours.\n\nNo account needed. Your photos and designs stay on your device.\n\nWeather data from MET Norway (CC BY 4.0).\nPrivacy Policy: https://orlproducts.com/puffly-privacy.html\nSupport: https://orlproducts.com/puffly-support.html",
+  "screenshots": {},
+  "issues": []
+}

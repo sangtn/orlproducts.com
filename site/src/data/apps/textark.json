@@ -1,0 +1,65 @@
+{
+  "_generated": "by tools/sync_store_data.py — edit apps.manual.json instead",
+  "slug": "textark",
+  "name": "Text Message Export: TextArk",
+  "subtitle": null,
+  "brand": "TextArk",
+  "tagline": "Text Message Export",
+  "group": "current",
+  "priority": false,
+  "accent": {
+    "base": "#17D821",
+    "ink": "#0E8514",
+    "inkDark": "#17D821",
+    "on": "#1B1814"
+  },
+  "category": "Productivity",
+  "appStore": null,
+  "iosStatus": null,
+  "googlePlay": {
+    "package": "com.orientpro.textark",
+    "url": "https://play.google.com/store/apps/details?id=com.orientpro.textark"
+  },
+  "androidStatus": "live",
+  "platforms": {
+    "android": true,
+    "wearOs": false
+  },
+  "surfaces": {
+    "widgets": false,
+    "liveActivities": false,
+    "dynamicIsland": false,
+    "controlCenter": false,
+    "standBy": false,
+    "complications": false,
+    "siri": false,
+    "shortcuts": false,
+    "spotlight": false,
+    "iCloud": false,
+    "carPlay": false
+  },
+  "web": {
+    "landing": null,
+    "privacy": "/textark-privacy.html",
+    "terms": null,
+    "support": "/textark-support.html"
+  },
+  "generatePage": true,
+  "generateSupport": false,
+  "contentLang": "en",
+  "metaDescription": null,
+  "description": "TextArk turns a conversation into a clear, dated record you can keep, print or share — straight from your phone.\n\nCAPTURE ANY CHAT\n• Record your screen while you scroll, or let Auto-scroll do the swiping for you\n• Import screenshots, long screenshots and screen recordings\n• Import chat export files from WhatsApp, Telegram, LINE and others\n• Photograph another phone's screen\n• Back up and restore the text messages on this phone (SMS/MMS)\n\nREAD AND CHECK\n• Every message is read on your device — nothing is uploaded\n• Dates and times are kept exactly as the chat showed them; anything uncertain is marked, never guessed\n• Fix a name, a time or a word: every correction is kept in an edit log, and the original is never changed\n• Highlight, add notes and group messages into exhibits\n\nEXPORT\n• Transcript PDF with dates, times and row numbers\n• Evidence package: certificate, full record, edit log, original files and SHA-256 fingerprints anyone can check\n• Keepsake book for the conversations you want to remember\n• HTML, CSV, JSON and text files\n\nBACK UP\n• Encrypted backups to a folder or to your own Google Drive\n• Restore on a new phone\n\nPRIVATE BY DESIGN\n• No account, no TextArk server\n• Your messages are never sent to advertisers\n• Lock the app with your fingerprint or PIN\n\nTextArk creates a tamper-evident copy of what you captured and shows every correction. It does not certify authenticity or admissibility. Ask a lawyer about the rules in your court.",
+  "screenshots": {
+    "android": [
+      "/assets/apps/textark/android-01.webp",
+      "/assets/apps/textark/android-02.webp",
+      "/assets/apps/textark/android-03.webp",
+      "/assets/apps/textark/android-04.webp",
+      "/assets/apps/textark/android-05.webp",
+      "/assets/apps/textark/android-06.webp"
+    ]
+  },
+  "issues": [
+    "No landing page on orlproducts.com."
+  ]
+}

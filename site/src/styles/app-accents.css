@@ -61,3 +61,7 @@
 @media (prefers-color-scheme: dark) { [data-app="contactsbackup"] { --app-accent-ink: #218AFA; } }
 [data-app="idpassport"] { --app-accent: #278DFD; --app-accent-ink: #026EE5; --app-on-accent: #1B1814; }
 @media (prefers-color-scheme: dark) { [data-app="idpassport"] { --app-accent-ink: #278DFD; } }
+[data-app="puffly"] { --app-accent: #5EA5F4; --app-accent-ink: #0F71DD; --app-on-accent: #1B1814; }
+@media (prefers-color-scheme: dark) { [data-app="puffly"] { --app-accent-ink: #5EA5F4; } }
+[data-app="textark"] { --app-accent: #17D821; --app-accent-ink: #0E8514; --app-on-accent: #1B1814; }
+@media (prefers-color-scheme: dark) { [data-app="textark"] { --app-accent-ink: #17D821; } }
