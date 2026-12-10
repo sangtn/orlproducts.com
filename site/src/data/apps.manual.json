@@ -334,7 +334,7 @@
     },
     {
       "slug": "pitchscore",
-      "appStoreId": null,
+      "appStoreId": 6844184596,
       "playPackage": "com.orientpro.pitchscore",
       "web": {
         "landing": "/pitchscore.html",
@@ -345,7 +345,6 @@
       "priority": true,
       "group": "current",
       "accent": "#1E9BFF",
-      "iosStatus": null,
       "name": "PitchScore",
       "subtitle": "Baseball & Softball Pitching",
       "category": "Sports",
