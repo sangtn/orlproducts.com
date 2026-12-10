@@ -65,3 +65,5 @@
 @media (prefers-color-scheme: dark) { [data-app="puffly"] { --app-accent-ink: #5EA5F4; } }
 [data-app="textark"] { --app-accent: #17D821; --app-accent-ink: #0E8514; --app-on-accent: #1B1814; }
 @media (prefers-color-scheme: dark) { [data-app="textark"] { --app-accent-ink: #17D821; } }
+[data-app="videoeraser"] { --app-accent: #2FD8A8; --app-accent-ink: #187F62; --app-on-accent: #1B1814; }
+@media (prefers-color-scheme: dark) { [data-app="videoeraser"] { --app-accent-ink: #2FD8A8; } }

@@ -1,0 +1,54 @@
+{
+  "_generated": "by tools/sync_store_data.py — edit apps.manual.json instead",
+  "slug": "videoeraser",
+  "name": "Video Eraser & Retouch: XErase",
+  "subtitle": null,
+  "brand": "XErase",
+  "tagline": "Erase People, Text & Logos",
+  "group": "current",
+  "priority": false,
+  "accent": {
+    "base": "#2FD8A8",
+    "ink": "#187F62",
+    "inkDark": "#2FD8A8",
+    "on": "#1B1814"
+  },
+  "category": "Photo & Video",
+  "appStore": null,
+  "iosStatus": null,
+  "googlePlay": null,
+  "androidStatus": null,
+  "platforms": {
+    "iphone": true,
+    "ipad": true,
+    "mac": "native",
+    "android": false,
+    "wearOs": false
+  },
+  "surfaces": {
+    "widgets": false,
+    "liveActivities": false,
+    "dynamicIsland": false,
+    "controlCenter": false,
+    "standBy": false,
+    "complications": false,
+    "siri": false,
+    "shortcuts": false,
+    "spotlight": false,
+    "iCloud": false,
+    "carPlay": false
+  },
+  "web": {
+    "landing": "/videoeraser.html",
+    "privacy": "/videoeraser-privacy.html",
+    "terms": "/videoeraser-terms.html",
+    "support": "/videoeraser-support.html"
+  },
+  "generatePage": false,
+  "generateSupport": false,
+  "contentLang": "en",
+  "metaDescription": null,
+  "description": "",
+  "screenshots": {},
+  "issues": []
+}

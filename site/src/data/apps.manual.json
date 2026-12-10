@@ -768,6 +768,34 @@
       "accentInk": "#0E8514",
       "accentInkDark": "#17D821",
       "accentOn": "#1B1814"
+    },
+    {
+      "slug": "videoeraser",
+      "appStoreId": 6845016776,
+      "playPackage": null,
+      "web": {
+        "landing": "/videoeraser.html",
+        "privacy": "/videoeraser-privacy.html",
+        "terms": "/videoeraser-terms.html",
+        "support": "/videoeraser-support.html"
+      },
+      "priority": false,
+      "group": "current",
+      "iosStatus": null,
+      "name": "Video Eraser & Retouch: XErase",
+      "category": "Photo & Video",
+      "platforms": {
+        "iphone": true,
+        "ipad": true,
+        "mac": "native"
+      },
+      "generatePage": false,
+      "brand": "XErase",
+      "tagline": "Erase People, Text & Logos",
+      "accent": "#2FD8A8",
+      "accentInk": "#187F62",
+      "accentInkDark": "#2FD8A8",
+      "accentOn": "#1B1814"
     }
   ],
   "brand": {
