@@ -54,3 +54,64 @@ Mô tả YouTube (dòng đầu = tên app), mỗi video:
 ## Trạng thái (Claude, 10/12/2026): TẤT CẢ ĐÃ HẸN
 YouTube 11/11 Shorts (đã kiểm tra trong Studio: Scheduled), Instagram 3/3 (Reel scheduled), Facebook Orient Pro 3/3 + Page Global SDR 1/1 (Content Library: Scheduled).
 Chưa làm: Pinterest (lỗi 429), Threads (đăng xuất), khung UK/EU 2PM ET và Threads khung thêm.
+
+## Cập nhật 11/12 (Claude): 2 video dài XErase (bản cũ, xoá 1 người) lên Facebook — ĐÃ HẸN
+
+Page Orient Pro, hẹn qua Bulk upload reels. Tiếp nối 2 bản mới đã hẹn 12–13/12 (xem Tuan04). Tue 15/12 đã có Pinbord FB cùng khung 12PM ET → ngày đó 2 bài FB (tối đa 2/ngày, OK).
+
+| ET | Giờ VN | App | File | Caption FB |
+|---|---|---|---|---|
+| Mon 14/12 12PM | 00:00 15/12 | XErase | ~/Downloads/XErase_YT_Long1_TravelStory.mp4 (bản cũ) | XErase \| One stranger walked through the shot. Tap once and XErase removes that one person from every frame, with the real background behind them, not a blur. Ever had a perfect clip ruined by one passer-by? Coming soon to the App Store: https://orlproducts.com/videoeraser.html #travelvideo #videoediting #iphonetips #removeobjects #photobomb #XErase |
+| Tue 15/12 12PM | 00:00 16/12 | XErase | ~/Downloads/XErase_YT_Long2_BlurVsErase.mp4 (bản cũ) | XErase \| Two videos: one blurred, one really erased. Can you tell which is which before the reveal? Then see what a real erase has to do on a busy street and on moving water. Coming soon to the App Store: https://orlproducts.com/videoeraser.html #videoediting #videoeraser #iphonetips #removeobjects #spotthedifference #XErase |
+
+## Cập nhật 11/12 (Claude): 2 video dài XErase (bản cũ) lên Instagram @orientpro_26 — ĐÃ HẸN
+
+Ngày trống ngoài khung T2/T4/T6, 1PM ET. Caption như bản FB của bài tương ứng (mục trên), link dạng chữ.
+
+| ET | Giờ VN | App | File | Caption mở đầu |
+|---|---|---|---|---|
+| Tue 15/12 1PM | 01:00 16/12 | XErase | ~/Downloads/XErase_YT_Long1_TravelStory.mp4 (bản cũ) | XErase \| One stranger walked through the shot… |
+| Thu 17/12 1PM | 01:00 18/12 | XErase | ~/Downloads/XErase_YT_Long2_BlurVsErase.mp4 (bản cũ) | XErase \| Two videos: one blurred, one really erased… |
+
+## Cập nhật 11/12 (Claude): 2 video dài XErase (bản cũ) lên TikTok @orient_pro26 — ĐÃ HẸN
+
+| ET | Giờ VN | App | File | Caption mở đầu |
+|---|---|---|---|---|
+| Mon 14/12 1PM | 01:00 15/12 | XErase | ~/Downloads/XErase_YT_Long1_TravelStory.mp4 (bản cũ) | XErase \| One stranger walked through the shot… |
+| Tue 15/12 1PM | 01:00 16/12 | XErase | ~/Downloads/XErase_YT_Long2_BlurVsErase.mp4 (bản cũ) | XErase \| Two videos: one blurred, one really erased… |
+
+## Cập nhật 11/12 (Claude): 2 video dài XErase (bản cũ) lên Pinterest ORIENTPRO Apps — ĐÃ HẸN
+
+Board **Remove People From Videos**, 2PM ET (02:00 VN hôm sau), link https://orlproducts.com/videoeraser.html.
+
+| ET | Giờ VN | App | File | Tiêu đề Pin |
+|---|---|---|---|---|
+| Mon 14/12 2PM | 02:00 15/12 | XErase | ~/Downloads/XErase_YT_Long1_TravelStory.mp4 (bản cũ) | Remove One Person From Every Frame of a Street Video on iPhone \| XErase |
+| Tue 15/12 2PM | 02:00 16/12 | XErase | ~/Downloads/XErase_YT_Long2_BlurVsErase.mp4 (bản cũ) | Can You Spot the Real Erase? Blur vs. XErase on a Busy Street |
+
+## Cập nhật 11/12 (Claude): 2 video dài XErase (bản cũ) lên Threads @orientpro_26 — ĐÃ HẸN
+
+1PM ET (01:00 VN hôm sau), chủ đề "Video Editing", caption như FB của bài tương ứng.
+
+| ET | Giờ VN | App | File | Caption mở đầu |
+|---|---|---|---|---|
+| Mon 14/12 1PM | 01:00 15/12 | XErase | ~/Downloads/XErase_YT_Long1_TravelStory.mp4 (bản cũ) | XErase \| One stranger walked through the shot… |
+| Tue 15/12 1PM | 01:00 16/12 | XErase | ~/Downloads/XErase_YT_Long2_BlurVsErase.mp4 (bản cũ) | XErase \| Two videos: one blurred, one really erased… |
+
+## Cập nhật 11/12 (Claude): 2 video dài XErase (bản cũ) lên LinkedIn (hồ sơ Orient Pro) — ĐÃ HẸN
+
+9AM ET (21:00 VN cùng ngày), caption như FB của bài tương ứng + dòng link + 5 hashtag.
+
+| ET | Giờ VN | App | File | Caption mở đầu |
+|---|---|---|---|---|
+| Mon 14/12 9AM | 21:00 14/12 | XErase | ~/Downloads/XErase_YT_Long1_TravelStory.mp4 (bản cũ) | XErase \| One stranger walked through the shot… |
+| Tue 15/12 9AM | 21:00 15/12 | XErase | ~/Downloads/XErase_YT_Long2_BlurVsErase.mp4 (bản cũ) | XErase \| Two videos: one blurred, one really erased… |
+
+## Cập nhật 11/12 (Claude): 2 video dài XErase (bản cũ, cắt ≤2:20) lên X @OrientPro26 — ĐÃ HẸN
+
+11AM ET (23:00 VN cùng ngày). Hashtag: #videoediting #iPhone #travelvideo/#videoeditor #contentcreator #iOSapp #XErase #videoeraser #retouch.
+
+| ET | Giờ VN | App | File | Caption mở đầu |
+|---|---|---|---|---|
+| Mon 14/12 11AM | 23:00 14/12 | XErase | Kho_Video_XErase_2026-12-11/XErase_X_Long1_TravelStory_old.mp4 | XErase \| A stranger walked through the shot… |
+| Tue 15/12 11AM | 23:00 15/12 | XErase | Kho_Video_XErase_2026-12-11/XErase_X_Long2_BlurVsErase_old.mp4 | XErase \| Two videos: one blurred, one really erased… |
