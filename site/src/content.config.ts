@@ -14,6 +14,8 @@ const posts = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     hashtags: z.array(z.string()).default([]),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),   // short Q&A shown at the end and as FAQPage data
+    trend: z.string().optional(),                     // the seasonal or news hook this post answers (shown as a label)
     hero: z.string(),
     heroAlt: z.string(),
     heroPoster: z.string().optional(),   // still frame shown before a video hero plays

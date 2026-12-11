@@ -44,6 +44,16 @@ const jsonLd = [
     itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${site}${p}` })),
   },
 ];
+if (d.faq.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  } as any);
+}
+// The app icon goes straight to a store, so a reader can install from the logo.
+const storeUrl = app?.appStore?.url ?? app?.googlePlay?.url;
+const storeName = app?.appStore ? 'the App Store' : 'Google Play';
 const isVideo = /\.(mp4|webm)$/.test(d.hero);
 ---
 <Base title={d.seoTitle ?? `${d.title} | ORIENTPRO`} description={d.description} path={path} image={ogImage} imageAlt={d.heroAlt} app={d.app} appStoreId={app?.appStore?.id} jsonLd={jsonLd}>
@@ -53,7 +63,7 @@ const isVideo = /\.(mp4|webm)$/.test(d.hero);
         <a href="/">ORIENTPRO</a><span aria-hidden="true">/</span><a href={`/${section.path}.html`}>{section.name}</a>{app && <><span aria-hidden="true">/</span><a href={appPath}>{name}</a></>}
       </nav>
       <header class="op-post__head">
-        <a class={`op-post__kind op-post__kind--${d.kind}`} href={`/${section.path}.html`}>{section.name}</a>
+        <a class={`op-post__kind op-post__kind--${d.kind}`} href={`/${section.path}.html`}>{section.name}</a>{d.trend && <span class="op-post__trend">{d.trend}</span>}
         <h1>{d.title}</h1>
         <p class="op-post__byline">
           {app && <img src={`/assets/icons/${app.slug}.png`} alt="" width="32" height="32" />}
@@ -69,13 +79,23 @@ const isVideo = /\.(mp4|webm)$/.test(d.hero);
         {d.heroCaption && <figcaption>{d.heroCaption}</figcaption>}
       </figure>
       <div class="op-post__layout">
-        <div class="op-post__body"><Content /></div>
+        <div class="op-post__body">
+          <Content />
+          {d.faq.length > 0 && (
+            <section class="op-post__faq" aria-labelledby="faq-h">
+              <h2 id="faq-h">Questions people ask</h2>
+              {d.faq.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+            </section>
+          )}
+        </div>
         {app && (
           <aside class="op-post__app" aria-label={`${name} on the App Store`}>
-            <a class="op-post__appid" href={appPath}>
-              <img src={`/assets/icons/${app.slug}.png`} alt={`${name} app icon`} width="72" height="72" />
-              <span><strong>{name}</strong><small>{app.tagline ?? app.subtitle}</small></span>
-            </a>
+            <div class="op-post__appid">
+              {storeUrl
+                ? <a href={storeUrl} aria-label={`Download ${name} on ${storeName}`}><img src={`/assets/icons/${app.slug}.png`} alt={`${name} app icon`} width="72" height="72" /></a>
+                : <img src={`/assets/icons/${app.slug}.png`} alt={`${name} app icon`} width="72" height="72" />}
+              <a href={appPath}><strong>{name}</strong><small>{app.tagline ?? app.subtitle}</small></a>
+            </div>
             <p class="op-post__appmeta">{app.appStore ? <>{app.appStore.price === 'Free' ? 'Free' : app.appStore.price}{app.appStore.minimumOs && ` · iOS ${app.appStore.minimumOs} or later`}{app.googlePlay && ' · also on Android'}</> : app.googlePlay ? 'Android app on Google Play' : 'Coming soon'}</p>
             <StoreBadges app={app} />
           </aside>
@@ -85,7 +105,9 @@ const isVideo = /\.(mp4|webm)$/.test(d.hero);
         {d.hashtags.length > 0 && <ul class="op-post__tags" aria-label="Hashtags">{d.hashtags.map((h) => <li>{h.startsWith('#') ? h : `#${h}`}</li>)}</ul>}
         {app && (
           <div class="op-post__cta">
-            <img src={`/assets/icons/${app.slug}.png`} alt="" width="64" height="64" loading="lazy" />
+            {storeUrl
+              ? <a href={storeUrl} aria-label={`Download ${name} on ${storeName}`}><img src={`/assets/icons/${app.slug}.png`} alt={`${name} app icon`} width="64" height="64" loading="lazy" /></a>
+              : <img src={`/assets/icons/${app.slug}.png`} alt="" width="64" height="64" loading="lazy" />}
             <div>
               <h2>If you want an app for this</h2>
               <p>{d.appPitch} <strong>Disclosure: I build {name} at ORIENTPRO.</strong></p>
@@ -122,6 +144,8 @@ const isVideo = /\.(mp4|webm)$/.test(d.hero);
   .op-post__layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--space-7); align-items: start; }
   .op-post__app { position: sticky; top: var(--space-6); display: grid; gap: var(--space-3); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--paper-2); }
   .op-post__appid { display: flex; gap: var(--space-3); align-items: center; color: var(--ink) !important; text-decoration: none; }
+  .op-post__appid a { display: block; color: var(--ink) !important; text-decoration: none; }
+  .op-post__trend { display: inline-block; margin-left: var(--space-2); padding: 6px 14px; border-radius: var(--radius-pill); border: 1px solid var(--rule-strong); color: var(--ink-soft); font: var(--weight-bold) var(--text-xs)/1.2 var(--font); }
   .op-post__appid img { flex: none; border-radius: var(--radius-icon); box-shadow: var(--shadow-1); }
   .op-post__appid strong { display: block; font-size: var(--text-lg); line-height: 1.2; }
   .op-post__appid small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: var(--text-xs); line-height: 1.35; }
@@ -157,5 +181,9 @@ const isVideo = /\.(mp4|webm)$/.test(d.hero);
   .op-post__body figure.op-shot img, .op-post__body figure.op-shot video { width: min(100%, 320px); box-shadow: var(--shadow-2); }
   .op-post__body figure.op-wide img { width: 100%; }
   .op-post__body figcaption { margin-top: var(--space-2); color: var(--ink-faint); font-size: var(--text-sm); max-width: var(--measure); }
+  .op-post__faq { margin-top: var(--space-7); max-width: var(--measure); }
+  .op-post__faq details { border-bottom: 1px solid var(--rule); padding: var(--space-3) 0; }
+  .op-post__faq summary { cursor: pointer; font-weight: var(--weight-bold); }
+  .op-post__faq details p { margin: var(--space-2) 0 0; color: var(--ink-soft); }
   .op-post__body blockquote { margin: var(--space-5) 0; padding-left: var(--space-4); border-left: 3px solid var(--rule-strong); color: var(--ink-soft); }
 </style>
