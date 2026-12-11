@@ -48,7 +48,7 @@ const slotNotes = [];
 let slotsFilled = 0, slotsKept = 0;
 for (const p of walk(dist).filter((f) => f.endsWith('.html'))) {
   const html = readFileSync(p, 'utf8');
-  if (!html.includes('<store-slot')) continue;
+  if (!/<store-(slot|soon|live)\b|"storeSlot"/.test(html)) continue;
   const rel = relative(dist, p);
   const lang = rel.match(/^([a-z]{2})\//)?.[1] ?? html.match(/<html[^>]*\slang="([a-z]{2})/i)?.[1] ?? 'en';
   const r = fillStoreSlots(html, storeApps, lang);

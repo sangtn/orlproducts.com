@@ -7,6 +7,16 @@
 // data-store appstore | googleplay
 // optional   class="…" (moved onto the link), data-height="48" (badge height in px)
 //
+// Text that depends on whether the app is live yet:
+//   <store-soon data-app="videoeraser" data-store="appstore">Coming soon to the App Store</store-soon>
+//   <store-live data-app="videoeraser" data-store="appstore">On the <a href="{url}">App Store</a></store-live>
+// store-soon keeps its content only while the app is not live there, store-live only once it is; {url} in a
+// store-live becomes the store listing's URL. The tags themselves are always removed.
+//
+// JSON-LD: an object with "storeSlot": {"app": "videoeraser", "store": "appstore"} gets installUrl,
+// downloadUrl and sameAs set to the listing once the app is live; "storeSlot" itself is always removed, so the
+// structured data never names a store link before it works.
+//
 // When the app is live on that store (the last store sync found it), the slot becomes the official badge
 // linking straight to the app's listing. Otherwise the slot's own content stays (a "coming soon" note, or
 // nothing). Live means: appStore / googlePlay is set in site/src/data/apps/<slug>.json, which the sync
@@ -56,5 +66,41 @@ export function fillStoreSlots(html, apps, lang = 'en') {
     filled++;
     return badge(app, store, lang, attr(attrs, 'class'), Number(attr(attrs, 'data-height')) || 48);
   });
-  return { html: out, filled, kept, problems };
+  const isLive = (attrs, tag) => {
+    const slug = attr(attrs, 'data-app'), store = attr(attrs, 'data-store');
+    const app = apps[slug];
+    if (!app || (store !== 'appstore' && store !== 'googleplay')) { problems.push(`${tag} with unknown app "${slug}" or store "${store}"`); return null; }
+    return store === 'appstore' ? app.appStore : app.googlePlay;
+  };
+  const out2 = out
+    .replace(/<store-soon\b([^>]*)>([\s\S]*?)<\/store-soon>/g, (_, attrs, inner) => (isLive(attrs, 'store-soon') ? '' : inner))
+    .replace(/<store-live\b([^>]*)>([\s\S]*?)<\/store-live>/g, (_, attrs, inner) => {
+      const live = isLive(attrs, 'store-live');
+      return live ? inner.replaceAll('{url}', esc(live.url)) : '';
+    })
+    .replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/gi, (whole, open, json, close) => {
+      if (!json.includes('"storeSlot"')) return whole;
+      let data;
+      try { data = JSON.parse(json); } catch { problems.push('invalid JSON-LD with storeSlot'); return whole; }
+      const visit = (o) => {
+        if (Array.isArray(o)) return o.forEach(visit);
+        if (!o || typeof o !== 'object') return;
+        if (o.storeSlot) {
+          const { app: slug, store } = o.storeSlot;
+          const app = apps[slug];
+          const live = app && (store === 'appstore' ? app.appStore : store === 'googleplay' ? app.googlePlay : null);
+          if (!app) problems.push(`JSON-LD storeSlot for unknown app "${slug}"`);
+          delete o.storeSlot;
+          if (live) {
+            o.installUrl = live.url;
+            o.downloadUrl = live.url;
+            o.sameAs = [...new Set([...(Array.isArray(o.sameAs) ? o.sameAs : o.sameAs ? [o.sameAs] : []), live.url])];
+          }
+        }
+        Object.values(o).forEach(visit);
+      };
+      visit(data);
+      return `${open}\n${JSON.stringify(data, null, 1)}\n${close}`;
+    });
+  return { html: out2, filled, kept, problems };
 }
