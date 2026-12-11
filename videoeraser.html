@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Video Eraser &amp; Retouch: XErase – Remove Objects from Video</title>
-<meta name="description" content="Tap a person, a sign or a logo and XErase removes it from every frame of your video, on iPhone, iPad or Mac. No account, nothing uploaded.">
+<meta name="description" content="Erase people, objects, text and logos from any video with one tap. XErase tracks them through every frame and rebuilds the background, on iPhone, iPad and Mac.">
 <meta name="apple-mobile-web-app-title" content="ORIENTPRO">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17140F" media="(prefers-color-scheme: dark)">
@@ -15,153 +15,92 @@
 <link rel="apple-touch-icon" href="./assets/images/videoeraser/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ORIENTPRO">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Video Eraser &amp; Retouch: XErase – Remove Objects from Video">
-<meta property="og:description" content="Tap a person, a sign or a logo and XErase removes it from every frame of your video, on iPhone, iPad or Mac. No account, nothing uploaded.">
+<meta property="og:description" content="Tap a person, a sign or a logo and XErase removes it from every frame of your video, with the real background rebuilt. On iPhone, iPad and Mac, nothing uploaded.">
 <meta property="og:url" content="https://orlproducts.com/videoeraser.html">
 <meta property="og:image" content="https://orlproducts.com/assets/images/videoeraser/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Video Eraser &amp; Retouch: XErase. Tap a person, a sign or a logo and it is removed from every frame">
+<meta property="og:image:alt" content="XErase on iPhone and iPad: a before and after split of a London street, the person erased. Erase anyone from any video.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Video Eraser &amp; Retouch: XErase – Remove Objects from Video">
+<meta name="twitter:description" content="Tap a person, a sign or a logo and XErase removes it from every frame of your video. On iPhone, iPad and Mac, nothing uploaded.">
 <meta name="twitter:image" content="https://orlproducts.com/assets/images/videoeraser/og.jpg">
+<meta name="twitter:image:alt" content="XErase on iPhone and iPad: a before and after split of a London street, the person erased.">
 <link rel="preload" href="./assets/fonts/GT-Walsheim-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/GT-Walsheim-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/images/videoeraser/poster-iphone.webp" as="image" type="image/webp" fetchpriority="high">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "SoftwareApplication",
+   "@type": "MobileApplication",
    "@id": "https://orlproducts.com/videoeraser.html#app",
    "name": "Video Eraser & Retouch: XErase",
-   "alternateName": [
-    "XErase",
-    "VideoEraser"
-   ],
-   "description": "Tap a person, a sign or a logo in your video and XErase removes it from every frame, on your iPhone, iPad or Mac. No account, no uploads.",
+   "alternateName": ["XErase", "VideoEraser"],
+   "description": "Tap a person, a sign or a logo in your video and XErase removes it from every frame, rebuilding the real background from the rest of the clip. Runs on your iPhone, iPad or Mac: no account, no uploads.",
    "url": "https://orlproducts.com/videoeraser.html",
    "image": "https://orlproducts.com/assets/images/videoeraser/og.jpg",
    "thumbnailUrl": "https://orlproducts.com/assets/images/videoeraser/icon.png",
+   "screenshot": [
+    "https://orlproducts.com/assets/images/videoeraser/iphone-01-hero.webp",
+    "https://orlproducts.com/assets/images/videoeraser/iphone-02-tap.webp",
+    "https://orlproducts.com/assets/images/videoeraser/iphone-03-tracks.webp",
+    "https://orlproducts.com/assets/images/videoeraser/iphone-04-gone.webp",
+    "https://orlproducts.com/assets/images/videoeraser/iphone-05-water.webp",
+    "https://orlproducts.com/assets/images/videoeraser/iphone-06-private.webp"
+   ],
    "applicationCategory": "MultimediaApplication",
+   "applicationSubCategory": "Photo & Video",
    "operatingSystem": "iOS 26, iPadOS 26, macOS 26",
-   "inLanguage": [
-    "en",
-    "vi"
-   ],
+   "inLanguage": ["en", "vi"],
    "isAccessibleForFree": true,
+   "storeSlot": {"app": "videoeraser", "store": "appstore"},
    "offers": [
-    {
-     "@type": "Offer",
-     "name": "XErase",
-     "price": "0",
-     "priceCurrency": "USD",
-     "category": "free"
-    },
-    {
-     "@type": "Offer",
-     "name": "XErase Pro, Weekly",
-     "price": "2.99",
-     "priceCurrency": "USD",
-     "category": "subscription"
-    },
-    {
-     "@type": "Offer",
-     "name": "XErase Pro, Monthly",
-     "price": "5.99",
-     "priceCurrency": "USD",
-     "category": "subscription"
-    },
-    {
-     "@type": "Offer",
-     "name": "XErase Pro, Yearly",
-     "price": "24.99",
-     "priceCurrency": "USD",
-     "category": "subscription"
-    },
-    {
-     "@type": "Offer",
-     "name": "XErase Pro, Lifetime",
-     "price": "49.99",
-     "priceCurrency": "USD",
-     "category": "purchase"
-    }
+    {"@type": "Offer", "name": "XErase", "price": "0", "priceCurrency": "USD", "category": "free"},
+    {"@type": "Offer", "name": "XErase Pro, Weekly", "price": "2.99", "priceCurrency": "USD", "category": "subscription"},
+    {"@type": "Offer", "name": "XErase Pro, Monthly", "price": "5.99", "priceCurrency": "USD", "category": "subscription"},
+    {"@type": "Offer", "name": "XErase Pro, Yearly", "price": "24.99", "priceCurrency": "USD", "category": "subscription"},
+    {"@type": "Offer", "name": "XErase Pro, Lifetime", "price": "49.99", "priceCurrency": "USD", "category": "purchase"}
    ],
-   "author": {
-    "@id": "https://orlproducts.com/#org"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "@id": "https://orlproducts.com/#org",
-    "name": "ORIENTPRO",
-    "url": "https://orlproducts.com/"
-   }
+   "author": {"@id": "https://orlproducts.com/#org"},
+   "publisher": {"@type": "Organization", "@id": "https://orlproducts.com/#org", "name": "ORIENTPRO", "url": "https://orlproducts.com/"}
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://orlproducts.com/videoeraser.html#preview",
+   "name": "XErase on iPhone: erase a person from a video with one tap",
+   "description": "App preview of Video Eraser & Retouch: XErase on iPhone. Pick a video, tap the person, and XErase follows them through every frame and rebuilds the background behind them.",
+   "thumbnailUrl": "https://orlproducts.com/assets/images/videoeraser/poster-iphone.webp",
+   "contentUrl": "https://orlproducts.com/assets/videos/videoeraser/iphone-preview.mp4",
+   "uploadDate": "2026-12-11T00:00:00+07:00",
+   "duration": "PT28S",
+   "width": 590,
+   "height": 1280,
+   "isFamilyFriendly": true,
+   "about": {"@id": "https://orlproducts.com/videoeraser.html#app"},
+   "publisher": {"@id": "https://orlproducts.com/#org"}
   },
   {
    "@type": "BreadcrumbList",
    "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "ORIENTPRO",
-     "item": "https://orlproducts.com/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "All apps",
-     "item": "https://orlproducts.com/apps.html"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "Video Eraser & Retouch: XErase",
-     "item": "https://orlproducts.com/videoeraser.html"
-    }
+    {"@type": "ListItem", "position": 1, "name": "ORIENTPRO", "item": "https://orlproducts.com/"},
+    {"@type": "ListItem", "position": 2, "name": "All apps", "item": "https://orlproducts.com/apps.html"},
+    {"@type": "ListItem", "position": 3, "name": "Video Eraser & Retouch: XErase", "item": "https://orlproducts.com/videoeraser.html"}
    ]
   },
   {
    "@type": "FAQPage",
    "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "Are my videos uploaded?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. Selecting, tracking and removing all run on your iPhone, iPad or Mac, and XErase has no servers to send anything to. The finished video is saved to your Photos library or shared only when you choose to."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What can it remove?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "People, cars, animals, signs, text and logos: anything you can tap. Results depend on the clip. An object that covers a large part of the frame for the whole clip, with a background that never shows, is the hardest case, so preview first: previews are free."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Which devices does it work on?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "iPhone and iPad with iOS 26 or iPadOS 26, and Mac with macOS 26. Removal runs on the device itself, so it needs at least 8 GB of memory; on iPhone that means iPhone 15 Pro or later."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Is it free?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Your first 3 saves are free, for clips up to 15 seconds with one object, up to 1080p. On iPhone and iPad you can then watch 2 short ads to save again, up to 3 times a day. Pro removes the limits and the ads."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "When is XErase on the App Store?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Soon. XErase is getting ready for the App Store; this page will link to it as soon as it is live."
-     }
-    }
+    {"@type": "Question", "name": "Are my videos uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Selecting, tracking and removing all run on your iPhone, iPad or Mac, and XErase has no servers to send anything to. The finished video is saved to your Photos library or shared only when you choose to."}},
+    {"@type": "Question", "name": "What can it remove?", "acceptedAnswer": {"@type": "Answer", "text": "People, cars, animals, signs, text and logos: anything you can tap. Results depend on the clip. An object that covers a large part of the frame for the whole clip, with a background that never shows, is the hardest case, so preview first: previews are free."}},
+    {"@type": "Question", "name": "Is the removed area blurred?", "acceptedAnswer": {"@type": "Answer", "text": "No. XErase fills the gap with the real background from other frames of your clip, where the object moved out of the way, and only paints in what no frame ever shows. Moving water, crowds and busy streets work too."}},
+    {"@type": "Question", "name": "Which devices does it work on?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone and iPad with iOS 26 or iPadOS 26, and Mac with macOS 26. Removal runs on the device itself, so it needs at least 8 GB of memory; on iPhone that means iPhone 15 Pro or later. One purchase of Pro covers iPhone, iPad and Mac."}},
+    {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Editing and saving need no internet connection, because everything runs on your device. Only the optional ads on the free plan for iPhone and iPad, and purchases, use the network."}},
+    {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Previews are always free, and your first 3 saves are free, for clips up to 15 seconds with one object, up to 1080p. On iPhone and iPad you can then watch 2 short ads to save again, up to 3 times a day. Pro removes the limits and the ads."}}
    ]
   }
  ]
@@ -258,18 +197,6 @@ h1{font-size:clamp(2.2rem,5.2vw,3.6rem);line-height:1.06;letter-spacing:-.025em;
 .hero-note{font-size:14px;color:var(--ink-faint);margin:16px 0 0}
 .req{font-size:13.5px;color:var(--ink-faint);margin:6px 0 0}
 
-/* Hero visual: the app icon and its three steps, until App Store screenshots exist */
-.panel{position:relative;max-width:420px;margin:0 auto;padding:30px;border-radius:30px;
-  background:linear-gradient(160deg,#211C16,#120F0B);color:#F5EFE6;box-shadow:var(--shadow);
-  border:1px solid rgba(255,255,255,.07)}
-.panel .big{width:132px;height:132px;border-radius:22.5%;box-shadow:0 18px 40px rgba(0,0,0,.45);margin:0 0 24px}
-.panel ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:p}
-.panel li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;
-  padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
-.panel li:before{content:counter(p);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
-  font-weight:700;font-size:14px;background:#2FD8A8;color:#0F2A21}
-.panel b{display:block;font-size:16px}
-.panel span{display:block;font-size:14px;color:#C9C0B4;line-height:1.45}
 
 .promises{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--bg-2)}
 .promises .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-top:34px;padding-bottom:34px}
@@ -399,6 +326,41 @@ footer .copy{color:var(--foot-line);font-size:12.5px;margin:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* store badges: never clip or shadow the official artwork */
 img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;filter:none!important;mask:none!important;-webkit-mask:none!important;clip-path:none!important;object-fit:contain!important;aspect-ratio:auto!important}
+/* XErase landing: real app media */
+.top nav .cta-s{display:none}
+.hero .wrap{grid-template-columns:1.15fr .85fr}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem)}
+.slogan{font-size:1.25rem;font-weight:700;margin:0 0 10px;color:var(--ink)}
+.slogan em{font-style:normal;color:var(--link)}
+.device{position:relative;margin:0 auto;width:min(300px,78vw);padding:9px;border-radius:46px;
+  background:linear-gradient(160deg,#2B261F,#0D0B08);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08)}
+.device video,.device img{display:block;width:100%;height:auto;aspect-ratio:590/1280;border-radius:38px;background:#0F1A16;object-fit:cover}
+.device.tablet{width:min(420px,86vw);border-radius:34px;padding:12px}
+.device.tablet video,.device.tablet img{aspect-ratio:720/960;border-radius:22px}
+.vtoggle{position:absolute;right:18px;bottom:18px;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;
+  display:grid;place-items:center;background:rgba(15,26,22,.72);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vtoggle svg{width:16px;height:16px;fill:currentColor}
+.vtoggle[hidden]{display:none}
+.vtoggle .i-play{display:none}
+.vtoggle.paused .i-play{display:block}
+.vtoggle.paused .i-pause{display:none}
+
+.showcase{position:relative;margin:0 0 34px;border-radius:24px;overflow:hidden;background:#0D1713;box-shadow:var(--shadow-s)}
+.showcase video,.showcase img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+
+.shots{list-style:none;margin:0;padding:6px 24px 22px;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;max-width:calc(var(--max) + 48px);margin:0 auto}
+.shots li{flex:0 0 auto;width:min(236px,62vw);scroll-snap-align:start}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;aspect-ratio:600/1304;border-radius:22px;box-shadow:var(--shadow-s);background:#0F1A16}
+.shots figcaption{font-size:14px;color:var(--ink-soft);margin:12px 4px 0;line-height:1.45}
+.shots figcaption b{display:block;color:var(--ink);font-size:15px}
+
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:36px}}
+.split .checks{margin-top:18px}
+.soonnote a{font-weight:700}
 </style>
 </head>
 <body>
@@ -407,7 +369,8 @@ img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;f
   <div class="wrap">
     <a class="logo" href="/"><img src="./assets/images/ORL_Logo.svg" width="26" height="26" alt="ORIENTPRO"></a>
     <nav aria-label="Sections">
-      <a class="hide-s" href="./videoeraser.html" aria-current="page">XErase</a>
+      <a class="hide-s" href="#how">How it works</a>
+      <a class="hide-s" href="#pricing">Pricing</a>
       <a class="hide-s" href="./videoeraser-support.html">Support</a>
       <a class="hide-s" href="./videoeraser-privacy.html">Privacy Policy</a>
       <a class="hide-s" href="./videoeraser-terms.html">Terms of Use</a>
@@ -420,26 +383,27 @@ img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;f
   <div class="wrap">
     <div>
       <div class="appid">
-        <img src="./assets/images/videoeraser/icon.png" width="512" height="512" alt="">
-        <div><b>Video Eraser &amp; Retouch: XErase</b><span><span style="display:inline">by ORIENTPRO</span></span></div>
+        <picture><source srcset="./assets/images/videoeraser/icon-192.webp" type="image/webp"><img src="./assets/images/videoeraser/icon.png" width="60" height="60" alt=""></picture>
+        <div><b>Video Eraser &amp; Retouch: XErase</b><span>by ORIENTPRO · Photo &amp; Video</span></div>
       </div>
-      <p class="eyebrow">iPhone · iPad · Mac · Coming soon to the App Store</p>
-      <h1>Tap it. It’s gone.</h1>
-      <p class="lede">Tap a person, a sign or a logo in your video and Video Eraser &amp; Retouch: XErase removes it from every frame. It rebuilds what was behind it from the rest of your clip instead of blurring it, and it all happens on your iPhone, iPad or Mac.</p>
+      <p class="eyebrow">iPhone · iPad · Mac<store-soon data-app="videoeraser" data-store="appstore"> · Coming soon to the App Store</store-soon><store-live data-app="videoeraser" data-store="appstore"> · On the App Store</store-live></p>
+      <h1>Erase people and objects from any video</h1>
+      <p class="slogan">Tap it. <em>It’s gone.</em></p>
+      <p class="lede">Tap a person, a sign or a logo and XErase removes it from every frame. AI follows it through the whole clip, then rebuilds the real background from the rest of your video instead of blurring it. It all happens on your iPhone, iPad or Mac.</p>
       <div class="cta" id="get">
-        <store-slot data-app="videoeraser" data-store="appstore" data-height="54"><span class="soonnote"><span>Coming soon to the App Store</span></span></store-slot>
+        <store-slot data-app="videoeraser" data-store="appstore" data-height="54"><span class="soonnote">Coming soon to the App Store</span></store-slot>
         <a class="btn btn-ghost" href="#how">See how it works</a>
       </div>
       <p class="hero-note">Free to try · No account · Works offline</p>
       <p class="req">Requires iOS 26, iPadOS 26 or macOS 26 and 8 GB of memory (on iPhone: iPhone 15 Pro or later).</p>
     </div>
-    <div class="panel">
-      <img class="big" src="./assets/images/videoeraser/icon.png" width="512" height="512" alt="Video Eraser &amp; Retouch: XErase app icon" fetchpriority="high" decoding="async">
-      <ol>
-        <li><div><b>Select</b><span>Tap what should go. The whole object is selected.</span></div></li>
-        <li><div><b>Check</b><span>It is followed through the clip. Preview for free.</span></div></li>
-        <li><div><b>Save</b><span>Full quality, up to 4K with HDR and sound.</span></div></li>
-      </ol>
+    <div class="device">
+      <video class="autoloop" width="590" height="1280" muted playsinline loop controls preload="none"
+        poster="./assets/images/videoeraser/poster-iphone.webp"
+        aria-label="App preview: XErase on iPhone erases a woman walking across a London street. Pick a video, tap once, and she is gone from every frame.">
+        <source src="./assets/videos/videoeraser/iphone-preview.mp4" type="video/mp4">
+      </video>
+      <button class="vtoggle" type="button" hidden aria-label="Pause video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8A.8.8 0 0 0 4 2.2z"/></svg></button>
     </div>
   </div>
 </div>
@@ -457,7 +421,7 @@ img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;f
     </div>
     <div class="promise">
       <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7.5 9v6M7.5 12h3M10.5 9v6M14 9v6h1.5a3 3 0 0 0 0-6z"/></svg></div>
-      <div><h3>Full quality</h3><p>Saved at the clip’s own resolution and frame rate, up to 4K with HDR.</p></div>
+      <div><h3>Full quality</h3><p>Saved at the clip’s own resolution and frame rate, up to 4K with HDR and sound.</p></div>
     </div>
     <div class="promise">
       <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
@@ -469,30 +433,78 @@ img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;f
 <section id="how">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Three steps: Select, Check, Save</h2>
+      <h2>How to remove someone from a video: Select, Check, Save</h2>
       <p>Every screen has one main button, so you always know what comes next.</p>
     </div>
     <ol class="steps">
       <li><h3>Choose a video</h3><p>Pick a clip from Photos or Files. If it is longer than your plan allows, XErase asks which part to work on, with the allowed length already selected.</p></li>
       <li><h3>Tap what should go</h3><p>One tap selects the whole object: a person, a car, an animal, a sign. XErase follows it through the clip, even when it walks behind something and comes back.</p></li>
-      <li><h3>Check and save</h3><p>The mask is drawn over your video so you can check every frame. Preview the result, then save it to Photos or share it.</p></li>
+      <li><h3>Check and save</h3><p>The mask is drawn over your video so you can check every frame. Preview the result for free, then save it to Photos or share it.</p></li>
     </ol>
   </div>
 </section>
 
-<section id="features" class="alt">
+<section id="screens" class="alt" aria-labelledby="screens-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="screens-h">See XErase on iPhone</h2>
+      <p>Screens from the app: one tap on a person in a busy London street, and a swan on moving water.</p>
+    </div>
+  </div>
+  <ul class="shots">
+    <li><figure><picture><source srcset="./assets/images/videoeraser/iphone-01-hero.avif" type="image/avif"><img src="./assets/images/videoeraser/iphone-01-hero.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Before and after: a woman in a red coat on a London street, then the same street with her erased."></picture><figcaption><b>Erase anyone from any video</b>One tap. Gone from every frame.</figcaption></figure></li>
+    <li><figure><picture><source srcset="./assets/images/videoeraser/iphone-02-tap.avif" type="image/avif"><img src="./assets/images/videoeraser/iphone-02-tap.webp" width="600" height="1304" loading="lazy" decoding="async" alt="A single tap on a walking woman selects her whole body, head to toe."></picture><figcaption><b>Just tap. AI selects it all.</b>People, cars, signs, anything.</figcaption></figure></li>
+    <li><figure><picture><source srcset="./assets/images/videoeraser/iphone-03-tracks.avif" type="image/avif"><img src="./assets/images/videoeraser/iphone-03-tracks.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Four moments of the clip, at 0, 1.5, 3 and 4.7 seconds, with the selected woman highlighted in each one as she walks."></picture><figcaption><b>Follows it through every frame</b>Walk, run or turn: the mask keeps up.</figcaption></figure></li>
+    <li><figure><picture><source srcset="./assets/images/videoeraser/iphone-04-gone.avif" type="image/avif"><img src="./assets/images/videoeraser/iphone-04-gone.webp" width="600" height="1304" loading="lazy" decoding="async" alt="A before and after slider over the street: the person is gone and the pavement and buildings behind her are rebuilt."></picture><figcaption><b>Gone. Not blurred.</b>Real background, rebuilt from other frames.</figcaption></figure></li>
+    <li><figure><picture><source srcset="./assets/images/videoeraser/iphone-05-water.avif" type="image/avif"><img src="./assets/images/videoeraser/iphone-05-water.webp" width="600" height="1304" loading="lazy" decoding="async" alt="A swan swimming on a rippling lake is selected, and in the result only the water and its reflections remain."></picture><figcaption><b>Even on moving water</b>Ripples, reflections, crowds and busy streets.</figcaption></figure></li>
+    <li><figure><picture><source srcset="./assets/images/videoeraser/iphone-06-private.avif" type="image/avif"><img src="./assets/images/videoeraser/iphone-06-private.webp" width="600" height="1304" loading="lazy" decoding="async" alt="The XErase Preview screen on iPhone, with the note that everything is processed on the device: no upload, no account, works offline."></picture><figcaption><b>Private. 100% on-device.</b>Your videos never leave your iPhone.</figcaption></figure></li>
+  </ul>
+</section>
+
+<section id="features">
   <div class="wrap">
     <div class="sec-head">
       <h2>Removed, not blurred</h2>
       <p>XErase fills the gap with the real background from other frames of your clip, and only paints in what no frame ever shows.</p>
     </div>
+    <div class="showcase">
+      <video class="autoloop" width="1440" height="960" muted playsinline loop controls preload="none"
+        poster="./assets/images/videoeraser/showcase-1680.webp"
+        aria-label="XErase on iPhone and iPad: a before and after slider moves across a London street video, showing people erased and the street rebuilt behind them.">
+        <source src="./assets/videos/videoeraser/showcase.mp4" type="video/mp4">
+      </video>
+      <button class="vtoggle" type="button" hidden aria-label="Pause video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8A.8.8 0 0 0 4 2.2z"/></svg></button>
+    </div>
     <div class="cards">
       <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18c3-7 6-9 8-9s4 2 8-5"/><circle cx="4" cy="18" r="1.6"/><circle cx="12" cy="9" r="1.6"/><circle cx="20" cy="4" r="1.6"/></svg></div><h3>Follows it through every frame</h3><p>When the object comes back later in the clip, XErase finds those moments and asks whether to remove it there too.</p></div>
-      <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 4.5 19.5 9.5 11 18l-5 1 1-5z"/><path d="m13 6 5 5"/></svg></div><h3>Fix any spot</h3><p>Missed a bit? Paint it in with the brush. Too much? Take it away. Widen the edge, and undo or redo any change.</p></div>
-      <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><ellipse cx="13" cy="18.5" rx="7" ry="2.2"/></svg></div><h3>Shadows too</h3><p>Shadows, dust and splashes found with an object can go with it, and you choose for each one. Mark any shadow that is left with the Shadow brush.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 4.5 19.5 9.5 11 18l-5 1 1-5z"/><path d="m13 6 5 5"/></svg></div><h3>Fix any spot</h3><p>Missed a bit? Paint it in with the brush. Too much? Paint it out. Widen the edge, and undo or redo any change.</p></div>
+      <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><ellipse cx="13" cy="18.5" rx="7" ry="2.2"/></svg></div><h3>Shadows too</h3><p>A shadow left behind? Mark it with the Shadow brush and it goes with the object.</p></div>
       <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M9 7v10M15 7v10"/></svg></div><h3>Keep it where you want it</h3><p>Mark part of the clip as Keep here and the object stays in that part. Each object has its own lane on the timeline.</p></div>
       <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></div><h3>Several objects</h3><p>Remove up to 4 objects from one clip with Pro. The free plan removes one.</p></div>
       <div class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg></div><h3>Pick up where you left off</h3><p>Your projects wait in Recent. Saving the same video again within 24 hours doesn’t use up another save.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ipad-mac" class="alt">
+  <div class="wrap split">
+    <div class="device tablet">
+      <video class="autoloop" width="720" height="960" muted playsinline loop controls preload="none"
+        poster="./assets/images/videoeraser/poster-ipad.webp"
+        aria-label="App preview: XErase on iPad erases a person from a street video.">
+        <source src="./assets/videos/videoeraser/ipad-preview.mp4" type="video/mp4">
+      </video>
+      <button class="vtoggle" type="button" hidden aria-label="Pause video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8A.8.8 0 0 0 4 2.2z"/></svg></button>
+    </div>
+    <div>
+      <h2>On iPad and Mac, too</h2>
+      <p class="lede">The same one-tap removal on a bigger screen, with room to check every frame. XErase is one app for iPhone, iPad and Mac.</p>
+      <ul class="checks">
+        <li>One Pro purchase unlocks iPhone, iPad and Mac</li>
+        <li>Saves up to 4K with HDR and the original sound</li>
+        <li>Works offline: nothing is uploaded, on any device</li>
+        <li>No ads in the Mac app</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -565,16 +577,20 @@ img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;f
       <p>People, cars, animals, signs, text and logos: anything you can tap. Results depend on the clip. An object that covers a large part of the frame for the whole clip, with a background that never shows, is the hardest case, so preview first: previews are free.</p>
     </details>
     <details>
+      <summary>Is the removed area blurred?</summary>
+      <p>No. XErase fills the gap with the real background from other frames of your clip, where the object moved out of the way, and only paints in what no frame ever shows. Moving water, crowds and busy streets work too.</p>
+    </details>
+    <details>
       <summary>Which devices does it work on?</summary>
-      <p>iPhone and iPad with iOS 26 or iPadOS 26, and Mac with macOS 26. Removal runs on the device itself, so it needs at least 8 GB of memory; on iPhone that means iPhone 15 Pro or later.</p>
+      <p>iPhone and iPad with iOS 26 or iPadOS 26, and Mac with macOS 26. Removal runs on the device itself, so it needs at least 8 GB of memory; on iPhone that means iPhone 15 Pro or later. One purchase of Pro covers iPhone, iPad and Mac.</p>
+    </details>
+    <details>
+      <summary>Does it work offline?</summary>
+      <p>Yes. Editing and saving need no internet connection, because everything runs on your device. Only the optional ads on the free plan for iPhone and iPad, and purchases, use the network.</p>
     </details>
     <details>
       <summary>Is it free?</summary>
-      <p>Your first 3 saves are free, for clips up to 15 seconds with one object, up to 1080p. On iPhone and iPad you can then watch 2 short ads to save again, up to 3 times a day. Pro removes the limits and the ads.</p>
-    </details>
-    <details>
-      <summary>When is XErase on the App Store?</summary>
-      <p>Soon. XErase is getting ready for the App Store; this page will link to it as soon as it is live.</p>
+      <p>Previews are always free, and your first 3 saves are free, for clips up to 15 seconds with one object, up to 1080p. On iPhone and iPad you can then watch 2 short ads to save again, up to 3 times a day. Pro removes the limits and the ads.</p>
     </details>
     <p class="more"><a class="btn btn-ghost" href="./videoeraser-support.html">More answers on the support page</a></p>
   </div>
@@ -596,7 +612,7 @@ img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;f
         <a href="https://orlproducts.com/terms.html">Terms Of Services</a>
       </nav>
       <nav aria-label="Video Eraser &amp; Retouch: XErase">
-        <a href="./videoeraser.html">XErase</a>
+        <a href="./videoeraser.html" aria-current="page">XErase</a>
         <a href="./videoeraser-support.html">Support</a>
         <a href="./videoeraser-privacy.html">Privacy Policy</a>
         <a href="./videoeraser-terms.html">Terms of Use</a>
@@ -609,10 +625,38 @@ img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;f
       </div>
     </div>
     <div class="legalline">
-    <p class="disclaimer">XErase uses EdgeTAM (by Meta) and LaMa (by Samsung AI Center), open-source models under the Apache License 2.0. Apple, iPhone, iPad, Mac and App Store are trademarks of Apple Inc. Google AdMob is a trademark of Google LLC.</p>
+    <p class="disclaimer">XErase uses EdgeTAM (by Meta) and LaMa (by Samsung AI Center), open-source models under the Apache License 2.0. Apple, the Apple logo, iPhone, iPad, Mac and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Google AdMob is a trademark of Google LLC.</p>
     <p class="copy">© 2026 ORIENTPRO. All Rights Reserved.</p>
     </div>
   </div>
 </footer>
+<script>
+// Looping app previews: play only while on screen, never for reduced motion, always with a pause button.
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = document.querySelectorAll('video.autoloop');
+  if (reduce || !('IntersectionObserver' in window)) return; // native controls stay: play on demand
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting && !v.dataset.userPaused) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else if (!e.isIntersecting) v.pause();
+    });
+  }, { rootMargin: '120px 0px', threshold: 0.25 });
+  vids.forEach(function (v) {
+    var btn = v.parentNode.querySelector('.vtoggle');
+    v.removeAttribute('controls');
+    if (btn) {
+      btn.hidden = false;
+      var sync = function () { var paused = v.paused; btn.classList.toggle('paused', paused); btn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video'); };
+      v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+      btn.addEventListener('click', function () {
+        if (v.paused) { delete v.dataset.userPaused; v.play(); } else { v.dataset.userPaused = '1'; v.pause(); }
+      });
+    }
+    io.observe(v);
+  });
+})();
+</script>
 </body>
 </html>
