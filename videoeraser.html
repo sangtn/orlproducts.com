@@ -51,7 +51,9 @@
     "https://orlproducts.com/assets/images/videoeraser/iphone-03-tracks.webp",
     "https://orlproducts.com/assets/images/videoeraser/iphone-04-gone.webp",
     "https://orlproducts.com/assets/images/videoeraser/iphone-05-water.webp",
-    "https://orlproducts.com/assets/images/videoeraser/iphone-06-private.webp"
+    "https://orlproducts.com/assets/images/videoeraser/iphone-06-private.webp",
+    "https://orlproducts.com/assets/images/videoeraser/ipad-01-hero.webp",
+    "https://orlproducts.com/assets/images/videoeraser/ipad-04-gone.webp"
    ],
    "applicationCategory": "MultimediaApplication",
    "applicationSubCategory": "Photo & Video",
@@ -351,12 +353,17 @@ img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;f
 
 .shots{list-style:none;margin:0;padding:6px 24px 22px;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
   -webkit-overflow-scrolling:touch;scrollbar-width:thin;max-width:calc(var(--max) + 48px);margin:0 auto}
+.shots{scroll-padding-inline:24px}
+@media (max-width:420px){.shots{padding-left:16px;padding-right:16px;scroll-padding-inline:16px}}
 .shots li{flex:0 0 auto;width:min(236px,62vw);scroll-snap-align:start}
 .shots figure{margin:0}
 .shots img{width:100%;height:auto;aspect-ratio:600/1304;border-radius:22px;box-shadow:var(--shadow-s);background:#0F1A16}
 .shots figcaption{font-size:14px;color:var(--ink-soft);margin:12px 4px 0;line-height:1.45}
 .shots figcaption b{display:block;color:var(--ink);font-size:15px}
 
+.shots.tablet{margin-top:48px}
+.shots.tablet li{width:min(300px,70vw)}
+.shots.tablet img{aspect-ratio:600/800}
 .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
 @media (max-width:900px){.split{grid-template-columns:1fr;gap:36px}}
 .split .checks{margin-top:18px}
@@ -507,6 +514,15 @@ img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;f
       </ul>
     </div>
   </div>
+  <h3 class="sr" id="ipad-shots-h">XErase on iPad: screenshots</h3>
+  <ul class="shots tablet" aria-labelledby="ipad-shots-h">
+    <li><figure><picture><source srcset="./assets/images/videoeraser/ipad-01-hero.avif" type="image/avif"><img src="./assets/images/videoeraser/ipad-01-hero.webp" width="600" height="800" loading="lazy" decoding="async" alt="Before and after on iPad: a woman in a red coat on a London street, then the same street with her erased."></picture><figcaption><b>Erase anyone from any video</b>One tap. Gone from every frame.</figcaption></figure></li>
+    <li><figure><picture><source srcset="./assets/images/videoeraser/ipad-02-tap.avif" type="image/avif"><img src="./assets/images/videoeraser/ipad-02-tap.webp" width="600" height="800" loading="lazy" decoding="async" alt="On iPad, a single tap on a walking woman selects her whole body, head to toe."></picture><figcaption><b>Just tap. AI selects it all.</b>People, cars, signs, anything.</figcaption></figure></li>
+    <li><figure><picture><source srcset="./assets/images/videoeraser/ipad-03-tracks.avif" type="image/avif"><img src="./assets/images/videoeraser/ipad-03-tracks.webp" width="600" height="800" loading="lazy" decoding="async" alt="Four moments of the clip on iPad, at 0, 1.5, 3 and 4.7 seconds, with the selected woman highlighted in each one."></picture><figcaption><b>Follows it through every frame</b>The mask keeps up as she walks.</figcaption></figure></li>
+    <li><figure><picture><source srcset="./assets/images/videoeraser/ipad-04-gone.avif" type="image/avif"><img src="./assets/images/videoeraser/ipad-04-gone.webp" width="600" height="800" loading="lazy" decoding="async" alt="A before and after slider across the street on iPad: the person is gone and the buildings behind her are rebuilt."></picture><figcaption><b>Gone. Not blurred.</b>Real background, rebuilt from other frames.</figcaption></figure></li>
+    <li><figure><picture><source srcset="./assets/images/videoeraser/ipad-05-water.avif" type="image/avif"><img src="./assets/images/videoeraser/ipad-05-water.webp" width="600" height="800" loading="lazy" decoding="async" alt="A swan on a rippling lake is selected on iPad, and in the result only the water and its reflections remain."></picture><figcaption><b>Even on moving water</b>Ripples, reflections, crowds and busy streets.</figcaption></figure></li>
+    <li><figure><picture><source srcset="./assets/images/videoeraser/ipad-06-private.avif" type="image/avif"><img src="./assets/images/videoeraser/ipad-06-private.webp" width="600" height="800" loading="lazy" decoding="async" alt="The XErase Preview screen on iPad, with the note that nothing is uploaded, no account is needed and it works offline."></picture><figcaption><b>Private. 100% on-device.</b>Your videos never leave your iPad.</figcaption></figure></li>
+  </ul>
 </section>
 
 <section id="privacy">
