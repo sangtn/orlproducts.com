@@ -3,10 +3,10 @@ name: Publish scheduled posts
 # Posts in site/src/posts go live on the first site build after their
 # `published` time. Vercel builds on every push, so once a day this job
 # pushes an empty commit when a post's time has come. Posts are scheduled
-# for 15:00 UTC; this runs at 15:37 UTC.
+# for 12:00 UTC (7AM ET, 12:00 London, 13:00 Berlin, 23:00 Sydney); this runs at 12:37 UTC.
 on:
   schedule:
-    - cron: "37 15 * * *"
+    - cron: "37 12 * * *"
   workflow_dispatch:
 
 permissions:
