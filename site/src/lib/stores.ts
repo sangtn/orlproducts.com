@@ -4,7 +4,7 @@
 import { apps, shortName, type App } from './apps';
 import sync from '../data/store-sync.json';
 
-export const APP_STORE_DEVELOPER = 'https://apps.apple.com/us/developer/orientpro-lam-an-investment-trade-jsc/id1614396757';
+export const APP_STORE_DEVELOPER = 'https://apps.apple.com/developer/orientpro-lam-an-investment-trade-jsc/id1614396757';
 export const PLAY_DEVELOPER = 'https://play.google.com/store/apps/developer?id=ORIENTPRO';
 
 const onPlay = new Set(sync.googlePlay ?? apps.flatMap((a) => (a.googlePlay ? [a.googlePlay.package] : [])));

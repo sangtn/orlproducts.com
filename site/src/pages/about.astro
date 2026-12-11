@@ -1,0 +1,59 @@
+---
+// /about.html: who makes ORIENTPRO apps and how. Facts only; no invented numbers.
+import Base from '../layouts/Base.astro';
+import { apps } from '../lib/apps';
+import DeveloperBadges from '../components/DeveloperBadges.astro';
+const site = Astro.site!.origin;
+const current = apps.filter((a) => a.group === 'current');
+const ios = current.filter((a) => a.appStore?.url).length;
+const android = current.filter((a) => a.googlePlay?.url).length;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About ORIENTPRO', url: `${site}/about.html`,
+  about: { '@id': `${site}/#org` },
+  mainEntity: {
+    '@type': 'Organization', '@id': `${site}/#org`, name: 'ORIENTPRO', slogan: 'Small apps that tell you the truth.',
+    legalName: 'LA Investment and Trade Joint Stock Company', email: 'info@orlproducts.com',
+    address: { '@type': 'PostalAddress', addressCountry: 'VN' },
+    founder: { '@type': 'Person', name: 'Sangtn', jobTitle: 'App developer' },
+  },
+};
+---
+<Base title="About ORIENTPRO: Small Apps That Tell You the Truth" description="ORIENTPRO is a small app studio in Vietnam making iPhone, iPad, Mac, Apple Watch and Android apps for people worldwide. Who we are and how we build." path="/about.html" jsonLd={[ld]}>
+  <div class="op-wrap">
+    <section class="op-hero">
+      <p class="op-eyebrow">About</p>
+      <h1>Small apps that tell you the truth</h1>
+      <p class="op-lead">ORIENTPRO is a small app studio in Vietnam. We make focused apps for iPhone, iPad, Mac, Apple Watch and Android, for people all over the world: {ios} on the App Store and {android} on Google Play today.</p>
+      <DeveloperBadges label="All our apps:" />
+    </section>
+
+    <section class="op-section" aria-labelledby="who">
+      <h2 id="who">Who makes the apps</h2>
+      <p>The apps are designed and built by Sangtn, the developer behind ORIENTPRO, with a small team at LA Investment and Trade Joint Stock Company. Every guide on this site is written by the person who builds the app it mentions, and says so.</p>
+      <p>We read every email sent to <a href="mailto:info@orlproducts.com">info@orlproducts.com</a>, and many of our features started as a question from someone using an app.</p>
+    </section>
+
+    <section class="op-section" aria-labelledby="how">
+      <h2 id="how">How we build</h2>
+      <div class="op-pillars">
+        <div class="op-contact">
+          <h3>Say what an app can't do</h3>
+          <p>A turbulence forecast shows how sure it is. A video upscaler tells you when 4K won't help. A pitch tracker marks how confident each number is. We would rather you trust a smaller promise.</p>
+        </div>
+        <div class="op-contact">
+          <h3>Keep your data on your device</h3>
+          <p>Where an app can do its work on your phone, it does, and most of our apps need no account. Each app's privacy policy and store label say exactly what it collects.</p>
+        </div>
+        <div class="op-contact">
+          <h3>Built for everyone, everywhere</h3>
+          <p>Our apps are in App Store and Google Play storefronts around the world. We show both units where it matters and translate the apps and pages people use most.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="op-section" aria-labelledby="more">
+      <h2 id="more">Find out more</h2>
+      <p><a href="/apps.html">All apps</a> · <a href="/guides.html">Guides</a> · <a href="/blog.html">Blog</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy Policy</a></p>
+    </section>
+  </div>
+</Base>

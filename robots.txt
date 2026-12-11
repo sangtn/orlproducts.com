@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /assets/paddlepilot/data/
+Disallow: /cdn-cgi/
 
 Sitemap: https://orlproducts.com/sitemap.xml

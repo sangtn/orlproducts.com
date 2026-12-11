@@ -19,6 +19,16 @@
       "source": "/guides",
       "destination": "/guides.html",
       "permanent": true
+    },
+    {
+      "source": "/contact.html/",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/Utilities",
+      "destination": "/apps.html",
+      "permanent": true
     }
   ]
 }
