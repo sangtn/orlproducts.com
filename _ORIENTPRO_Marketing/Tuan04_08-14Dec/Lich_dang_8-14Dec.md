@@ -63,3 +63,14 @@ Không đăng bài này hay nhắc Bumpline trên r/fearofflying (xem bảng Ins
 **Instagram @orientpro_26 (Reel, qua Meta Business Suite, chỉ IG)**: Mon 7/12 1PM ET (01:00 VN 8/12) VizMath L01; Wed 9/12 1PM ET (01:00 VN 10/12) GlobalSDR L01; Fri 11/12 1PM ET (01:00 VN 12/12) MAPZO M04 — ĐÃ HẸN cả 3.
 **Pinterest @orientproapps (8PM ET = 08:00 VN hôm sau)**: 7/12 VizMath ảnh 01 (board Study in 3D: Anatomy & Math); 8/12 GlobalSDR ảnh 01 (board mới "Shortwave & Ham Radio Listening"); 9/12 VizMath ảnh 02; 10/12 GlobalSDR ảnh 02; 11/12 MAPZO video M04 (board mới "Road Trip Ideas & Fun GPS Maps") — ĐÃ HẸN. 12–13/12 để dành Pin bài blog #10 Bumpline.
 Còn trống tuần 7–13/12: YouTube Shorts 11–13/12 và Pinterest 12–13/12 (chờ bài #10 + 3 Short Bumpline).
+
+## Cập nhật 9/12 tối ET (Claude)
+- YouTube Short GlobalSDR Thu 10/12 6PM ET: đổi tiêu đề thành "How to listen to shortwave radio on iPhone without a radio | GlobalSDR #shorts" (theo quy tắc tiêu đề = câu người dùng gõ tìm).
+- Bài #10 đã lên ở orlproducts.com/guides/are-turbulence-forecast-apps-accurate.html từ 6/12 → nháp Threads 10/12 có thể hẹn 10AM ET kèm link ở reply; 3 Short Bumpline 11–13/12 và Pin 12–13/12 vẫn chưa dựng.
+
+## Cập nhật 11/12 (Claude, theo yêu cầu Sangtn): 3 Short Bumpline đã hẹn
+- Fri 11/12 6PM ET (06:00 VN 12/12): "Why your turbulence app might be looking at the wrong route | Bumpline #shorts" — Kho_Video_Bumpline_2026-12-11/L01_Bumpline_WrongRoute.mp4 — ĐÃ HẸN (youtube.com/shorts/E1UwOqlkOc8)
+- Sat 12/12 6PM ET (06:00 VN 13/12): "\"Moderate turbulence\" on your app? Read this line first | Bumpline #shorts" — L02_Bumpline_ReadConfidence.mp4 — ĐÃ HẸN (youtube.com/shorts/R_AdvVQ6J6E)
+- Sun 13/12 6PM ET (06:00 VN 14/12): "If checking turbulence makes you more nervous, try this | Bumpline #shorts" — L03_Bumpline_QuietMode.mp4 — ĐÃ HẸN (youtube.com/shorts/GEEHXjTzYhs)
+- Pinterest 12/12 và 13/12 8PM ET: ảnh đã làm (Pinterest_Pins/PIN_Bumpline_WrongRoute.jpg, PIN_Bumpline_ReadConfidence.jpg), CHƯA HẸN (Chrome chưa đăng nhập Pinterest).
+- 11/12: 3 Short đã dựng lại với icon App Store thật; 3 bản cũ (icon sai) chuyển Private.

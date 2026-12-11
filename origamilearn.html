@@ -198,6 +198,8 @@ footer .fine{color:var(--foot-line);font-size:12.5px;margin:0}
 .doc p{margin:0 0 1rem;color:var(--ink-soft)}
 .doc .meta{color:var(--ink-faint);font-size:.92rem;margin-bottom:2rem}
 .doc .back{margin:0 0 1.4rem;font-size:.92rem}
+/* store badges: never clip or shadow the official artwork */
+img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;filter:none!important;mask:none!important;-webkit-mask:none!important;clip-path:none!important;object-fit:contain!important;aspect-ratio:auto!important}
 </style>
 <script type="application/ld+json">
 {

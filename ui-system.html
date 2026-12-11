@@ -59,6 +59,8 @@
   .ds-rules ul { margin: 0; padding-left: 1.1em; color: var(--ink-soft); }
   .ds-warn { margin-top: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: var(--paper-2); border: 1px solid var(--rule-strong); font-size: var(--text-sm); }
   @media (max-width: 560px) { .ds-type > div, .ds-badgerow { grid-template-columns: 1fr; gap: var(--space-1); } }
+/* store badges: never clip or shadow the official artwork */
+img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;filter:none!important;mask:none!important;-webkit-mask:none!important;clip-path:none!important;object-fit:contain!important;aspect-ratio:auto!important}
 </style>
 
 <div class="op-page">

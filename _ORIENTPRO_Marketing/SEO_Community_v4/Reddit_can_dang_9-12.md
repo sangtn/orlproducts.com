@@ -80,3 +80,21 @@ March is a good pick: the weeks around the equinox tend to bring more geomagneti
 ## Không nên đăng / cần sửa trước
 - Reddit r/fearofflying: https://www.reddit.com/r/fearofflying/comments/1ycw66r/turbulence_predictor_worried_me_for_nothing/ — nói về turbulence predictor, mod r/fearofflying xoá kiểu bình luận này 7/12
 - Reddit r/randonauts: https://www.reddit.com/r/randonauts/comments/1yd665n/after_seeing_so_many_crazy_randonautica_videos_i/ — chỉ đăng nếu Sangtn thêm 1 câu trải nghiệm thật của mình
+
+
+## Bổ sung 10/12/2026 (quét 9/12 tối ET)
+
+### r/canon
+https://www.reddit.com/r/canon/comments/1ygxsns/
+
+Your plan is basically the right one: FireWire capture is a bit-for-bit copy, so it beats any analog route. Some answers. Playback: the Sony HDR-HC series and Canon HV20/HV30 are the usual picks and generally play standard DV tapes from other brands fine. LP is the weak spot: LP tapes recorded on a different camera can show dropouts or blocky frames, so if one fights you, try it on the original camera (or one of the same brand) before giving up on it. Buying used: ask the seller for a short video of tape playback with no blocks or freezes, and walk away from anything that shows C: error codes. Old tapes: fast-forward and rewind each one once before capture to even out the tension, and capture each tape in one pass. If the picture suddenly blocks up, the heads are clogged; run a dry cleaning tape for a few seconds, not more. Many people also suggest not switching tape brands back and forth on one deck. PCIe FireWire with a TI chipset still works on Windows 10/11 for DV. Besides WinDV and HDVSplit, look at DVRescue (free): it can retry bad spots and tells you exactly where dropouts happened. Keep the DV-AVI and .m2t files as masters and do any edits on copies. Your budget should cover it. Nice gift.
+
+### r/fearofflying
+https://www.reddit.com/r/fearofflying/comments/1yh24ek/
+
+That sounds like a rough flight, and it makes sense it stuck with you. Two things in it sound scarier than they were. A reroute in the air is routine: when ATC says a route is unsafe they mean it has storms on it, and the fix is exactly what your crew did, wait for a new route around the weather. Flight attendants staying seated is a precaution for their safety in bumps, not a sign that anything was wrong with the plane. A pilot who sounded tense was probably busy and being very direct, which isn't the same as the flight being in danger. For flying alone, a few things that help people: tell a flight attendant at boarding that you had a scary flight last time; they check in on people more than you'd think. Give your hands and jaw a job, like a stress ball or gum, and do slow breathing with a long exhale (in for 4, out for 6 to 8) when bumps start. Pick a seat over the wing, and plan the first 20 minutes: a show you've seen before, starting at pushback. And book the next flight soon rather than letting it grow. One calm solo flight usually does more than months of thinking about it. You flew happily for years, and that version of you is still there.
+
+### r/kiruna
+https://www.reddit.com/r/kiruna/comments/1yef2qa/
+
+Mid-December is a good time to be there: it's polar night, so it's dark most of the day, and Kiruna sits under the auroral oval, so even a modest Kp can be enough. Clouds are the real question, and nobody can tell you that a week out. Check the cloud forecast each afternoon (yr.no or SMHI) and aim for the clearest night. Get away from town lights; even 15 to 20 minutes out makes a big difference. If Kiruna is cloudy, Abisko, about an hour and a half west, often has clearer skies because of how it sits in the mountains, so it's worth keeping a night or an evening flexible for that. Activity often picks up late evening into midnight, but it can show up any time it's dark, so step outside every 30 minutes or so. Dress for -20°C or colder, especially feet and hands, and bring a spare phone battery in an inside pocket because the cold drains it fast. With four nights you have a decent chance.

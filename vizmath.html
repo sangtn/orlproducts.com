@@ -280,6 +280,8 @@ footer .fine{color:var(--foot-line);font-size:12.5px;margin:0}
 .android-ads{margin-top:12px!important;padding:12px 16px;border-radius:14px;background:var(--paper-2);border:1px solid var(--rule)}
 .wear-shot{display:block;width:100%;max-width:200px;margin:0 auto;border-radius:50%;border:8px solid #2a2a30;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 @media (prefers-color-scheme:dark){.store-apple{border-color:#5a5a5a}}
+/* store badges: never clip or shadow the official artwork */
+img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;filter:none!important;mask:none!important;-webkit-mask:none!important;clip-path:none!important;object-fit:contain!important;aspect-ratio:auto!important}
 </style>
 <script type="application/ld+json">
 {

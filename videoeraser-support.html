@@ -427,6 +427,8 @@ footer .copy{color:var(--foot-line);font-size:12.5px;margin:0}
 .doc details{padding:14px 0}
 .doc summary{font-size:1rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* store badges: never clip or shadow the official artwork */
+img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;filter:none!important;mask:none!important;-webkit-mask:none!important;clip-path:none!important;object-fit:contain!important;aspect-ratio:auto!important}
 </style>
 </head>
 <body>

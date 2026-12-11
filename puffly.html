@@ -472,6 +472,8 @@ footer .copy{color:var(--foot-line);font-size:12.5px;margin:0}
 .phone img{background:#FFE4EC}
 .friends{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
 .friends li{padding:6px 14px;border-radius:999px;background:var(--bg-3);font-weight:500;font-size:15px}
+/* store badges: never clip or shadow the official artwork */
+img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;filter:none!important;mask:none!important;-webkit-mask:none!important;clip-path:none!important;object-fit:contain!important;aspect-ratio:auto!important}
 </style>
 </head>
 <body>

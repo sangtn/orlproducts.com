@@ -1,0 +1,53 @@
+name: Publish scheduled posts
+
+# Posts in site/src/posts go live on the first site build after their
+# `published` time. Vercel builds on every push, so once a day this job
+# pushes an empty commit when a post's time has come. Posts are scheduled
+# for 15:00 UTC; this runs at 15:37 UTC.
+on:
+  schedule:
+    - cron: "37 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find posts that went live since yesterday
+        id: due
+        run: |
+          python3 - <<'PY'
+          import os, re, glob, datetime as dt
+          now = dt.datetime.now(dt.timezone.utc)
+          since = now - dt.timedelta(hours=26)
+          due = []
+          for f in sorted(glob.glob("site/src/posts/*.md")):
+              head = open(f, encoding="utf-8").read().split("---", 2)[1]
+              if re.search(r"^draft:\s*true", head, re.M):
+                  continue
+              m = re.search(r"^published:\s*['\"]?([0-9T:\-\.Z+]+)", head, re.M)
+              if not m:
+                  continue
+              t = dt.datetime.fromisoformat(m.group(1).replace("Z", "+00:00"))
+              if t.tzinfo is None:
+                  t = t.replace(tzinfo=dt.timezone.utc)
+              if since < t <= now:
+                  due.append(os.path.basename(f)[:-3])
+          print("Due:", due or "none")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"count={len(due)}\n")
+              out.write(f"slugs={' '.join(due)}\n")
+          PY
+
+      - name: Trigger a site build
+        if: steps.due.outputs.count != '0' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Publish scheduled posts $(date -u +%F): ${{ steps.due.outputs.slugs }}"
+          git push

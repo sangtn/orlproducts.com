@@ -31,3 +31,6 @@ Bản Android: không dùng câu này. Nên kiểm tra lại trên trang App Sto
 - VizMath: release/AppStore/Videos/VizMath-AppPreview-iPhone-6.9.mp4 (886x1920, 25s), long-cuts/VizMath-iPhone-EN.mp4 (1320x2868, 117s); Raw_ScreenRecordings/VizMath/VizMath_sliders_gallery_01.mp4
 - Origami Learn: Raw_ScreenRecordings/OrigamiLearn/OrigamiLearn_papercup_fold_face_01.mp4
 - Các app còn lại: chưa có quay màn hình.
+
+## Quy tắc icon app (Sangtn yêu cầu 11/12/2026)
+Thẻ kết và mọi ảnh/video marketing phải dùng đúng icon THẬT của app (icon đang hiển thị trên App Store/Google Play) — bản trên web: `orlproducts.com/assets/icons/<app>.png`. Không lấy `AppIcon.appiconset` trong dự án Xcode vì có thể là bản cũ (ví dụ Bumpline: Xcode là sóng xanh, icon thật là máy bay + dải màu nhiễu động). Khi nghi ngờ, đối chiếu với artwork trên App Store (itunes.apple.com/lookup?id=<id>).
