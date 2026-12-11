@@ -4,7 +4,7 @@ seoTitle: "Can an iPhone Track Pitch Velocity and Spin Without a Radar?"
 description: "Camera pitch trackers measure speed, movement and estimated spin from video. What an iPhone can and can't tell you versus radar, and how to set it up."
 kind: guide
 app: pitchscore
-published: 2026-12-21T15:00:00Z
+published: 2026-12-21T12:00:00Z
 trend: "Offseason training"
 hashtags: ["#Pitching", "#BaseballTraining", "#Softball", "#PitchDesign", "#Bullpen", "#PitchScore"]
 hero: /assets/posts/track-pitch-velocity-spin-with-iphone/hero.svg

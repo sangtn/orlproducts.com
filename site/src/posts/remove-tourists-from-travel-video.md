@@ -4,7 +4,7 @@ seoTitle: "How to Remove Tourists and Their Shadows From a Travel Video"
 description: "Crowded landmark? How to film so tourists can be removed later, erase them on your iPhone without blurring, and deal with the shadows that give it away."
 kind: guide
 app: videoeraser
-published: 2026-12-22T15:00:00Z
+published: 2026-12-22T12:00:00Z
 trend: "Holiday travel"
 hashtags: ["#TravelVlog", "#TravelVideo", "#iPhoneVideography", "#VideoEditing", "#TravelTips", "#XErase"]
 hero: /assets/posts/remove-tourists-from-travel-video/hero.svg

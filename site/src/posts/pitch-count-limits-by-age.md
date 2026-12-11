@@ -4,7 +4,7 @@ seoTitle: "Pitch Count Limits by Age: Pitch Smart Rest Rules Explained"
 description: "Pitch Smart sets a daily pitch maximum and required rest days by age. The numbers for ages 9 to 18, how rest works, and how to keep count in tournaments."
 kind: guide
 app: pitchscore
-published: 2026-12-23T15:00:00Z
+published: 2026-12-23T12:00:00Z
 trend: "Winter tournaments"
 hashtags: ["#PitchSmart", "#YouthBaseball", "#ArmCare", "#BaseballParents", "#LittleLeague", "#PitchScore"]
 hero: /assets/posts/pitch-count-limits-by-age/hero.svg

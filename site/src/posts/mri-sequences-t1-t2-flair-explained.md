@@ -4,7 +4,7 @@ seoTitle: "MRI Sequences Explained: What T1, T2, FLAIR and DWI Mean"
 description: "Your MRI CD has folders named T1, T2, FLAIR and DWI. What each sequence is for, why fluid is dark in one and bright in another, and what you can't tell."
 kind: guide
 app: raykin
-published: 2026-12-15T15:00:00Z
+published: 2026-12-15T12:00:00Z
 trend: "Year-end scans and results"
 hashtags: ["#MRI", "#Radiology", "#PatientEducation", "#DICOM", "#KnowYourScan", "#Raykin"]
 hero: /assets/posts/mri-sequences-t1-t2-flair-explained/hero.svg

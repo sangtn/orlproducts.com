@@ -4,7 +4,7 @@ seoTitle: "How to Balance Chemical Equations Step by Step (With Examples)"
 description: "A method for balancing chemical equations that holds up on finals: count atoms, change only coefficients, leave H and O last, then check. With examples."
 kind: guide
 app: chemistry3d
-published: 2026-12-19T15:00:00Z
+published: 2026-12-19T12:00:00Z
 trend: "Finals week"
 hashtags: ["#Chemistry", "#FinalsWeek", "#StudyTips", "#ChemistryHelp", "#STEM", "#Chemistry3D"]
 hero: /assets/posts/balance-chemical-equations-step-by-step/hero.svg

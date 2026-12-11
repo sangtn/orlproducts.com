@@ -4,7 +4,7 @@ seoTitle: "Cold Water Paddling Safety: What the 1-10-1 Rule Means"
 description: "Winter kayaking, canoeing and SUP: what the 1-10-1 cold water rule means, what to wear, and the float plan to leave with someone on shore."
 kind: guide
 app: paddlepilot
-published: 2026-12-17T15:00:00Z
+published: 2026-12-17T12:00:00Z
 trend: "Winter paddling"
 hashtags: ["#ColdWaterSafety", "#WinterKayaking", "#Kayaking", "#Canoeing", "#SUP", "#PaddlePilot"]
 hero: /assets/posts/cold-water-paddling-1-10-1-rule/hero.svg

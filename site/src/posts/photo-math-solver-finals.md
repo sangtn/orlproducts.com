@@ -4,7 +4,7 @@ seoTitle: "How to Use a Photo Math Solver for Finals Without Fooling Yourself"
 description: "Reading a solver's answer feels like studying but isn't. How to use step-by-step math solvers so the method sticks before your final exam."
 kind: guide
 app: vizmath
-published: 2026-12-14T15:00:00Z
+published: 2026-12-14T12:00:00Z
 trend: "Finals week"
 hashtags: ["#FinalsWeek", "#StudyTips", "#Calculus", "#MathHelp", "#StudentLife", "#VizMath"]
 hero: /assets/posts/photo-math-solver-finals/hero.svg

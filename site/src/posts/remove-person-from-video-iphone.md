@@ -4,7 +4,7 @@ seoTitle: "How to Remove a Person From a Video on iPhone, Not Blur It"
 description: "Photos' Clean Up only works on photos. How to erase a passer-by from a video on iPhone, iPad or Mac, what makes it look real, and when it won't work."
 kind: guide
 app: videoeraser
-published: 2026-12-20T15:00:00Z
+published: 2026-12-20T12:00:00Z
 trend: "Holiday videos"
 hashtags: ["#VideoEditing", "#iPhoneTips", "#ObjectRemoval", "#iPhoneVideo", "#HolidayMemories", "#XErase"]
 hero: /assets/posts/remove-person-from-video-iphone/hero.svg

@@ -4,7 +4,7 @@ seoTitle: "What Is a KiwiSDR? How to Use a Public One From Your Phone"
 description: "A KiwiSDR is a web-connected shortwave receiver its owner shares online. What it covers, how to find and tune one, and the etiquette that keeps them open."
 kind: guide
 app: globalsdr
-published: 2026-12-13T15:00:00Z
+published: 2026-12-13T12:00:00Z
 trend: "Long winter nights on shortwave"
 hashtags: ["#KiwiSDR", "#ShortwaveRadio", "#SDR", "#HamRadio", "#SWL", "#GlobalSDR"]
 hero: /assets/posts/what-is-a-kiwisdr/hero.svg

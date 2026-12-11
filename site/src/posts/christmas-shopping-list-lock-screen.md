@@ -4,7 +4,7 @@ seoTitle: "How to Put a Christmas Shopping List on Your iPhone Lock Screen"
 description: "Keep the gift list where you'll see it in the shop: ways to put a list on the iPhone Lock Screen, why those notes vanish, and how to tick items off."
 kind: guide
 app: pinbord
-published: 2026-12-16T15:00:00Z
+published: 2026-12-16T12:00:00Z
 trend: "Christmas shopping"
 hashtags: ["#ChristmasShopping", "#iPhoneTips", "#LockScreen", "#ShoppingList", "#HolidayPrep", "#Pinbord"]
 hero: /assets/posts/christmas-shopping-list-lock-screen/hero.svg

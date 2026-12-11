@@ -4,7 +4,7 @@ seoTitle: "How to Digitize Old Christmas Home Videos: VHS, Hi8 and MiniDV"
 description: "Holiday tapes coming out? Identify VHS, Hi8 or MiniDV, capture them properly, choose DIY or a service, and restore them without uploading."
 kind: guide
 app: videoupscale
-published: 2026-12-12T15:00:00Z
+published: 2026-12-12T12:00:00Z
 trend: "Holidays at home"
 hashtags: ["#HomeMovies", "#VHS", "#DigitizeTapes", "#FamilyMemories", "#ChristmasMemories", "#VideoUpscale"]
 hero: /assets/posts/digitize-old-christmas-home-videos/hero.svg

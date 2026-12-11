@@ -4,7 +4,7 @@ seoTitle: "How to Get Earthquake Alerts on iPhone for a City You Care About"
 description: "Emergency Alerts cover where you are. For quakes near family in another city: what each alert type does, how fast it is, and how to set your radius."
 kind: guide
 app: world-monitor
-published: 2026-12-18T15:00:00Z
+published: 2026-12-18T12:00:00Z
 trend: "Earthquake news"
 hashtags: ["#Earthquake", "#EarthquakeAlert", "#iPhoneTips", "#Preparedness", "#ShakeAlert", "#WorldMonitor"]
 hero: /assets/posts/earthquake-alerts-iphone/hero.svg
