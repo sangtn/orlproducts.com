@@ -1,7 +1,7 @@
 {
   "_generated": "by tools/sync_store_data.py — edit apps.manual.json instead",
   "slug": "pitchscore",
-  "name": "PitchScore",
+  "name": "PitchScore: Baseball, Softball",
   "subtitle": "Baseball & Softball Pitching",
   "brand": "PitchScore",
   "tagline": "Pitch Tracker",
@@ -14,8 +14,39 @@
     "on": "#1B1814"
   },
   "category": "Sports",
-  "appStore": null,
-  "iosStatus": null,
+  "appStore": {
+    "id": 6844184596,
+    "url": "https://apps.apple.com/app/id6844184596",
+    "bundleId": "com.orientpro.PitchScore",
+    "version": "1.0",
+    "released": "2026-12-10",
+    "updated": "2026-12-10",
+    "minimumOs": "17.0",
+    "languages": [
+      "nl",
+      "en",
+      "fr",
+      "de",
+      "it",
+      "ja",
+      "ko",
+      "pt",
+      "zh",
+      "es",
+      "zh",
+      "vi"
+    ],
+    "price": "Free",
+    "rating": null,
+    "contentRating": "4+",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/05/4d/b8/054db85a-3a3c-69cb-349b-36c50ac882ef/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+    "developerWebsite": "https://orlproducts.com/pitchscore.html",
+    "screenshots": {
+      "iphone": 7,
+      "ipad": 5
+    }
+  },
+  "iosStatus": "live",
   "googlePlay": {
     "package": "com.orientpro.pitchscore",
     "url": "https://play.google.com/store/apps/details?id=com.orientpro.pitchscore",
@@ -28,7 +59,9 @@
   "platforms": {
     "iphone": true,
     "ipad": true,
+    "mac": "ipad-app",
     "watch": true,
+    "vision": "ipad-app",
     "android": true,
     "wearOs": false
   },
@@ -42,7 +75,7 @@
     "siri": false,
     "shortcuts": false,
     "spotlight": false,
-    "iCloud": false,
+    "iCloud": true,
     "carPlay": false
   },
   "web": {
@@ -55,7 +88,7 @@
   "generateSupport": false,
   "contentLang": "en",
   "metaDescription": "Measure velocity, movement and spin on every pitch with just your iPhone. On-device, no sensors, no account. Baseball and fastpitch softball.",
-  "description": "PitchScore turns your Android phone into a pitch tracker. Set the phone on a tripod behind the plate, throw, and get the numbers for every pitch. No radar gun, no sensors, no account.\n\nWHAT IT MEASURES\n• Velocity for every pitch\n• Movement: induced vertical break (IVB) and horizontal break\n• Spin rate and spin axis (estimated from the ball's flight)\n• Release point and pitch location on the strike zone\n• Automatic pitch type, with your own corrections\n• PitchScore Index, a single score for pitch quality\nEvery number shows how confident the app is, so you can see which readings to trust.\n\nBASEBALL AND FASTPITCH SOFTBALL\nPick your sport and distance. Pitch types, units and the strike zone follow your choice.\n\nREVIEW EVERY PITCH\nSlow-motion replay with the ball's path drawn on the video. Share clips, or save them to your gallery.\n\nSESSIONS AND PROGRESS\nAverages by pitch type, a movement chart, velocity by pitch and a strike-zone map for each session. Track personal bests and progress week to week.\n\nFOR COACHES AND TEAMS\n• Multiple athletes, switch between them mid-session\n• Share sessions with coaches and parents as a file they open in PitchScore\n• Remote Watcher: follow and control a live session from a second phone or tablet on the same Wi-Fi\n• Throwing programs and pitch-count limits with workload guidance\n• PDF and CSV reports\n\nPHONES, TABLETS AND FOLDABLES\nTwo-pane layouts on tablets and foldables: the session list and the pitch detail side by side.\n\nHOME SCREEN WIDGET\nThe \"Today\" widget shows today's pitch count and the athlete's rest guidance at a glance.\n\nPRIVATE BY DESIGN\nVideo and analysis stay on your device. No account, and no server of ours.\n\nTRY IT AT YOUR DESK\n\"Explore with sample data\" fills Sessions and Progress with example sessions, and \"Simulated pitches (no camera)\" in Settings runs simulated pitch flights through the same measurement engine.\n\n14 LANGUAGES\nEnglish, Spanish (Spain and Mexico), Japanese, Korean, Chinese (Simplified and Traditional), Vietnamese, Portuguese (Brazil), French, German, Italian, Dutch and Filipino.\n\nFREE AND PRO\nFree, with ads: unlimited recording, replay, ball tracer and pitch counting, plus 25 analyzed pitches every month. Watch a short rewarded ad to open every Pro feature for 24 hours.\nPitchScore Pro unlocks unlimited analysis and every Pro feature and removes all ads: weekly, monthly or yearly subscription, or a one-time Lifetime purchase on Google Play.\n\nSubscriptions renew automatically until cancelled. Manage or cancel anytime in Google Play › Payments & subscriptions.\n\nTerms of Use: https://orlproducts.com/pitchscore-terms.html\nPrivacy Policy: https://orlproducts.com/pitchscore-android-privacy.html",
+  "description": "PitchScore turns your iPhone into a pitch tracker. Set the phone on a tripod behind the plate, throw, and get the numbers for every pitch. No radar gun, no sensors, no account.\n\nWHAT IT MEASURES\n• Velocity for every pitch\n• Movement: induced vertical break (IVB) and horizontal break\n• Spin rate and spin axis (estimated from the ball's movement and seams)\n• Release point and pitch location on the strike zone\n• Automatic pitch type, with your own corrections\n• PitchScore Index, a single score for pitch quality\nEvery number shows how confident the app is, so you can see which readings to trust.\n\nBASEBALL AND FASTPITCH SOFTBALL\nPick your sport and distance. Pitch types, units and the strike zone follow your choice.\n\nREVIEW EVERY PITCH\nSlow-motion replay with the ball's path drawn on the video. Trim and share clips, or save them to Photos.\n\nSESSIONS AND PROGRESS\nAverages by pitch type, a movement chart, velocity by pitch and a strike-zone map for each session. Track personal bests and progress week to week.\n\nFOR COACHES AND TEAMS\n• Multiple athletes, switch between them mid-session\n• Share athletes and sessions with coaches and parents through iCloud\n• Remote Watcher: follow a session live on a second iPhone or iPad nearby\n• Throwing programs and pitch-count limits with workload alerts\n\nON EVERY APPLE DEVICE\niPhone, iPad and foldable iPhone layouts, home screen widgets, and an Apple Watch app with live numbers, haptics and pitch counts.\n\nPRIVATE BY DESIGN\nVideo and analysis stay on your device. Sync uses your own iCloud account. No ads, no analytics, no tracking.\n\n14 LANGUAGES\nEnglish, Spanish, Japanese, Korean, Chinese, Vietnamese, Portuguese, French, German, Italian, Dutch, Filipino and more.\n\nFREE AND PRO\nFree: unlimited recording and pitch counting, plus 25 analyzed pitches every month.\nPitchScore Pro unlocks unlimited analysis and every Pro feature: weekly, monthly or yearly subscription, or a one-time Lifetime purchase.\n\nSubscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Payment is charged to your Apple Account. Manage or cancel in Settings › Apple Account › Subscriptions.\n\nTerms of Use: https://orlproducts.com/pitchscore-terms.html\nPrivacy Policy: https://orlproducts.com/pitchscore-privacy.html",
   "screenshots": {},
   "issues": []
 }
