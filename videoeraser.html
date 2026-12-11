@@ -31,7 +31,7 @@
 <meta name="twitter:image:alt" content="XErase on iPhone and iPad: a before and after split of a London street, the person erased.">
 <link rel="preload" href="./assets/fonts/GT-Walsheim-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/GT-Walsheim-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./assets/images/videoeraser/poster-iphone.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="./assets/images/videoeraser/poster-hero-960.webp 960w, ./assets/images/videoeraser/poster-hero.webp 1280w" imagesizes="(max-width:900px) calc(100vw - 32px), 600px" fetchpriority="high">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -82,6 +82,21 @@
    "duration": "PT28S",
    "width": 590,
    "height": 1280,
+   "isFamilyFriendly": true,
+   "about": {"@id": "https://orlproducts.com/videoeraser.html#app"},
+   "publisher": {"@id": "https://orlproducts.com/#org"}
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://orlproducts.com/videoeraser.html#before-after",
+   "name": "Before and after: people erased from a London street",
+   "description": "Side-by-side clip of a London street corner. Left: the original, full of pedestrians. Right: the pedestrians erased and the background rebuilt with LaMa, the inpainting model XErase uses, while cars and buses keep moving. Made from a fixed-camera clip as a demonstration; it is not a screen recording of the app.",
+   "thumbnailUrl": "https://orlproducts.com/assets/images/videoeraser/poster-hero.webp",
+   "contentUrl": "https://orlproducts.com/assets/videos/videoeraser/hero-compare-1280.mp4",
+   "uploadDate": "2026-12-11T00:00:00+07:00",
+   "duration": "PT5S",
+   "width": 2560,
+   "height": 720,
    "isFamilyFriendly": true,
    "about": {"@id": "https://orlproducts.com/videoeraser.html#app"},
    "publisher": {"@id": "https://orlproducts.com/#org"}
@@ -330,8 +345,35 @@ footer .copy{color:var(--foot-line);font-size:12.5px;margin:0}
 img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;filter:none!important;mask:none!important;-webkit-mask:none!important;clip-path:none!important;object-fit:contain!important;aspect-ratio:auto!important}
 /* XErase landing: real app media */
 .top nav .cta-s{display:none}
-.hero .wrap{grid-template-columns:1.15fr .85fr}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero .wrap{grid-template-columns:.9fr 1.2fr;gap:44px}
+@media (max-width:900px){.hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero-text{display:contents}
+  .hero .ba{order:1;margin:6px 0 26px}
+  .hero .lede,.hero .cta,.hero-note,.hero .req{order:2}}
+/* hero before/after: one side-by-side video; the right half plays natively, the left half is drawn on a canvas up to the divider */
+.ba{margin:0}
+.ba-stage{--pos:50%;position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0D1713;
+  box-shadow:var(--shadow);touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none}
+.ba-stage:has(.ba-range:focus-visible){outline:3px solid var(--link);outline-offset:3px}
+.ba-stage video{position:absolute;top:0;left:-100%;width:200%;height:100%;display:block}
+.ba-stage canvas,.ba-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ba-poster{object-fit:cover;transition:opacity .3s}
+.ba-poster.gone{opacity:0;pointer-events:none}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.18);pointer-events:none}
+.ba-line span{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,.3);display:grid;place-items:center}
+.ba-line svg{width:20px;height:20px;fill:none;stroke:#1C2622;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ba-tag{position:absolute;top:14px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#fff;padding:5px 10px;border-radius:999px;
+  background:rgba(15,26,22,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none;transition:opacity .2s}
+.ba-tag.before{left:14px}
+.ba-tag.after{right:14px}
+.ba-stage .vtoggle{right:14px;bottom:14px;width:36px;height:36px}
+.ba figcaption{font-size:14px;color:var(--ink-faint);margin:12px 2px 0}
+.ba figcaption b{color:var(--ink-soft)}
+.how-split{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.how-split .steps{grid-template-columns:1fr}
+.how-split .device{width:min(280px,68vw)}
+@media (max-width:900px){.how-split{grid-template-columns:1fr;gap:36px}}
 .hero h1{font-size:clamp(2.1rem,4.6vw,3.3rem)}
 .slogan{font-size:1.25rem;font-weight:700;margin:0 0 10px;color:var(--ink)}
 .slogan em{font-style:normal;color:var(--link)}
@@ -388,7 +430,7 @@ img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;f
 
 <div class="hero">
   <div class="wrap">
-    <div>
+    <div class="hero-text">
       <div class="appid">
         <picture><source srcset="./assets/images/videoeraser/icon-192.webp" type="image/webp"><img src="./assets/images/videoeraser/icon.png" width="60" height="60" alt=""></picture>
         <div><b>Video Eraser &amp; Retouch: XErase</b><span>by ORIENTPRO · Photo &amp; Video</span></div>
@@ -404,14 +446,21 @@ img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;f
       <p class="hero-note">Free to try · No account · Works offline</p>
       <p class="req">Requires iOS 26, iPadOS 26 or macOS 26 and 8 GB of memory (on iPhone: iPhone 15 Pro or later).</p>
     </div>
-    <div class="device">
-      <video class="autoloop" width="590" height="1280" muted playsinline loop controls preload="none"
-        poster="./assets/images/videoeraser/poster-iphone.webp"
-        aria-label="App preview: XErase on iPhone erases a woman walking across a London street. Pick a video, tap once, and she is gone from every frame.">
-        <source src="./assets/videos/videoeraser/iphone-preview.mp4" type="video/mp4">
-      </video>
-      <button class="vtoggle" type="button" hidden aria-label="Pause video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8A.8.8 0 0 0 4 2.2z"/></svg></button>
-    </div>
+    <figure class="ba">
+      <div class="ba-stage">
+        <video muted playsinline loop preload="none" width="2560" height="720" aria-hidden="true" tabindex="-1"
+          data-src-lg="./assets/videos/videoeraser/hero-compare-1280.mp4" data-src-sm="./assets/videos/videoeraser/hero-compare-960.mp4"></video>
+        <canvas width="1280" height="720" aria-hidden="true"></canvas>
+        <img class="ba-poster" src="./assets/images/videoeraser/poster-hero.webp" srcset="./assets/images/videoeraser/poster-hero-960.webp 960w, ./assets/images/videoeraser/poster-hero.webp 1280w"
+          sizes="(max-width:900px) calc(100vw - 32px), 600px" width="1280" height="720" fetchpriority="high"
+          alt="Before and after: on the left, a busy London street corner full of pedestrians; on the right, the same corner with the people erased and a red bus still driving past.">
+        <span class="ba-tag before" aria-hidden="true">Before</span><span class="ba-tag after" aria-hidden="true">After</span>
+        <div class="ba-line" aria-hidden="true"><span><svg viewBox="0 0 20 20"><path d="M7.5 5 3 10l4.5 5M12.5 5 17 10l-4.5 5"/></svg></span></div>
+        <input class="ba-range sr" type="range" min="0" max="100" value="50" aria-label="Before and after divider: drag left to see more of the cleaned street">
+        <button class="vtoggle" type="button" hidden aria-label="Pause video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8A.8.8 0 0 0 4 2.2z"/></svg></button>
+      </div>
+      <figcaption><b>Drag to compare.</b> Pedestrians erased, cars and buses kept.</figcaption>
+    </figure>
   </div>
 </div>
 
@@ -443,11 +492,21 @@ img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;f
       <h2>How to remove someone from a video: Select, Check, Save</h2>
       <p>Every screen has one main button, so you always know what comes next.</p>
     </div>
-    <ol class="steps">
-      <li><h3>Choose a video</h3><p>Pick a clip from Photos or Files. If it is longer than your plan allows, XErase asks which part to work on, with the allowed length already selected.</p></li>
-      <li><h3>Tap what should go</h3><p>One tap selects the whole object: a person, a car, an animal, a sign. XErase follows it through the clip, even when it walks behind something and comes back.</p></li>
-      <li><h3>Check and save</h3><p>The mask is drawn over your video so you can check every frame. Preview the result for free, then save it to Photos or share it.</p></li>
-    </ol>
+    <div class="how-split">
+      <div class="device">
+        <video class="autoloop" width="590" height="1280" muted playsinline loop controls preload="none"
+          poster="./assets/images/videoeraser/poster-iphone.webp"
+          aria-label="App preview: XErase on iPhone erases a woman walking across a London street. Pick a video, tap once, and she is gone from every frame.">
+          <source src="./assets/videos/videoeraser/iphone-preview.mp4" type="video/mp4">
+        </video>
+        <button class="vtoggle" type="button" hidden aria-label="Pause video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8A.8.8 0 0 0 4 2.2z"/></svg></button>
+      </div>
+      <ol class="steps">
+        <li><h3>Choose a video</h3><p>Pick a clip from Photos or Files. If it is longer than your plan allows, XErase asks which part to work on, with the allowed length already selected.</p></li>
+        <li><h3>Tap what should go</h3><p>One tap selects the whole object: a person, a car, an animal, a sign. XErase follows it through the clip, even when it walks behind something and comes back.</p></li>
+        <li><h3>Check and save</h3><p>The mask is drawn over your video so you can check every frame. Preview the result for free, then save it to Photos or share it.</p></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -672,6 +731,74 @@ img[src*="assets/badges/"]{border-radius:0!important;box-shadow:none!important;f
     }
     io.observe(v);
   });
+})();
+</script>
+<script>
+// Hero before/after: the divider drifts by itself until the visitor drags it or uses the arrow keys.
+(function () {
+  var stage = document.querySelector('.ba-stage'); if (!stage) return;
+  var v = stage.querySelector('video'), cv = stage.querySelector('canvas'), cx = cv.getContext('2d');
+  var poster = stage.querySelector('.ba-poster'), range = stage.querySelector('.ba-range'), btn = stage.querySelector('.vtoggle');
+  var tagB = stage.querySelector('.ba-tag.before'), tagA = stage.querySelector('.ba-tag.after');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pos = 50, auto = !reduce, t0 = 0, loaded = false, visible = false, raf = 0;
+  function setPos(p) {
+    pos = Math.max(0, Math.min(100, p));
+    stage.style.setProperty('--pos', pos + '%'); range.value = Math.round(pos);
+    tagB.style.opacity = pos > 14 ? 1 : 0; tagA.style.opacity = pos < 86 ? 1 : 0;
+    draw();
+  }
+  function draw() {
+    if (v.readyState < 2) return;
+    var w = v.videoWidth / 2, h = v.videoHeight;
+    if (cv.width !== w) { cv.width = w; cv.height = h; }
+    cx.clearRect(0, 0, w, h);
+    var cut = Math.round(w * pos / 100);
+    if (cut > 0) cx.drawImage(v, 0, 0, cut, h, 0, 0, cut, h);
+    if (!poster.classList.contains('gone')) poster.classList.add('gone');
+  }
+  function load() {
+    if (loaded) return; loaded = true;
+    var big = stage.clientWidth * Math.min(window.devicePixelRatio || 1, 2) > 1000;
+    v.src = big ? v.dataset.srcLg : v.dataset.srcSm; v.preload = 'auto';
+    v.addEventListener('loadeddata', function () { if (v.paused && v.currentTime < .5) v.currentTime = 1; draw(); });
+    v.addEventListener('seeked', draw);
+  }
+  function tick(now) {
+    raf = 0;
+    if (v.paused) return;
+    if (auto) { if (!t0) t0 = now; setPos(50 + 36 * Math.sin((now - t0) / 8000 * 2 * Math.PI)); } else draw();
+    raf = requestAnimationFrame(tick);
+  }
+  function play() { load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  v.addEventListener('play', function () { if (!raf) raf = requestAnimationFrame(tick); });
+  function stopAuto() { auto = false; }
+  function fromEvent(e) { var r = stage.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width * 100); }
+  var dragging = false;
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('.vtoggle')) return;
+    stopAuto(); load(); dragging = true; stage.setPointerCapture(e.pointerId); fromEvent(e);
+  });
+  stage.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
+  stage.addEventListener('pointerup', function () { dragging = false; });
+  stage.addEventListener('pointercancel', function () { dragging = false; });
+  range.addEventListener('input', function () { stopAuto(); load(); setPos(+range.value); });
+  if (btn) {
+    btn.hidden = false;
+    var sync = function () { var paused = v.paused; btn.classList.toggle('paused', paused); btn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video'); };
+    v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+    btn.addEventListener('click', function () {
+      if (v.paused) { delete v.dataset.userPaused; play(); } else { v.dataset.userPaused = '1'; v.pause(); }
+    });
+  }
+  setPos(50);
+  if (reduce || !('IntersectionObserver' in window)) return; // no autoplay: play button and dragging still work
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      visible = e.isIntersecting;
+      if (visible && !v.dataset.userPaused) play(); else if (!visible) v.pause();
+    });
+  }, { threshold: 0.25 }).observe(stage);
 })();
 </script>
 </body>
