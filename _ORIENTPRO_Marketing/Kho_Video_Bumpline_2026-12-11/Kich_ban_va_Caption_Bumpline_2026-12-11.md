@@ -37,3 +37,6 @@ Cảnh: ~/lumreels/jobs/<jobId>/scene (sinh từ ~/lumreels/_bump_tmp/tpl.html +
 
 ## Sửa 11/12: thay icon ở thẻ kết
 Bản đầu dùng AppIcon trong dự án Xcode (sóng xanh, bản cũ). Đã dựng lại với icon thật trên App Store (máy bay + dải màu nhiễu động, file orlproducts.com/assets/icons/turbulenceforecast.png). Ba bản cũ trên YouTube (1zV9yNiuFMA, Oq8yTgdDr28, 9USIMN8Hs1o) đã chuyển sang Private, bỏ lịch; Sangtn có thể xoá trong Studio.
+
+## FB + IG (hẹn 11/12)
+IG Reel: L01 Mon 21/12, L02 Wed 23/12, L03 Fri 25/12 lúc 1PM ET (01:00 VN hôm sau). FB Reel Orient Pro: L01 Tue 22/12, L02 Thu 24/12, L03 Sat 26/12 lúc 12PM ET (00:00 VN hôm sau). Xem Tuan06_21-27Dec/Lich_dang_21-27Dec.md.
