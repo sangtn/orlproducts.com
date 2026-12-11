@@ -16,7 +16,7 @@
   "category": "Medical",
   "appStore": {
     "id": 6817050346,
-    "url": "https://apps.apple.com/us/app/dicom-viewer-mri-ct-raykin/id6817050346",
+    "url": "https://apps.apple.com/app/dicom-viewer-mri-ct-raykin/id6817050346",
     "bundleId": "com.orientpro.DICOMViewer",
     "version": "1.0",
     "released": "2026-11-16",

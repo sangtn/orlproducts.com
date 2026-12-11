@@ -53,4 +53,4 @@ If the edit keeps flickering where a big group stood, cut that section or crop t
 
 I build XErase at ORIENTPRO. Tap a tourist and the whole person is selected and followed through the clip. The gap is filled with the real background from other frames. Shadows, dust and splashes found with a person can go too, you decide for each one, and a Shadow brush catches any that are left. The free plan removes one object per clip and Pro removes up to four. Everything runs on your iPhone, iPad or Mac (iPhone 15 Pro or later), and nothing is uploaded.
 
-Sources: [NewsGram: removing crowds from travel vlogs frame by frame](https://www.newsgram.com/science/2026/03/19/generative-fill-remove-crowds-2026-travel-vlogs) · [App Store: Remove Unwanted Object, tips on shadows](https://apps.apple.com/us/app/-/id1476135657)
+Sources: [NewsGram: removing crowds from travel vlogs frame by frame](https://www.newsgram.com/science/2026/03/19/generative-fill-remove-crowds-2026-travel-vlogs) · [App Store: Remove Unwanted Object, tips on shadows](https://apps.apple.com/app/-/id1476135657)

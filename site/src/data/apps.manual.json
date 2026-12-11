@@ -27,7 +27,7 @@
     {
       "slug": "raykin",
       "appStoreId": 6817050346,
-      "appStoreUrl": "https://apps.apple.com/us/app/dicom-viewer-mri-ct-raykin/id6817050346",
+      "appStoreUrl": "https://apps.apple.com/app/dicom-viewer-mri-ct-raykin/id6817050346",
       "playPackage": "com.orientpro.dicomviewer",
       "web": {
         "landing": "/raykin.html",
