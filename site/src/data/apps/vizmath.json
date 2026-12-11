@@ -59,8 +59,8 @@
     "package": "com.orientpro.vizmath",
     "url": "https://play.google.com/store/apps/details?id=com.orientpro.vizmath",
     "ads": true,
-    "inAppPurchases": false,
-    "updated": "2026-10-27"
+    "inAppPurchases": true,
+    "updated": "2026-12-07"
   },
   "androidStatus": "live",
   "platforms": {
