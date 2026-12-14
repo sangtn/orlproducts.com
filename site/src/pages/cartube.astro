@@ -16,7 +16,7 @@ const M = '/assets/apps/cartube';
 const path = '/cartube.html';
 
 const title = 'CarTube TV: Car Video Player & Cast to TV for Android';
-const description = 'Play your own videos on your car screen while parked, or cast them from your phone to a Chromecast TV. No ads, no account. For Android and Google built-in cars.';
+const description = 'Play your own videos on your car screen while parked, or cast them from your phone to a Chromecast TV. No account needed. For Android and Google built-in cars.';
 
 const looks = [
   { img: 'road-sign', h: 'Road sign', p: 'Clear, with big buttons.', alt: 'CarTube TV home in the Road sign look on an Android phone: a large blue card to continue the last video' },
@@ -31,9 +31,10 @@ const faq: [string, string][] = [
   ['Which cars does CarTube TV work in?', 'Cars with Google built-in (Android Automotive OS), where Google Play in the car offers the app. Whether your car gives apps a file picker or a USB port depends on the car maker. Video links also work in cars that have neither.'],
   ['Does it work with Android Auto?', 'No. Android Auto shows apps from your phone on the car screen, and CarTube TV does not appear there. It runs on the car itself when the car has Google built-in, and on Android phones and tablets.'],
   ['Can it play YouTube or other streaming services?', 'No. CarTube TV has no videos of its own and does not play or download videos from YouTube or other video services. It is not affiliated with them. It plays your own files and direct links you have the right to watch.'],
-  ['How do I cast my own videos to a Chromecast?', 'Put your phone or tablet and your TV on the same Wi-Fi, open a video in CarTube TV, tap the Cast button and choose your TV. Your phone becomes the remote. Casting is available on phones and tablets, not in cars.'],
+  ['How do I cast my own videos to a Chromecast?', 'Put your phone or tablet and your TV on the same Wi-Fi, open a video in CarTube TV, tap the Cast button and choose your TV. Your phone becomes the remote. Casting is part of CarTube TV Pro, which you can also unlock for 24 hours by watching an ad. It is available on phones and tablets, not in cars.'],
   ['Which video and subtitle formats work?', 'MP4 with H.264 plays on most cars and TVs. Other formats depend on your device. Subtitles can be SRT, VTT, ASS or TTML; on the TV, SRT, VTT and ASS.'],
-  ['Is it free?', 'Yes. CarTube TV is free, with no ads, no in-app purchases and no account.'],
+  ['Is it free?', 'Yes. Playing videos is free, with a library of up to 20 videos and ads on phones and tablets. There are no ads in cars. Optional CarTube TV Pro removes the ads, adds casting and keeps as many videos as you like.'],
+  ['What is CarTube TV Pro?', 'A weekly, monthly or yearly subscription, or a single purchase for life, through Google Play. On phones and tablets you can also watch one ad to unlock Pro for 24 hours. The app shows the price in your currency before you buy, and you can cancel a subscription at any time in Google Play.'],
   ['When can I install it?', play ? 'Now. CarTube TV is on Google Play.' : 'CarTube TV is coming to Google Play. This page will link to it as soon as it is live.'],
 ];
 
@@ -76,7 +77,7 @@ const set = (n: string, a: number, b: number) => ({ src: `${M}/${n}-${a}.webp`, 
     <div>
       <p class="ct-name"><img src="/assets/icons/cartube.png" alt="CarTube TV app icon" width="56" height="56" /><span>CarTube TV</span></p>
       <h1 id="ct-title">Play your own videos in the car, while parked</h1>
-      <p class="ct-lead">A free video player for cars with Google built-in and for Android phones, with casting to your TV at home.</p>
+      <p class="ct-lead">A free video player for cars with Google built-in and for Android phones, with Pro casting to your TV at home.</p>
       {play
         ? <a class="ct-store" href={play.url} aria-label="Get CarTube TV on Google Play"><img src="/assets/badges/google-play-en.png" alt="Get it on Google Play" width="168" height="50" /></a>
         : <p class="ct-soon">Coming soon to Google Play</p>}
@@ -112,7 +113,7 @@ const set = (n: string, a: number, b: number) => ({ src: `${M}/${n}-${a}.webp`, 
     <div class="op-wrap ct-cast">
       <div>
         <h2 id="ct-cast">Cast videos from your phone to your TV</h2>
-        <p class="ct-sub">Choose a Chromecast or a TV with Google Cast on the same Wi-Fi. Your phone is the remote, and your subtitles go to the TV too.</p>
+        <p class="ct-sub">Choose a Chromecast or a TV with Google Cast on the same Wi-Fi. Your phone is the remote, and your subtitles go to the TV too. Casting is part of Pro; one ad unlocks it for 24 hours.</p>
         <p class="ct-sub">The video goes over your own Wi-Fi, not through a server of ours.</p>
       </div>
       <img class="ct-screen" {...set('tablet-player', 800, 1600)} sizes="(max-width: 860px) 92vw, 640px" width="1600" height="900" alt="CarTube TV player on an Android tablet with Cast, subtitles, picture size and settings buttons" loading="lazy" decoding="async" />
@@ -139,8 +140,8 @@ const set = (n: string, a: number, b: number) => ({ src: `${M}/${n}-${a}.webp`, 
 
   <section class="op-wrap ct-sec ct-facts" aria-label="Privacy and languages">
     <article>
-      <h2>No account, no ads</h2>
-      <p>Your library and watch history stay on your device, and we run no analytics. Casting uses Google’s Cast service, which receives anonymous technical data.</p>
+      <h2>No account, no ads in cars</h2>
+      <p>Your library and watch history stay on your device, and we run no analytics. On phones and tablets, Google AdMob shows ads unless you have Pro. Casting uses Google’s Cast service, which receives anonymous technical data.</p>
       <a class="op-button op-button--secondary" href={app.web.privacy}>Privacy policy</a>
     </article>
     <article>
