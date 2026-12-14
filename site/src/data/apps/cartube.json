@@ -1,0 +1,51 @@
+{
+  "_generated": "by tools/sync_store_data.py — edit apps.manual.json instead",
+  "slug": "cartube",
+  "name": "CarTube TV: Car Player & Cast",
+  "subtitle": "Your own videos, parked or on TV",
+  "brand": "CarTube TV",
+  "tagline": "Car Player & Cast to TV",
+  "group": "current",
+  "priority": false,
+  "accent": {
+    "base": "#19C134",
+    "ink": "#118223",
+    "inkDark": "#19C134",
+    "on": "#1B1814"
+  },
+  "category": "Video Players & Editors",
+  "appStore": null,
+  "iosStatus": null,
+  "googlePlay": null,
+  "androidStatus": "in-progress",
+  "platforms": {
+    "android": false,
+    "wearOs": false
+  },
+  "surfaces": {
+    "widgets": false,
+    "liveActivities": false,
+    "dynamicIsland": false,
+    "controlCenter": false,
+    "standBy": false,
+    "complications": false,
+    "siri": false,
+    "shortcuts": false,
+    "spotlight": false,
+    "iCloud": false,
+    "carPlay": false
+  },
+  "web": {
+    "landing": "/cartube.html",
+    "privacy": "/cartube-privacy.html",
+    "terms": null,
+    "support": "/cartube-support.html"
+  },
+  "generatePage": false,
+  "generateSupport": false,
+  "contentLang": "en",
+  "metaDescription": "Play your own videos on your car screen while parked, or cast them from your phone to a Chromecast TV. No ads, no account. For Android and Google built-in cars.",
+  "description": "",
+  "screenshots": {},
+  "issues": []
+}

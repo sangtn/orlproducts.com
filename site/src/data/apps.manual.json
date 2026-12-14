@@ -148,6 +148,33 @@
       "tagline": "Speedometer & Car Widgets"
     },
     {
+      "slug": "cartube",
+      "appStoreId": null,
+      "playPackage": "com.orientpro.cartube",
+      "web": {
+        "landing": "/cartube.html",
+        "privacy": "/cartube-privacy.html",
+        "terms": null,
+        "support": "/cartube-support.html"
+      },
+      "priority": false,
+      "group": "current",
+      "accent": "#19C134",
+      "iosStatus": null,
+      "androidStatus": "in-progress",
+      "name": "CarTube TV: Car Player & Cast",
+      "subtitle": "Your own videos, parked or on TV",
+      "category": "Video Players & Editors",
+      "accentInk": "#118223",
+      "accentInkDark": "#19C134",
+      "accentOn": "#1B1814",
+      "generatePage": false,
+      "brand": "CarTube TV",
+      "tagline": "Car Player & Cast to TV",
+      "playMinimumOs": "10",
+      "metaDescription": "Play your own videos on your car screen while parked, or cast them from your phone to a Chromecast TV. No ads, no account. For Android and Google built-in cars."
+    },
+    {
       "slug": "origamilearn",
       "appStoreId": 6817002288,
       "playPackage": null,
