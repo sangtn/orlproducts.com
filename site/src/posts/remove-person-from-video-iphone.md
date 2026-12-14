@@ -56,6 +56,6 @@ Remove people from your own footage. Removing someone else's watermark or logo f
 
 ## How XErase does it
 
-I build XErase at ORIENTPRO for exactly this. You tap what should go and the whole object is selected. XErase follows it through the clip and asks about the moments it comes back. It fills the gap with the real background from other frames. Shadows, dust and splashes can go with it, and a brush fixes any spot it missed. Selecting, tracking and filling all run on your iPhone, iPad or Mac, so your video isn't uploaded. It needs iOS 26 and an iPhone 15 Pro or later, because the on-device models need 8 GB of memory. Previews are free; the free plan on iPhone and iPad shows non-personalized ads.
+I build XErase at ORIENTPRO for exactly this. You tap what should go and the whole object is selected. XErase follows it through the clip and asks about the moments it comes back. It fills the gap with the real background from other frames. Shadows, dust and splashes can go with it, and a brush fixes any spot it missed. Selecting, tracking and filling all run on your iPhone, iPad or Mac, so your video isn't uploaded. It needs iOS 26 and an iPhone 15 Pro or later, because the on-device models need 8 GB of memory. Previews are free; the free plan on iPhone and iPad shows ads, which are personalized only if you allow tracking.
 
 Sources: [Apple Community: Clean Up not available](https://discussions.apple.com/thread/256087400) · [Apple Community: deleting objects from photos](https://discussions.apple.com/thread/256058701)
