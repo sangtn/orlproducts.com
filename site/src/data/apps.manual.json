@@ -75,7 +75,7 @@
     },
     {
       "slug": "omnidoc",
-      "appStoreId": null,
+      "appStoreId": 6822336174,
       "playPackage": "com.orientpro.omnidoc",
       "web": {
         "landing": null,
@@ -86,7 +86,6 @@
       "priority": true,
       "group": "current",
       "accent": "#3E98FA",
-      "iosStatus": "in-review",
       "name": "OmniDoc: Meeting & Class Notes",
       "subtitle": null,
       "category": "Productivity",
