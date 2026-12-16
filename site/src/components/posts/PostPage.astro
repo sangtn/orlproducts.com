@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import StoreBadges from '../StoreBadges.astro';
 import PostCard from './PostCard.astro';
-import { SECTION, livePosts, postDate, postUrl, type Post } from '../../lib/posts';
+import { SECTION, livePosts, postDate, postUrl, relatedPosts, type Post } from '../../lib/posts';
 import { bySlug, shortName } from '../../lib/apps';
 
 interface Props { post: Post }
@@ -18,7 +18,7 @@ const app = d.app ? bySlug(d.app) : undefined;
 const name = app ? shortName(app) : undefined;
 const appPath = app ? `/${app.slug}.html` : undefined;
 const updated = d.updated ?? d.published;
-const more = (await livePosts()).filter((p) => p.id !== post.id && (d.app ? p.data.app === d.app : p.data.kind === d.kind)).slice(0, 3);
+const more = relatedPosts(post, await livePosts());
 const ogImage = d.ogImage ?? app?.screenshots?.iphone?.[0] ?? app?.screenshots?.android?.[0] ?? '/assets/images/favicon.png';
 
 const crumbs: [string, string][] = [['ORIENTPRO', '/'], [section.name, `/${section.path}.html`], [d.title, path]];
@@ -117,7 +117,7 @@ const isVideo = /\.(mp4|webm)$/.test(d.hero);
         )}
         {more.length > 0 && (
           <>
-            <h2 class="op-post__moretitle">{name ? `More about ${name}` : `More ${section.name.toLowerCase()}`}</h2>
+            <h2 class="op-post__moretitle">Read next</h2>
             <ul class="op-post__more">{more.map((p) => <li><PostCard post={p} /></li>)}</ul>
           </>
         )}

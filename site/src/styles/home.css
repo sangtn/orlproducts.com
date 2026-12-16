@@ -94,6 +94,8 @@
 .home-pillars .op-pillars > div { padding: var(--space-5); border-radius: var(--radius-lg); background: var(--paper-2); }
 
 /* Community: one ink band (inverts in dark mode with the tokens) */
+.home-guides { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.home-guides__all { margin-top: var(--space-4); font-weight: var(--weight-bold); }
 .home-community { margin-block: var(--space-8) var(--space-6); padding: var(--space-7) var(--space-6); border-radius: var(--radius-xl); text-align: center; background: var(--ink); color: var(--paper); }
 .home-community p { margin-inline: auto; color: color-mix(in oklab, var(--paper) 75%, var(--ink)); }
 

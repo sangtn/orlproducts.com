@@ -78,12 +78,19 @@ const appData = Object.fromEntries(readdirSync(join(siteDir, 'src/data/apps')).m
   const a = JSON.parse(readFileSync(join(siteDir, 'src/data/apps', f), 'utf8'));
   return [`${a.slug}.html`, a.appStore?.updated ?? a.googlePlay?.updated];
 }));
+// Guides and blog posts: lastmod is the post's own updated (or published) date
+const postsDir = join(siteDir, 'src/posts');
+const postData = Object.fromEntries(readdirSync(postsDir).filter((f) => f.endsWith('.md')).map((f) => {
+  const head = readFileSync(join(postsDir, f), 'utf8').split(/^---\s*$/m)[1] ?? '';
+  const get = (k) => head.match(new RegExp(`^${k}:\\s*['"]?(\\d{4}-\\d{2}-\\d{2})`, 'm'))?.[1];
+  return [`${/^kind:\s*blog/m.test(head) ? 'blog' : 'guides'}/${f.replace(/\.md$/, '.html')}`, get('updated') ?? get('published')];
+}));
 const pages = walk(dist).filter((f) => f.endsWith('.html')).map((f) => relative(dist, f))
   .filter((p) => p !== '404.html' && !/^google[0-9a-f]+\.html$/.test(p) && (!p.includes('/') || /^[a-z]{2}(-[A-Za-z]{2,4})?\/[^/]+\.html$/.test(p) || /^(guides|blog)\/[^/]+\.html$/.test(p)))
   .sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
 const urls = pages.map((p) => {
   const loc = p === 'index.html' ? `${SITE}/` : `${SITE}/${p}`;
-  const lastmod = (generated.has(p) && appData[p]) || oldLastmod[loc] || appData[p];
+  const lastmod = (generated.has(p) && appData[p]) || postData[p] || oldLastmod[loc] || appData[p];
   return `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
 });
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);

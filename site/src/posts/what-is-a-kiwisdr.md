@@ -33,7 +33,7 @@ The KiwiSDR was designed as an open, low-cost board that plugs into a small sing
 1. Open the public list or map and pick a receiver near the station you want to hear, not near you.
 2. Check the frequency range and how many users are on it.
 3. Type a frequency in kHz, choose AM for broadcasters or USB/LSB for hams, and adjust the passband.
-4. Watch the waterfall. Signals show as bright traces, so you can see a station before you tune to it.
+4. Watch the waterfall. Signals show as bright traces, so you can see a station before you tune to it. If the waterfall is empty, check [which shortwave bands are open now](/guides/which-shortwave-bands-are-open-now.html).
 5. Close the tab when you're finished.
 
 ## Etiquette
@@ -52,6 +52,6 @@ These are private radios shared for free. Respect time limits, use one tab per r
 
 ## From your phone
 
-Browsers work, but a phone screen is small for a waterfall and audio stops when you switch apps. I build GlobalSDR at ORIENTPRO to fix that on iPhone and iPad: type a frequency and it connects to a free receiver that covers it, shows what's scheduled there right now, draws the waterfall natively and keeps playing in the background. It opens one connection at a time and releases the slot when you stop.
+Browsers work, but a phone screen is small for a waterfall and audio stops when you switch apps. I build GlobalSDR at ORIENTPRO to fix that on iPhone and iPad: type a frequency and it connects to a free receiver that covers it, shows what's scheduled there right now, draws the waterfall natively and keeps playing in the background. There's a longer walkthrough in [how to listen to shortwave radio on iPhone](/guides/listen-to-shortwave-radio-on-iphone.html). It opens one connection at a time and releases the slot when you stop.
 
 Sources: [KiwiSDR public receiver list](http://rx.kiwisdr.com/) · [KiwiSDR project](http://kiwisdr.com/) · [rtl-sdr.com: Radio Silence, an iOS app for public KiwiSDRs](https://www.rtl-sdr.com/radio-silence-a-native-ios-app-for-listening-to-public-kiwisdrs)

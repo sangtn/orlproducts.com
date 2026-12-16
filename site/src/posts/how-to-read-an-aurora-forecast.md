@@ -59,6 +59,6 @@ The 30-minute forecast (NOAA's OVATION model) is good. The three-day Kp forecast
 
 ## Photographing it with an iPhone
 
-Use Night mode on a tripod or a steady surface, and let the exposure run for several seconds. For more control, a manual camera app at ISO 1600 to 3200 and a 2 to 4 second shutter is a good start for a moderate display; shorten the shutter if the aurora is moving fast. Your phone often sees color your eyes don't.
+Use Night mode on a tripod or a steady surface, and let the exposure run for several seconds. For more control, a manual camera app at ISO 1600 to 3200 and a 2 to 4 second shutter is a good start for a moderate display; shorten the shutter if the aurora is moving fast. Your phone often sees color your eyes don't. The full list of settings, and what to do when the photo is green mush, is in [how to photograph the northern lights with an iPhone](/guides/photograph-northern-lights-iphone.html).
 
 Sources: [NOAA SWPC Aurora Dashboard](https://www.swpc.noaa.gov/communities/aurora-dashboard-experimental) · [NOAA SWPC: tips on viewing the aurora](https://www.swpc.noaa.gov/content/tips-viewing-aurora) · [NOAA NCEI: chasing the northern lights](https://www.ncei.noaa.gov/news/chasing-northern-lights)

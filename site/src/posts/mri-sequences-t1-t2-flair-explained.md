@@ -24,7 +24,7 @@ faq:
 
 **Short answer:** each MRI sequence asks the same tissue a different question. On **T1**, fluid is dark and fat is bright, so it's good for anatomy. On **T2**, fluid is bright, so swelling and fluid stand out. **FLAIR** is T2 with free fluid switched off, so it's dark again and things next to it show up. **DWI** shows where water molecules can't move freely, which is why it appears in stroke workups. Seeing a bright or dark spot yourself doesn't tell you what it means. That's what the radiologist's report is for.
 
-A lot of people are handed a CD at a year-end appointment, open it at home, and find a dozen folders with names like "AX T2 FLAIR" or "SAG T1 MPRAGE". This post is about what those names mean, not what your scan shows.
+A lot of people are handed a CD at a year-end appointment, open it at home, and find a dozen folders with names like "AX T2 FLAIR" or "SAG T1 MPRAGE". This post is about what those names mean, not what your scan shows. If the disc won't open at all, start with [how to open a hospital MRI CD on a Mac or iPhone](/guides/open-mri-cd-on-mac-or-iphone.html), and before you send the files to anyone, read [how to share a scan without your personal details](/guides/share-mri-for-second-opinion-privately.html).
 
 ## The common sequences
 

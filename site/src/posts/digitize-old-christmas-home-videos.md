@@ -49,7 +49,7 @@ On r/VHS and r/camcorders the same advice comes up: a service is easiest for a b
 
 ## Restore a copy, not the master
 
-Restoration is where old footage starts to look watchable again: fixing combed, jerky motion from interlacing, colour that has faded or bleeds, the torn band at the bottom of VHS frames, grain and shake. Resizing to 4K isn't restoration. Most VHS holds about 240 to 250 lines of real detail, so 1080p is usually the honest finish.
+Restoration is where old footage starts to look watchable again: fixing combed, jerky motion from interlacing, colour that has faded or bleeds, the torn band at the bottom of VHS frames, grain and shake. Resizing to 4K isn't restoration. Most VHS holds about 240 to 250 lines of real detail, so 1080p is usually the honest finish. The step-by-step version is in [how to restore old VHS home videos](/guides/restore-vhs-home-videos-iphone.html), and I wrote about [why our upscaler says when 4K won't help](/blog/why-our-video-upscaler-says-4k-wont-help.html).
 
 <figure class="op-shot"><img src="/assets/apps/videoupscale/iphone-04.webp" alt="Video Upscale clip screen saying it found 2 things to fix, grain in the picture and blotches in the colour, before anything changes" loading="lazy" width="390" height="847"><figcaption>Video Upscale names what's wrong before it changes anything.</figcaption></figure>
 

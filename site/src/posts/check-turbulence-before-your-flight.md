@@ -35,12 +35,12 @@ Holiday travel brings a wave of these questions. On r/SouthwestAirlines a nervou
 | PIREPs | Reports from pilots of what they actually felt, where and when |
 | Jet stream and storm maps | The usual causes of bumps over oceans and continents |
 
-Apps package these for passengers. The good ones show where each number came from and how old it is.
+Apps package these for passengers. The good ones show where each number came from and how old it is. For what they get right and why they miss, see [are turbulence forecast apps accurate?](/guides/are-turbulence-forecast-apps-accurate.html) If your route crosses the Rockies, Alps or Andes, read [why it's so bumpy over mountains](/guides/why-turbulence-over-mountains.html) first.
 
 ## How to read it without panicking
 
 1. **Look at the length, not just the colour.** Ten minutes of light chop on a seven-hour flight is a normal flight.
-2. **"Moderate" sounds worse than it is.** For passengers it usually means drinks wobble and walking is awkward. It doesn't mean danger.
+2. **"Moderate" sounds worse than it is.** For passengers it usually means drinks wobble and walking is awkward. It doesn't mean danger, and [the plane isn't dropping the way it feels](/guides/does-turbulence-make-a-plane-drop.html).
 3. **Expect changes.** Crews pick altitudes on the day. A rough patch on Tuesday's forecast may be gone by the time you fly.
 4. **Check twice, not twenty times.** The night before and the morning of is plenty. Refreshing all day feeds the worry.
 

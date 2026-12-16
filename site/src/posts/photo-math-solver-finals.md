@@ -36,7 +36,7 @@ Psychologists call the trap "fluency": reading a clean worked solution feels lik
 
 ## When a picture helps more than steps
 
-Some mistakes are about meaning, not algebra. Graph the function and look: where the derivative is zero, why the area comes out negative, what a saddle point is. Seeing it once often fixes a mistake that reading steps never will.
+Some mistakes are about meaning, not algebra. Graph the function and look: where the derivative is zero, why the area comes out negative, what a saddle point is. Seeing it once often fixes a mistake that reading steps never will. For surfaces and partial derivatives, see [how to visualize 3D graphs for multivariable calculus](/guides/visualize-3d-graphs-multivariable-calculus.html).
 
 ## On exams
 

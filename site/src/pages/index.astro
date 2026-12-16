@@ -9,6 +9,8 @@ import DeveloperBadges from '../components/DeveloperBadges.astro';
 import { site, apps, current, legacy, featured, stats, cleanShot, poster, frameFor, pageUrl, shortName, TELEGRAM, spotlight, showSpotlight } from '../lib/home';
 import { bySlug } from '../lib/apps';
 import { tagline, isNew } from '../lib/apps';
+import PostCard from '../components/posts/PostCard.astro';
+import { livePosts } from '../lib/posts';
 import '../styles/home.css';
 
 const wall = [...apps].sort((a, b) => a.slug.localeCompare(b.slug));
@@ -16,6 +18,8 @@ const wall = [...apps].sort((a, b) => a.slug.localeCompare(b.slug));
 const REELS = 6;
 const REEL_SECONDS = [46, 38, 52, 42, 56, 40];
 const reels = Array.from({ length: REELS }, (_, c) => wall.filter((_, i) => i % REELS === c));
+// Newest guide for each app, so the homepage links to a wide spread of guides
+const guides = (await livePosts()).filter((p) => p.data.kind === 'guide').filter((p, i, list) => list.findIndex((x) => x.data.app === p.data.app) === i).slice(0, 9);
 const spot = showSpotlight ? bySlug(spotlight.slug) : null;
 ---
 <Base
@@ -96,6 +100,14 @@ const spot = showSpotlight ? bySlug(spotlight.slug) : null;
         ))}
       </div>
     </section>
+
+    {guides.length > 0 && (
+      <section class="home-section" aria-labelledby="guides">
+        <h2 id="guides">Guides from the developer</h2>
+        <ul class="home-guides">{guides.map((p) => <li><PostCard post={p} /></li>)}</ul>
+        <p class="home-guides__all"><a href="/guides.html">All guides →</a></p>
+      </section>
+    )}
 
     <section class="home-section" aria-labelledby="current">
       <h2 id="current">All current apps</h2>

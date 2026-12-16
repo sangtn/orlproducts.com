@@ -48,7 +48,7 @@ December has the longest nights of the year across the northern hemisphere, so i
 
 ## Before you go out
 
-A Kp number alone won't tell you if you'll see anything where you are. Check three more things: clouds over your spot in the next hour, whether it's properly dark yet, and the moon. Many photographers on r/VisitingIceland compare two weather apps to find a gap in the clouds before they drive anywhere.
+A Kp number alone won't tell you if you'll see anything where you are. Check three more things: clouds over your spot in the next hour, whether it's properly dark yet, and the moon. Here is [how to read an aurora forecast](/guides/how-to-read-an-aurora-forecast.html), including Bz, the number that moves first. Many photographers on r/VisitingIceland compare two weather apps to find a gap in the clouds before they drive anywhere.
 
 <figure class="op-shot"><img src="/assets/apps/aurora/iphone-04.webp" alt="Auroline Shoot screen for iPhone: ISO 2000, 4 second shutter, f/1.6, white balance 3800 K, manual focus and ProRAW" loading="lazy" width="390" height="845"><figcaption>Auroline's Shoot screen works the numbers out for tonight's display.</figcaption></figure>
 
