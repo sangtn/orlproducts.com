@@ -27,10 +27,7 @@
       "vi"
     ],
     "price": "Free",
-    "rating": {
-      "value": 5,
-      "count": 1
-    },
+    "rating": null,
     "contentRating": "4+",
     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9a/d9/e5/9ad9e5ce-3a14-47c5-37ad-dd7195a0bd4b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
     "developerWebsite": "https://orlproducts.pages.dev/",
