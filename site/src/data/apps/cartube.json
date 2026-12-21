@@ -16,10 +16,17 @@
   "category": "Video Players & Editors",
   "appStore": null,
   "iosStatus": null,
-  "googlePlay": null,
-  "androidStatus": "in-progress",
+  "googlePlay": {
+    "package": "com.orientpro.cartube",
+    "url": "https://play.google.com/store/apps/details?id=com.orientpro.cartube",
+    "minimumOs": "10",
+    "ads": true,
+    "inAppPurchases": true,
+    "updated": "2026-12-14"
+  },
+  "androidStatus": "live",
   "platforms": {
-    "android": false,
+    "android": true,
     "wearOs": false
   },
   "surfaces": {
@@ -45,7 +52,7 @@
   "generateSupport": false,
   "contentLang": "en",
   "metaDescription": "Play your own videos on your car screen while parked, or cast them from your phone to a Chromecast TV. No account needed. For Android and Google built-in cars.",
-  "description": "",
+  "description": "Waiting at a charger, at school pickup or for a ferry? CarTube TV plays your own videos on your car's screen while you are parked. At home, send the same videos from your phone or tablet to a Chromecast with CarTube TV Pro.\n\nYou bring the videos. CarTube TV plays them with big buttons, clear text and your place saved.\n\nMADE FOR THE TIME YOU HAVE\n• Tell the app how long you are parked: 15, 30 or 45 minutes, or an hour\n• See the videos that fit, or continue the one you started\n• Every video remembers where you stopped\n\nYOUR OWN VIDEOS\n• Add single files or a whole folder, including a USB drive where your device supports it\n• Add a direct HTTPS link to a video file or an HLS stream you have the right to watch\n• Sort and search your library, and see what is in progress\n• Files stay where they are. Removing a video from the library never deletes the file\n\nA PLAYER THAT IS EASY TO USE\n• Large play, back 10 seconds and forward 10 seconds buttons\n• Subtitles: SRT, VTT, ASS and TTML, in three sizes. Subtitle files with the same name are added with the folder\n• Choose the audio track, the speed and how the picture fills the screen\n• Works with touch, and with the rotary knob of cars that have one\n\nCAST TO YOUR TV (PHONES AND TABLETS, PART OF PRO)\n• Pick your Chromecast or TV with Google Cast on the same Wi-Fi\n• Use your phone as the remote: pause, skip, change the video\n• Your subtitles go to the TV too (SRT, VTT and ASS)\n• The video goes over your Wi-Fi, not through a server of ours\n\nTHREE LOOKS, 14 LANGUAGES\n• Road sign: clear, with big buttons\n• Drive-in: big pictures, like a cinema\n• Break time: starts with the time you have\n• Each in light and dark. Change the look and the language at any time in Settings\n• English, German, French, Spanish, Italian, Dutch, Swedish, Norwegian, Danish, Finnish, Japanese, Korean, Traditional Chinese and Vietnamese\n\nPARKED ONLY, BY DESIGN\nIn a car, video plays only while the car itself reports that it is allowed. When you start driving, the video pauses and your place is saved. It never starts again by itself. There is no way to turn this off.\n\nFREE AND PRO\nThe free version has the whole player, every look and language, and a library of up to 20 videos. On phones and tablets it shows ads. There are never ads in cars.\nCarTube TV Pro removes the ads, adds casting to your TV and has no library limit. Choose a weekly, monthly or yearly subscription, or pay once for lifetime use. On a phone or tablet you can also watch an ad for 24 hours of Pro. Subscriptions renew automatically until you cancel in Google Play.\n\nPRIVATE\nNo account and no analytics of ours. Your library and history stay on your device. Google's ads and Cast services receive some technical data; the privacy policy explains which.\n\nGOOD TO KNOW\n• For cars with Google built-in (Android Automotive OS), where Google Play offers the app, and for Android phones and tablets\n• It does not appear in Android Auto\n• CarTube TV has no videos of its own and does not play or download videos from YouTube or other video services. It is not affiliated with them\n• MP4 with H.264 plays on most cars and TVs. Other formats depend on your device\n• Not every car has a file picker or a USB port that apps can use. Links still work there\n\nQuestions or ideas? Write to info@orlproducts.com\n\nChromecast, Google Cast, Android and YouTube are trademarks of Google LLC.",
   "screenshots": {},
   "issues": []
 }
