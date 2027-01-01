@@ -22,8 +22,10 @@ const rating = store.rating;
 const ratingText = rating && rating.count > 0 ? rating.value.toFixed(1) : null;
 const updated = new Date(store.updated).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' });
 
-const title = 'GlobalSDR — Live Shortwave Radio for iPhone & Android';
-const description = 'Tune 1,300+ real KiwiSDR and OpenWebRX receivers from iPhone, Apple Watch, Android and Wear OS. Live waterfall, on-air schedule, NOAA band conditions.';
+const title = 'GlobalSDR — Live Shortwave Radio for iPhone, CarPlay & Android';
+const description = 'Tune 1,300+ real KiwiSDR and OpenWebRX receivers from iPhone, CarPlay, Apple Watch and Android. Live waterfall, on-air schedule, NOAA band conditions.';
+// 1.2 adds CarPlay and seven Apple Watch faces; the store data still says 1.1 until the sync picks it up.
+const iosVersion = Number(store.version) >= 1.2 ? store.version : '1.2';
 
 const versions: [string, string][] = [['en', '/globalsdr.html'], ...translatedLangs(app.slug).filter((l) => l !== 'en').map((l) => [l, `/${l}/globalsdr.html`] as [string, string])];
 const alternates: [string, string][] = versions.length > 1 ? [...versions, ['x-default', '/globalsdr.html']] : [];
@@ -45,7 +47,7 @@ const stats: [string, string][] = [
   ['2', 'SDR networks'],
   ['6', 'demodulation modes'],
   ['8', 'app languages'],
-  ['5', 'platforms, from iPhone to Wear OS'],
+  ['6', 'screens, from iPhone to CarPlay'],
 ];
 
 const features = [
@@ -86,6 +88,27 @@ const features = [
   },
 ];
 
+// App Store screenshots for 1.2 (Final_2027), captions as on the store
+const gallery = [
+  { h: 'Hear the world’s radio, live', p: 'Real receivers. No antenna needed.', alt: 'GlobalSDR console tuned to WRMI Radio Miami International on 9395 kHz AM with a live spectrum and waterfall' },
+  { h: 'Watch the signal as you tune', p: 'A native spectrum and waterfall', alt: 'GlobalSDR tuned to WWCR 3 Nashville on 4840 kHz with a tall live waterfall' },
+  { h: 'Know what’s on air now', p: 'A live schedule that works offline', alt: 'Now on air worldwide: 382 transmissions, with Shortwave Australia on 2310 kHz and Listen buttons' },
+  { h: 'Pick a receiver on the map', p: 'Hundreds to choose from', alt: 'Map of volunteer SDR receivers across North America and the North Atlantic with the day and night line' },
+  { h: 'Find the bands that are open', p: 'Live space weather, band by band', alt: 'Band conditions: good on 80 to 40 m at night, Kp 3.3, solar flux 109, greyline in 6 h' },
+  { h: 'Now on CarPlay', p: 'Your channels and player on the road', alt: 'GlobalSDR on CarPlay: a channel list with WWV and WRMI and a now playing screen with a tuning dial' },
+  { h: 'Seven looks for your wrist', p: 'Pick a display to match your mood', alt: 'Three GlobalSDR Apple Watch faces: Nixie tubes, a signal meter and a tuning dial on 9395 kHz' },
+  { h: 'Save it, scan it, log it', p: 'Channels, scan groups and a logbook', alt: 'Memory channels: 15000 kHz WWV, 9395 WRMI, 7490 WBCQ, 8992 HF-GCS, 6604 New York Volmet' },
+];
+
+const faces = [
+  { n: 'Nixie tubes', d: 'Glowing digits, like a 1970s counter', img: 1 },
+  { n: 'Signal meter', d: 'An analog needle for signal strength', img: 2 },
+  { n: 'Tuning dial', d: 'A slide-rule scale, like an old tuner', img: 3 },
+  { n: 'Rotary knob', d: 'A round scale above the frequency', img: 4 },
+  { n: 'Big digits', d: 'The frequency, readable at arm’s length', img: 5 },
+  { n: 'Night red', d: 'Dim red for dark rooms and night skies', img: 6 },
+];
+
 const poses = [
   { k: 'Open', img: 1, alt: 'iPhone Duo open: GlobalSDR console beside the live “Now on air worldwide” schedule' },
   { k: 'Book', img: 2, alt: 'iPhone Duo half open like a book: console on the left page, schedule on the right' },
@@ -116,7 +139,8 @@ const surfaces = [
   { t: 'Widgets', d: 'Now listening, band conditions and one-tap channels on the Home Screen.', i: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
   { t: 'Control Center', d: 'Play, stop and step channels without opening the app.', i: 'M5 8h14M5 16h14M9 5v6M15 13v6' },
   { t: 'Siri & Shortcuts', d: 'Tune a frequency, start a scan or open conditions by voice or automation.', i: 'M12 4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3ZM6 12a6 6 0 0 0 12 0M12 18v3' },
-  { t: 'Apple Watch remote', d: 'Tune with the Digital Crown, jump channels and check conditions on your wrist.', i: 'M8 3h8l1 4v10l-1 4H8l-1-4V7zM12 9v3l2 1' },
+  { t: 'CarPlay', d: 'Channels, On air, Receivers and Scan on the car screen, with a now playing dial.', i: 'M5 16l1.5-6a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 16M4 16h16v3H4zM7 19v1M17 19v1' },
+  { t: 'Apple Watch remote', d: 'Tune with the Digital Crown, jump channels and check conditions, on seven displays.', i: 'M8 3h8l1 4v10l-1 4H8l-1-4V7zM12 9v3l2 1' },
 ];
 
 // [feature, iOS free, iOS Pro, Android]
@@ -144,10 +168,10 @@ const specs: [string, string][] = [
   ['Networks', 'KiwiSDR and OpenWebRX volunteer receivers'],
   ['Modes', 'AM, SAM, LSB, USB, CW, NFM'],
   ['Data', 'EiBi broadcast schedule (offline), NOAA SWPC space weather'],
-  ['Devices', 'iPhone, iPad, Apple Watch, Android phones and tablets, Wear OS; Mac and Apple Vision Pro (iPad app); made for iPhone Duo'],
+  ['Devices', 'iPhone, iPad, Apple Watch, CarPlay, Android phones and tablets, Wear OS; Mac and Apple Vision Pro (iPad app); made for iPhone Duo'],
   ['Requires', `iOS ${store.minimumOs} or later, watchOS 11.6 or later, Android ${play.minimumOs ?? '10'} or later, Wear OS 3 or later`],
   ['Languages', 'English, Dutch, German, Italian, Japanese, Portuguese, Spanish, Vietnamese'],
-  ['Version', `iOS ${store.version}, updated ${updated}`],
+  ['Version', iosVersion === store.version ? `iOS ${store.version}, updated ${updated}` : `iOS ${iosVersion}: CarPlay and seven Apple Watch displays`],
   ['Price', 'Free on both stores. iOS: no ads, optional GlobalSDR Pro (weekly, monthly, yearly or lifetime). Android: free with ads, no purchases'],
   ['Age rating', `${store.contentRating ?? '4+'} on the App Store, Everyone on Google Play`],
   ['Developer', 'ORIENTPRO (LA Investment and Trade JSC)'],
@@ -157,6 +181,7 @@ const faq: [string, string][] = [
   ['Do I need a radio, antenna or SDR dongle?', 'No. GlobalSDR plays audio from real receivers that volunteers run around the world. All you need is an internet connection.'],
   ['Is GlobalSDR free?', 'Yes, on both stores. On iPhone and iPad there are no ads, and the optional GlobalSDR Pro adds unlimited memories, logbook export, your own receivers and more, as a subscription or a one-time lifetime purchase. On Android it is free with ads and has no purchases: the same extras open for 24 hours when you choose to watch two short ads.'],
   ['Does GlobalSDR work on Android and Wear OS?', `Yes. GlobalSDR is on Google Play for Android ${play.minimumOs ?? '10'} or later, with widgets, Quick Settings tiles and a Wear OS remote with rotary tuning.`],
+  ['Does GlobalSDR work with CarPlay?', `Yes, from version ${iosVersion}. CarPlay shows your channels, what is on air, the receiver list and scan groups, plus a now playing screen with a tuning dial. Listening needs a data connection, so set up your channels before you drive.`],
   ['Can I transmit with GlobalSDR?', 'No. GlobalSDR is receive-only. It is a listening app for shortwave, amateur, aviation and utility signals.'],
   ['Why is a receiver sometimes full or offline?', 'Each receiver allows a few listeners at a time and is run on a volunteer’s own hardware. When one is full or offline, GlobalSDR switches you to the next best receiver that covers the same frequency.'],
   ['Does it work offline?', 'The broadcast schedule is stored on your device, so you can browse what is on air without a connection. Listening needs the internet.'],
@@ -171,7 +196,7 @@ const appLd = {
   '@context': 'https://schema.org', '@type': 'MobileApplication', '@id': `${site}/globalsdr.html#app`,
   name: app.name, alternateName: 'GlobalSDR', description, url: `${site}/globalsdr.html`,
   image: `${site}/assets/icons/globalsdr.png`,
-  screenshot: app.screenshots.iphone?.slice(0, 4).map((x) => `${site}${x}`),
+  screenshot: [1, 2, 3, 6].map((i) => `${site}${M}/shot-${i}.webp`),
   applicationCategory: 'UtilitiesApplication', operatingSystem: `iOS ${store.minimumOs}, iPadOS, watchOS, Android ${play.minimumOs ?? '10'}, Wear OS`,
   downloadUrl: [store.url, play.url], sameAs: [store.url, play.url],
   installUrl: store.url, inLanguage: 'en', softwareVersion: store.version,
@@ -215,10 +240,10 @@ const badge = (cls = '') => `<a class="sdr-store ${cls}" href="${store.url}" ari
           <p class="sdr-appline__name">GlobalSDR</p>
           <p class="sdr-appline__sub">Shortwave SDR Radio</p>
         </div>
-        <a class="sdr-new" href="#sdr-android">New: now on Google Play &amp; Wear OS</a>
+        <a class="sdr-new" href="#sdr-new12">New in {iosVersion}: CarPlay and seven Watch faces</a>
       </div>
       <h1 id="sdr-title">Hear the world’s radio,<br /><span>live.</span></h1>
-      <p class="sdr-lead">1,300+ real receivers on every continent, on iPhone, iPad, Apple Watch, Android and Wear OS. Shortwave, ham radio, aviation and time signals. No radio, no antenna, no hardware to buy.</p>
+      <p class="sdr-lead">1,300+ real receivers on every continent, on iPhone, iPad, CarPlay, Apple Watch, Android and Wear OS. Shortwave, ham radio, aviation and time signals. No radio, no antenna, no hardware to buy.</p>
       <div class="sdr-cta">
         <div class="sdr-badges"><Fragment set:html={badge()} /></div>
         {ratingText && (
@@ -270,6 +295,47 @@ const badge = (cls = '') => `<a class="sdr-store ${cls}" href="${store.url}" ari
     ))}
   </section>
 
+  <!-- App Store gallery (1.2 screenshots) -->
+  <section class="sdr-sec sdr-gallery" aria-labelledby="sdr-gallery">
+    <div class="op-wrap sdr-head sdr-head--center">
+      <p class="op-eyebrow">The whole app</p>
+      <h2 id="sdr-gallery">Eight screens, one radio</h2>
+      <p>The same screenshots as on the App Store for GlobalSDR {iosVersion}. Swipe or scroll sideways.</p>
+    </div>
+    <ul class="sdr-gallery__row" tabindex="0" aria-label="GlobalSDR screenshots">
+      {gallery.map((g, i) => (
+        <li>
+          <img src={`${M}/shot-${i + 1}.webp`} srcset={`${M}/shot-${i + 1}-330.webp 330w, ${M}/shot-${i + 1}.webp 660w`} sizes="(max-width: 600px) 62vw, 260px" alt={g.alt} width="660" height="1434" loading="lazy" decoding="async" />
+          <p><b>{g.h}</b><span>{g.p}</span></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- New in 1.2: CarPlay + Watch faces -->
+  <section class="sdr-band sdr-new12" aria-labelledby="sdr-new12">
+    <div class="op-wrap">
+      <div class="sdr-head sdr-head--center">
+        <p class="op-eyebrow">New in GlobalSDR {iosVersion}</p>
+        <h2 id="sdr-new12">Now on CarPlay, and seven looks for your wrist</h2>
+        <p>Your channels, what is on air, the receiver list and scan groups now show up on the car screen, with a now playing view that has a real tuning dial. On Apple Watch, pick the display that suits you.</p>
+      </div>
+      <div class="sdr-carplay">
+        <figure><img src={`${M}/carplay-player.webp`} alt="GlobalSDR on CarPlay: WRMI Radio Miami International, 9395 kHz AM, Maryland, live, with a glowing tuning dial" width="1400" height="840" loading="lazy" decoding="async" /><figcaption>Now playing, with the station, frequency and receiver.</figcaption></figure>
+        <figure><img src={`${M}/carplay-list.webp`} alt="GlobalSDR on CarPlay: the Channels tab with WWV Fort Collins on 15000 kHz and WRMI on 9395 kHz, plus On air, Receivers and Scan tabs" width="1400" height="840" loading="lazy" decoding="async" /><figcaption>Channels, On air, Receivers and Scan tabs.</figcaption></figure>
+      </div>
+      <p class="sdr-carplay__note">Set up your channels before you drive, and follow local road rules. Listening needs a data connection.</p>
+      <ul class="sdr-faces" aria-label="GlobalSDR Apple Watch faces">
+        {faces.map((f) => (
+          <li>
+            <div class="sdr-watch sdr-watch--flat"><img src={`${M}/face-${f.img}.webp`} alt={`GlobalSDR on Apple Watch, ${f.n} display: WRMI Radio Miami International on 9395 kHz AM via K1VL Vermont`} width="416" height="496" loading="lazy" decoding="async" /></div>
+            <p><b>{f.n}</b><span>{f.d}</span></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <!-- Features -->
   {features.map((f, i) => (
     <section class={`op-wrap sdr-sec sdr-feature ${i % 2 ? 'is-flip' : ''}`} aria-labelledby={`sdr-${f.id}`}>
@@ -293,7 +359,7 @@ const badge = (cls = '') => `<a class="sdr-store ${cls}" href="${store.url}" ari
   <section class="sdr-band sdr-duo" aria-labelledby="sdr-duo">
     <div class="op-wrap">
       <div class="sdr-head sdr-head--center">
-        <p class="op-eyebrow">New in GlobalSDR {store.version}</p>
+        <p class="op-eyebrow">Made for iPhone Duo</p>
         <h2 id="sdr-duo">Made for iPhone Duo, in every pose</h2>
         <p>Closed, the whole console fits the outer display. Open it and the console stays beside Servers, On Air, Memories and Bands. Half open, nothing you tap sits on the fold, and the audio keeps playing as you fold and unfold.</p>
       </div>
@@ -340,9 +406,9 @@ const badge = (cls = '') => `<a class="sdr-store ${cls}" href="${store.url}" ari
         </ul>
       </div>
       <div class="sdr-watches" aria-label="GlobalSDR on Apple Watch">
-        <div class="sdr-watch"><img src={`${M}/watch-1.webp`} alt="Apple Watch: Radio Romania International on 9420 kHz AM, signal S7, with play controls" width="416" height="496" loading="lazy" /></div>
-        <div class="sdr-watch"><img src={`${M}/watch-2.webp`} alt="Apple Watch: memory channels 15000 kHz WWV and 8992 kHz HF-GCS" width="416" height="496" loading="lazy" /></div>
-        <div class="sdr-watch"><img src={`${M}/watch-3.webp`} alt="Apple Watch: band conditions, good on 20 m, Kp 3, solar flux 142" width="416" height="496" loading="lazy" /></div>
+        <div class="sdr-watch"><img src={`${M}/face-2.webp`} alt="Apple Watch signal meter display: WRMI Radio Miami International on 9395 kHz AM" width="416" height="496" loading="lazy" /></div>
+        <div class="sdr-watch"><img src={`${M}/face-7.webp`} alt="Apple Watch: memory channels 15000 kHz WWV and 8992 kHz HF-GCS" width="416" height="496" loading="lazy" /></div>
+        <div class="sdr-watch"><img src={`${M}/face-8.webp`} alt="Apple Watch: band conditions, good on 20 m, Kp 3, solar flux 142" width="416" height="496" loading="lazy" /></div>
       </div>
     </div>
   </section>
@@ -434,7 +500,7 @@ const badge = (cls = '') => `<a class="sdr-store ${cls}" href="${store.url}" ari
   <section class="op-wrap sdr-final" aria-labelledby="sdr-final">
     <img src="/assets/icons/globalsdr.png" alt="" width="96" height="96" loading="lazy" />
     <h2 id="sdr-final">Tonight, listen to the other side of the world.</h2>
-    <p>GlobalSDR for iPhone, iPad, Apple Watch, Android and Wear OS.</p>
+    <p>GlobalSDR for iPhone, iPad, CarPlay, Apple Watch, Android and Wear OS.</p>
     <div class="sdr-badges sdr-badges--center"><Fragment set:html={badge('sdr-store--lg')} /></div>
     <p class="sdr-fine">GlobalSDR is an independent app, not affiliated with the operators of the receivers or networks it connects to. Receiver availability varies. Not for emergency use. Reception laws vary by country. Band forecasts are estimates.</p>
   </section>
@@ -729,5 +795,23 @@ const badge = (cls = '') => `<a class="sdr-store ${cls}" href="${store.url}" ari
 
   @media (prefers-reduced-motion: reduce) { .sdr-dial__led { animation: none; } }
   @media (max-width: 520px) { .sdr-watch { width: 36%; } .sdr-dial__label { display: none; } .sdr-dial { grid-template-columns: auto auto auto auto; } .sdr-dial__name, .sdr-dial__what { grid-column: 2 / -1; } }
+
+  /* Gallery (App Store 1.2 screenshots) */
+  .sdr-gallery__row { list-style: none; margin: 0; padding: 8px max(20px, calc((100vw - 1120px) / 2)) 24px; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+  .sdr-gallery__row li { flex: none; width: min(260px, 62vw); scroll-snap-align: center; }
+  .sdr-gallery__row img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--sdr-line); box-shadow: 0 24px 60px rgb(0 0 0 / 50%); }
+  .sdr-gallery__row p, .sdr-faces p { margin: var(--space-3) 0 0; display: grid; gap: 2px; font-size: var(--text-sm); }
+  .sdr-gallery__row b, .sdr-faces b { color: var(--ink); }
+  .sdr-gallery__row span, .sdr-faces span { color: var(--ink-soft); }
+  .sdr-gallery__row:focus-visible { outline: 2px solid var(--sdr-amber); outline-offset: 4px; }
+  /* New in 1.2 */
+  .sdr-carplay { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 32px); }
+  .sdr-carplay figure { margin: 0; }
+  .sdr-carplay img { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--sdr-line); box-shadow: 0 30px 70px rgb(0 0 0 / 55%); background: #000; }
+  .sdr-carplay figcaption { margin-top: var(--space-2); color: var(--ink-soft); font-size: var(--text-sm); }
+  .sdr-carplay__note { max-width: 60ch; margin: var(--space-4) auto var(--space-8); color: var(--ink-faint); font-size: var(--text-sm); text-align: center; }
+  .sdr-faces { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(12px, 2vw, 24px); text-align: center; }
+  .sdr-watch--flat { width: 100%; transform: none !important; opacity: 1 !important; }
+  @media (max-width: 860px) { .sdr-carplay { grid-template-columns: 1fr; } .sdr-faces { grid-template-columns: repeat(3, 1fr); } }
 </style>
 </Base>
